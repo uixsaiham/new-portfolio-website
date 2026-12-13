@@ -1,0 +1,19 @@
+{
+  "name": "saiham-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Saiham Hossain \u2014 editorial product design portfolio",
+  "scripts": {
+    "vendor": "mkdir -p js/vendor && cp node_modules/gsap/dist/gsap.min.js node_modules/gsap/dist/ScrollTrigger.min.js js/vendor/ && cp node_modules/lenis/dist/lenis.min.js js/vendor/",
+    "pages": "node scripts/build-pages.mjs",
+    "css": "tailwindcss -i css/input.css -o css/styles.css --minify",
+    "build": "npm run vendor && npm run pages && npm run css",
+    "dev": "tailwindcss -i css/input.css -o css/styles.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.30",
+    "tailwindcss": "^4.3.5"
+  }
+}

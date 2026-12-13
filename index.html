@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300..600&family=Manrope:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" />
-  <link rel="stylesheet" href="css/styles.css?v=20261213" />
+  <link rel="stylesheet" href="css/styles.css?v=20261213e" />
 
   <!-- Pre-hide animated elements only when motion is allowed. animations.js removes
        this class again if GSAP fails to load, so content is never left hidden. -->
@@ -116,16 +116,18 @@
               <a href="#work" class="btn btn-solid" data-hero-fade>Explore My Work <span class="arrow" aria-hidden="true">→</span></a>
               <a href="#contact" class="btn btn-ghost" data-hero-fade>Let’s Collaborate</a>
             </div>
-            <a href="#contact" class="avail-pill mt-6" data-hero-fade>
-              <span class="pulse" aria-hidden="true"></span>
-              <span>Open to senior roles &amp; projects</span>
-              <span class="avail-arrow" aria-hidden="true">→</span>
-            </a>
           </div>
 
           <figure class="order-2 md:order-3 col-span-3 md:col-span-3 md:col-start-6 lg:col-start-10 lg:col-span-3 lg:mt-8">
-            <div class="frame aspect-[4/5]" data-hero-mask>
-              <img src="assets/images/saiham-portrait.webp" width="1000" height="882" alt="Portrait of Saiham Hossain" class="grayscale contrast-[1.08] brightness-[1.04]" fetchpriority="high" />
+            <div class="relative">
+              <div class="frame aspect-[4/5]" data-hero-mask>
+                <img src="assets/images/saiham-portrait.webp" width="1000" height="882" alt="Portrait of Saiham Hossain" class="grayscale contrast-[1.08] brightness-[1.04]" fetchpriority="high" />
+              </div>
+              <a href="#contact" class="avail-pill avail-pill--on-image" data-hero-fade>
+                <span class="pulse" aria-hidden="true"></span>
+                <span>Open to senior roles &amp; projects</span>
+                <span class="avail-arrow" aria-hidden="true">→</span>
+              </a>
             </div>
             <figcaption class="meta mt-3 flex justify-between" data-hero-fade>
               <span>Saiham Hossain</span><span>Dhaka, BD</span>
@@ -140,11 +142,17 @@
          ================================================================= -->
     <section id="intro" class="section pt-[clamp(3rem,6vw,5rem)]" aria-label="Introduction">
       <div class="wrap grid-editorial gap-y-10">
-        <p class="meta col-span-4 md:col-span-2 lg:col-span-2 pt-3" data-reveal>(01) Introduction</p>
-        <p class="col-span-4 md:col-span-8 lg:col-start-3 lg:col-span-10 font-serif text-statement" data-split-words>
+        <div class="intro-label-wrap col-span-4 md:col-span-8 lg:col-span-1 lg:row-span-2" data-reveal>
+          <p class="intro-label">
+            <span class="intro-label-rule" aria-hidden="true"></span>
+            <span class="intro-label-num"><span class="intro-label-paren">(</span>01<span class="intro-label-paren">)</span></span>
+            <span class="intro-label-text">Introduction</span>
+          </p>
+        </div>
+        <p class="col-span-4 md:col-span-8 lg:col-start-2 lg:col-span-11 font-serif text-statement" data-split-words>
           I design digital products that <em>simplify complex workflows</em>, improve user experiences, and help businesses <span class="underline decoration-sage decoration-[0.09em] underline-offset-[0.12em] [text-decoration-skip-ink:none]">operate better</span>.
         </p>
-        <ol class="col-span-4 md:col-span-8 lg:col-start-3 lg:col-span-10 grid grid-cols-1 md:grid-cols-3 gap-x-[var(--gutter)] gap-y-8 border-t border-line pt-8 mt-4">
+        <ol class="col-span-4 md:col-span-8 lg:col-start-2 lg:col-span-11 grid grid-cols-1 md:grid-cols-3 gap-x-[var(--gutter)] gap-y-8 border-t border-line pt-8 mt-4">
           <li data-reveal>
             <p class="meta">a — Interfaces</p>
             <p class="font-serif text-[1.6rem] leading-tight mt-3">Polished, accessible UI</p>
@@ -939,8 +947,8 @@
   <script src="js/vendor/gsap.min.js" defer></script>
   <script src="js/vendor/ScrollTrigger.min.js" defer></script>
   <script src="js/vendor/lenis.min.js" defer></script>
-  <script src="js/navigation.js" defer></script>
-  <script src="js/animations.js" defer></script>
+  <script src="js/navigation.js?v=20261213" defer></script>
+  <script src="js/animations.js?v=20261213b" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>

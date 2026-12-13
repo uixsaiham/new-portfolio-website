@@ -67,22 +67,64 @@ window.Site.navigation = (function () {
     dark.forEach((s) => observer.observe(s));
   }
 
-  /* ---- Active section indicator ---- */
+  /* ---- Active section indicator ----
+     The dot sits under the active link and travels from the word's left edge
+     to its right edge as that section scrolls from the top of the screen to
+     its end. Under reduced motion it stays centred. */
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let activeId = null;
+  let activeLink = null;
+  let activeSection = null;
+  let ticking = false;
+
+  function sectionProgress(section) {
+    const navH = header ? header.offsetHeight : 0;
+    const vh = window.innerHeight;
+    const top = section.getBoundingClientRect().top + window.scrollY;
+    const maxScroll = document.documentElement.scrollHeight - vh;
+    const start = top - navH;
+    const end = Math.min(top + section.offsetHeight - vh, maxScroll);
+    if (end <= start) return window.scrollY >= start ? 1 : 0;
+    return Math.min(1, Math.max(0, (window.scrollY - start) / (end - start)));
+  }
+
+  function placeIndicator(animate) {
+    if (!indicator || !activeLink) return;
+    const dot = indicator.offsetWidth;
+    const travel = activeLink.offsetWidth - dot;
+    const p = reduceMotion.matches ? 0.5 : sectionProgress(activeSection);
+    const x = activeLink.offsetLeft + travel * p;
+    // Glide when jumping to another link; follow the scroll directly otherwise.
+    indicator.style.transition = animate ? '' : 'opacity 0.3s';
+    indicator.style.transform = `translateX(${x}px)`;
+  }
+
   function setActive(id) {
-    let activeLink = null;
+    if (id === activeId) return;
+    activeId = id;
+    activeLink = null;
     navLinks.forEach((link) => {
       const on = link.dataset.navLink === id;
       link.setAttribute('aria-current', on ? 'true' : 'false');
       if (on) activeLink = link;
     });
+    activeSection = id ? document.querySelector(`[data-nav-section="${id}"]`) : null;
     if (!indicator) return;
-    if (activeLink) {
-      const x = activeLink.offsetLeft + activeLink.offsetWidth / 2 - indicator.offsetWidth / 2;
-      indicator.style.transform = `translateX(${x}px)`;
+    if (activeLink && activeSection) {
+      placeIndicator(true);
       indicator.style.opacity = '1';
     } else {
       indicator.style.opacity = '0';
     }
+  }
+
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      placeIndicator(false);
+    });
   }
 
   function bindActiveSection() {
@@ -99,10 +141,8 @@ window.Site.navigation = (function () {
       { rootMargin: '-45% 0px -50% 0px' }
     );
     sections.forEach((s) => observer.observe(s));
-    window.addEventListener('resize', () => {
-      const current = navLinks.find((l) => l.getAttribute('aria-current') === 'true');
-      setActive(current ? current.dataset.navLink : null);
-    });
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', () => placeIndicator(false));
   }
 
   /* ---- Case-study chapter index ----

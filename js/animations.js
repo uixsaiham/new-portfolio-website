@@ -122,6 +122,21 @@ window.Site.animations = (function () {
     );
   }
 
+  /* Vertical intro label: its line draws down as the intro scrolls (desktop only). */
+  function introLabel() {
+    const rule = document.querySelector('.intro-label-rule');
+    if (!rule || !window.matchMedia('(min-width: 1024px)').matches) return;
+    gsap.fromTo(
+      rule,
+      { scaleY: 0, transformOrigin: '50% 0%' },
+      {
+        scaleY: 1,
+        ease: 'none',
+        scrollTrigger: { trigger: rule.closest('section'), start: 'top 75%', end: 'bottom 70%', scrub: 0.6 },
+      }
+    );
+  }
+
   /* Workflow and solution lines draw in sequence, left to right. */
   function connectors() {
     const groups = new Set();
@@ -172,6 +187,7 @@ window.Site.animations = (function () {
     reveals();
     projectImages();
     processRules();
+    introLabel();
     connectors();
     depth();
     // Recalculate trigger positions once web fonts change line lengths.

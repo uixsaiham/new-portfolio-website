@@ -261,3 +261,94 @@ export const PROJECTS = [
     },
   },
 ];
+
+/* ---------- Listing data (homepage cards, /work filters, case-study summary) -----
+   kind:   shipped  = live product or professional client work
+           concept  = self-initiated concept with a working prototype
+           explore  = self-initiated product exploration (no interfaces yet)
+           study    = UX case study (origin not documented yet)
+   label:  the badge shown on cards.
+   org:    company for client work; stage for concepts and case studies.
+   mobile: true only where the platform is documented as mobile.
+   areas:  problem-area filters on /work (keys of AREAS).
+   open:   the opening summary on each case study. Only verified values:
+           a missing field is left out, never guessed. A value can be
+           [text, 'assumption'] to carry its evidence label.
+   ------------------------------------------------------------------------- */
+export const AREAS = {
+  crm: 'CRM',
+  finance: 'Finance',
+  education: 'Education',
+  operations: 'Operations',
+  fundraising: 'Fundraising',
+};
+
+const LIVE = 'Live product.';
+const NOT_SHIPPED = 'Self-initiated, not client work';
+
+export const LISTING = {
+  'bhe-crm': {
+    kind: 'shipped', label: 'Live project', org: 'BHE UNI', tags: ['SaaS', 'CRM', 'EdTech', 'Web'], areas: ['crm', 'education', 'operations'],
+    open: { role: 'UI/UX Designer · Product Designer', team: 'In-house at BHE UNI', timeline: 'Sep 2023 — Present', challenge: 'Manage every student lead from first contact to enrolment, across admissions staff, counsellors and agent partners.', outcome: LIVE },
+  },
+  'bhe-scholarship': {
+    kind: 'shipped', label: 'Live project', org: 'BHE UNI', tags: ['EdTech', 'Platform', 'UX redesign'], areas: ['education'],
+    open: { role: 'UI/UX Designer · Product Designer', team: 'In-house at BHE UNI', timeline: 'Sep 2023 — Present', challenge: 'Applicants were dropping off before completing their scholarship application.', outcome: '30% reduction in user drop-off after the redesign.' },
+  },
+  'websocify': {
+    kind: 'shipped', label: 'Live project', org: 'Emblaze', tags: ['SaaS', 'Social media'], areas: [],
+    open: { team: 'Designed for Emblaze', outcome: LIVE },
+  },
+  'ukmc': {
+    kind: 'shipped', label: 'Live project', org: 'UK Management College', tags: ['EdTech', 'Website', 'Management system'], areas: ['education', 'operations'],
+    open: { team: 'Designed for UK Management College', outcome: LIVE },
+  },
+  'skraggle': {
+    kind: 'shipped', label: 'Live project', org: 'Big Gorilla Apps', tags: ['SaaS', 'Fundraising', 'Nonprofit'], areas: ['fundraising'],
+    open: { role: 'Junior UI/UX Designer', team: 'Big Gorilla Apps · London, UK (remote)', outcome: LIVE },
+  },
+  'bhe-dashboards': {
+    kind: 'shipped', label: 'Live project', org: 'BHE UNI', tags: ['EdTech', 'Dashboard UI'], areas: ['crm', 'education'],
+    open: { role: 'UI/UX Designer · Product Designer', team: 'In-house at BHE UNI', challenge: 'Give agent partners and students a clear view of their applications.', outcome: LIVE },
+  },
+  'smanager': {
+    kind: 'shipped', label: 'Live project', org: 'Sheba.xyz', tags: ['Management apps'], areas: ['operations'],
+    open: { team: 'Designed for Sheba.xyz', outcome: LIVE },
+  },
+  'flagship': {
+    kind: 'shipped', label: 'Professional work', org: 'Flagship · California, US', tags: ['Accessibility', 'Responsive'], areas: [],
+    open: { role: 'UI/UX Designer', team: 'Remote, with a California-based team', timeline: 'Oct 2023 — Jan 2024', challenge: 'Make product experiences more accessible and responsive.' },
+  },
+  'dependopolis': {
+    kind: 'shipped', label: 'Professional work', org: 'Dependopolis · London, UK', tags: ['Web', 'Mobile apps', 'Platforms'], areas: [], mobile: true,
+    open: { role: 'UI/UX Designer', team: 'Remote, for a London consultancy', timeline: 'Nov 2022 — Aug 2023' },
+  },
+  'commerceos': {
+    kind: 'concept', label: 'Self-initiated Concept', org: 'Prototype · 74 screens', tags: ['E-commerce ERP', 'Operations', 'Finance'], areas: ['operations', 'finance'],
+    open: { team: NOT_SHIPPED, challenge: ['Stock, orders and money live in separate tools, so problems surface late.', 'assumption'], outcome: 'Prototype with 11 modules and 74 screens. Not shipped, no measured results.' },
+  },
+  'riskos': {
+    kind: 'concept', label: 'Self-initiated Concept', org: 'Prototype', tags: ['SaaS', 'Risk', 'Dashboard'], areas: ['operations'],
+    open: { team: NOT_SHIPPED, challenge: ['Risk evidence is spread across teams and tools, so leaders can’t see where to act.', 'assumption'], outcome: 'Prototype with fictional data. Not shipped, no measured results.' },
+  },
+  'inventoryos': {
+    kind: 'concept', label: 'Self-initiated Concept', org: 'Prototype', tags: ['B2B SaaS', 'Inventory'], areas: ['operations'],
+    open: { team: NOT_SHIPPED, challenge: 'Inaccurate stock records, disconnected purchasing and sales, and poor traceability of inventory movements.', outcome: 'Working prototype. Not shipped, no measured results.' },
+  },
+  'finflow': {
+    kind: 'explore', label: 'Product Exploration', org: 'In exploration', tags: ['FinTech', 'Dashboard'], areas: ['finance'],
+    open: { team: NOT_SHIPPED, challenge: ['Business owners learn about cash problems late.', 'assumption'], outcome: 'Exploration stage. No interfaces yet.' },
+  },
+  'b2b-supply': {
+    kind: 'explore', label: 'Product Exploration', org: 'Problem framing', tags: ['B2B', 'Supply chain'], areas: ['operations'],
+    open: { team: NOT_SHIPPED, challenge: ['Orders and payments run on calls, messages and paper, so they are hard to track.', 'assumption'], outcome: 'Problem framing. No interfaces yet.' },
+  },
+  'jobify': {
+    kind: 'study', label: 'UX case study', org: 'Case study', tags: ['Mobile', 'Job search'], areas: [], mobile: true,
+    open: {},
+  },
+  'stylii': {
+    kind: 'study', label: 'UX case study', org: 'Case study', tags: ['Salon booking'], areas: [],
+    open: {},
+  },
+};

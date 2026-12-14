@@ -122,6 +122,26 @@ window.Site.animations = (function () {
     );
   }
 
+  /* Section titles: rule draws in, numeral counts up, words rise, meta fades in. */
+  function sectionHeads() {
+    document.querySelectorAll('[data-sh]').forEach((head) => {
+      const num = head.querySelector('[data-sh-num]');
+      const target = parseInt(num.dataset.shNum, 10) || 0;
+      const counter = { v: 0 };
+      num.textContent = '00';
+      const tl = gsap.timeline({ scrollTrigger: { trigger: head, start: 'top 85%', once: true } });
+      tl.fromTo(head.querySelector('.sh-rule'), { scaleX: 0 }, { scaleX: 1, duration: 1.2, ease: 'expo.inOut' })
+        .to(counter, {
+          v: target,
+          duration: 0.9,
+          ease: 'power2.out',
+          onUpdate: () => (num.textContent = String(Math.round(counter.v)).padStart(2, '0')),
+        }, 0.25)
+        .fromTo(head.querySelectorAll('.sh-word > span'), { yPercent: 110, y: 0 }, { yPercent: 0, y: 0, duration: 1.1, ease: EASE, stagger: 0.07 }, 0.35)
+        .fromTo(head.querySelector('.sh-meta'), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.9, ease: EASE }, 0.6);
+    });
+  }
+
   /* Vertical intro label: its line draws down as the intro scrolls (desktop only). */
   function introLabel() {
     const rule = document.querySelector('.intro-label-rule');
@@ -187,6 +207,7 @@ window.Site.animations = (function () {
     reveals();
     projectImages();
     processRules();
+    sectionHeads();
     introLabel();
     connectors();
     depth();

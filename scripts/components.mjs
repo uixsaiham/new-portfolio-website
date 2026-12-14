@@ -34,20 +34,25 @@ export const proposal = (html) => block('proposal', html);
 export const expected = (html) => block('expected', html);
 
 /* ---------- Placeholders --------------------------------------------------- */
+/* Placeholders are hidden on the public site. Run `DRAFTS=1 npm run pages`
+   to show every [NEEDS INPUT] prompt and image slot while writing content. */
+export const DRAFTS = process.env.DRAFTS === '1';
+const draft = (html) => (DRAFTS ? html : '');
+
 export const NI = '<span class="needs-input">[NEEDS INPUT]</span>';
 
 export function pending(title, prompts = []) {
   const items = prompts.map((p) => `<li>${p}</li>`).join('');
-  return `<div class="cs-pending" data-reveal>
+  return draft(`<div class="cs-pending" data-reveal>
               <p><span class="needs-input">[NEEDS INPUT]</span> ${title}</p>
               ${items ? `<ul class="mt-2 list-disc pl-5 space-y-1">${items}</ul>` : ''}
-            </div>`;
+            </div>`);
 }
 
 export function slot(label, size, aspect = 'aspect-[16/10]') {
-  return `<div class="frame ${aspect}" data-mask>
+  return draft(`<div class="frame ${aspect}" data-mask>
               <div class="slot"><div><p class="slot-name !text-[clamp(1.75rem,1rem+2.4vw,3.5rem)]">${label}</p><p class="mt-3"><span class="needs-input">[NEEDS INPUT] ${size}</span></p></div></div>
-            </div>`;
+            </div>`);
 }
 
 /* ---------- Media ------------------------------------------------------- */
@@ -67,6 +72,7 @@ export function figure(i, caption, { aspect = 'aspect-[16/10]', index = '' } = {
 
 /** Phone frame (CSS) holding an image or a placeholder. */
 export function phone(content, caption = '') {
+  if (typeof content === 'string' && content.includes('needs-input') && !DRAFTS) return '';
   const inner = typeof content === 'string' ? content : img(content, { sizes: '320px' });
   return `<figure class="phone-figure" data-reveal>
               <div class="phone"><div class="phone-screen">${inner}</div></div>
@@ -121,4 +127,4 @@ export function stat(value, label) {
 }
 
 export const list = (items) => `<ul>${items.map((x) => `<li>${x}</li>`).join('')}</ul>`;
-export const stack = (...blocks) => blocks.map((b, i) => (i ? `<div class="mt-10">${b}</div>` : b)).join('');
+export const stack = (...blocks) => blocks.filter((b) => b && b.trim()).map((b, i) => (i ? `<div class="mt-10">${b}</div>` : b)).join('');

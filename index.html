@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300..600&family=Manrope:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" />
-  <link rel="stylesheet" href="css/styles.css?v=20261213e" />
+  <link rel="stylesheet" href="css/styles.css?v=20261214e" />
 
   <!-- Pre-hide animated elements only when motion is allowed. animations.js removes
        this class again if GSAP fails to load, so content is never left hidden. -->
@@ -48,7 +48,8 @@
       <nav aria-label="Primary" class="relative hidden md:block">
         <ul class="flex items-center gap-6 lg:gap-8 text-[0.9375rem]" data-nav-list>
           <li><a class="link-line" href="#work" data-nav-link="work">Work</a></li>
-          <li><a class="link-line" href="#solutions" data-nav-link="solutions">Solutions</a></li>
+          <li><a class="link-line" href="#concepts" data-nav-link="concepts">Concepts</a></li>
+          <li><a class="link-line" href="work/">All projects</a></li>
           <li><a class="link-line" href="#about" data-nav-link="about">About</a></li>
           <li><a class="link-line" href="#contact" data-nav-link="contact">Contact</a></li>
           <li><a class="link-line" href="assets/docs/Saiham_Hossain_Resume.pdf" target="_blank" rel="noopener">Resume <span class="arrow arrow-ne text-[0.8em]" aria-hidden="true">↗</span><span class="sr-only">(PDF, opens in a new tab)</span></a></li>
@@ -70,7 +71,8 @@
     <nav aria-label="Mobile" class="wrap pt-10">
       <ul class="space-y-2 font-serif text-[3.25rem] leading-[1.05]">
         <li><a href="#work" data-menu-link>Work</a></li>
-        <li><a href="#solutions" data-menu-link>Solutions</a></li>
+        <li><a href="#concepts" data-menu-link>Concepts</a></li>
+        <li><a href="work/" data-menu-link>All projects</a></li>
         <li><a href="#about" data-menu-link>About</a></li>
         <li><a href="#contact" data-menu-link>Contact</a></li>
         <li><a href="assets/docs/Saiham_Hossain_Resume.pdf" target="_blank" rel="noopener">Resume <span class="text-[0.6em]" aria-hidden="true">↗</span></a></li>
@@ -138,53 +140,24 @@
     </section>
 
     <!-- =================================================================
-         01 — Introduction: core message + three pillars
-         ================================================================= -->
-    <section id="intro" class="section pt-[clamp(3rem,6vw,5rem)]" aria-label="Introduction">
-      <div class="wrap grid-editorial gap-y-10">
-        <div class="intro-label-wrap col-span-4 md:col-span-8 lg:col-span-1 lg:row-span-2" data-reveal>
-          <p class="intro-label">
-            <span class="intro-label-rule" aria-hidden="true"></span>
-            <span class="intro-label-num"><span class="intro-label-paren">(</span>01<span class="intro-label-paren">)</span></span>
-            <span class="intro-label-text">Introduction</span>
-          </p>
-        </div>
-        <p class="col-span-4 md:col-span-8 lg:col-start-2 lg:col-span-11 font-serif text-statement" data-split-words>
-          I design digital products that <em>simplify complex workflows</em>, improve user experiences, and help businesses <span class="underline decoration-sage decoration-[0.09em] underline-offset-[0.12em] [text-decoration-skip-ink:none]">operate better</span>.
-        </p>
-        <ol class="col-span-4 md:col-span-8 lg:col-start-2 lg:col-span-11 grid grid-cols-1 md:grid-cols-3 gap-x-[var(--gutter)] gap-y-8 border-t border-line pt-8 mt-4">
-          <li data-reveal>
-            <p class="meta">a — Interfaces</p>
-            <p class="font-serif text-[1.6rem] leading-tight mt-3">Polished, accessible UI</p>
-            <p class="text-muted mt-2 text-[0.9375rem]">High-fidelity screens built on reusable components and consistent design systems.</p>
-          </li>
-          <li data-reveal>
-            <p class="meta">b — Workflows</p>
-            <p class="font-serif text-[1.6rem] leading-tight mt-3">Business understanding</p>
-            <p class="text-muted mt-2 text-[0.9375rem]">User flows and information architecture shaped around how operations teams actually work.</p>
-          </li>
-          <li data-reveal>
-            <p class="meta">c — Teams</p>
-            <p class="font-serif text-[1.6rem] leading-tight mt-3">Close collaboration</p>
-            <p class="text-muted mt-2 text-[0.9375rem]">Workshops, stakeholder communication and developer handoff in Agile teams across three countries.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- =================================================================
-         02 — Selected Work (professional products)
+         01 — Selected Work: the strongest verified shipped projects
          ================================================================= -->
     <section id="work" class="section" data-nav-section="work" aria-labelledby="work-title">
       <div class="wrap">
-        <div class="section-head" data-reveal>
-          <span class="meta !text-ink">02</span>
-          <h2 id="work-title" class="meta !text-ink">Selected Work</h2>
-          <span class="meta">Professional · (09)</span>
+        <div class="sh" data-sh>
+          <span class="sh-rule" aria-hidden="true"></span>
+          <div class="sh-grid">
+            <span class="sh-num" aria-hidden="true" data-sh-num="01">01</span>
+            <h2 id="work-title" class="sh-title"><span class="sh-word"><span>Selected</span></span> <span class="sh-word"><span>Work</span></span></h2>
+            <div class="sh-meta">
+              <span class="meta">Shipped · 05 projects</span>
+              <a href="work/" class="sh-link">All projects <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </div>
         </div>
         <div class="grid-editorial gap-y-6 mt-10">
-          <p class="col-span-4 md:col-span-6 lg:col-span-7 font-serif text-headline" data-reveal>Products designed with teams in education, SaaS and services.</p>
-          <p class="col-span-4 md:col-span-5 lg:col-start-9 lg:col-span-4 self-end text-muted" data-reveal>Live products and professional work. Each project has its own page, with documented facts kept separate from open questions.</p>
+          <p class="col-span-4 md:col-span-6 lg:col-span-7 font-serif text-headline" data-reveal>Products designed with teams in education, SaaS and nonprofits.</p>
+          <p class="col-span-4 md:col-span-5 lg:col-start-9 lg:col-span-4 self-end text-muted" data-reveal>Live products I designed. Each project page opens with the same summary (role, team, timeline, challenge and outcome) and labels what is documented.</p>
         </div>
 
         <!-- W1 — BHE CRM: full-width layered composition -->
@@ -198,9 +171,9 @@
             </div>
           </a>
           <div class="grid-editorial gap-y-6 mt-8 lg:mt-12">
-            <div class="col-span-4 md:col-span-8 lg:col-span-12 flex items-center justify-between border-t border-line pt-4">
-              <span class="meta">01</span>
-              <span class="meta">BHE UNI · CRM · Live Project</span>
+            <div class="col-span-4 md:col-span-8 lg:col-span-12 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+              <span class="meta">01 · BHE UNI · Live project</span>
+              <span class="flex flex-wrap gap-1.5"><span class="tag">SaaS</span><span class="tag">CRM</span><span class="tag">EdTech</span><span class="tag">Web</span></span>
             </div>
             <h3 id="w1-title" class="col-span-4 md:col-span-8 lg:col-span-6 font-serif text-title">
               <a href="work/bhe-crm.html"><span class="project-title inline-block">CRM Application Management System</span></a>
@@ -219,15 +192,14 @@
             <span class="meta block mt-4">Reduction in user drop-off after the redesign</span>
           </a>
           <div class="col-span-4 md:col-span-4 lg:col-start-7 lg:col-span-6" data-reveal>
-            <div class="flex items-center justify-between border-t border-line pt-4">
-              <span class="meta">02</span>
-              <span class="meta">BHE UNI · Platform · Live Project</span>
+            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+              <span class="meta">02 · BHE UNI · Live project</span>
+              <span class="flex flex-wrap gap-1.5"><span class="tag">EdTech</span><span class="tag">Platform</span><span class="tag">UX redesign</span></span>
             </div>
             <h3 id="w2-title" class="font-serif text-title mt-6">
               <a href="work/bhe-scholarship.html"><span class="project-title inline-block">Scholarship &amp; Application Platform</span></a>
             </h3>
             <p class="text-ink/80 mt-5 max-w-[46ch]">Led the UX redesign of the scholarship application platform used by students applying to study abroad, reducing user drop-off by 30%.</p>
-            <p class="mt-4"><span class="needs-input">[NEEDS INPUT] Platform screenshots</span></p>
             <a href="work/bhe-scholarship.html" class="link-line mt-6 font-medium">View project <span class="arrow" aria-hidden="true">→</span></a>
           </div>
         </article>
@@ -235,230 +207,337 @@
         <!-- W3 + W4 — asymmetric pair -->
         <div class="grid-editorial gap-y-[clamp(3.5rem,7vw,6rem)] mt-[clamp(6rem,12vw,11rem)]">
           <article class="project col-span-4 md:col-span-8 lg:col-span-7" aria-labelledby="w3-title">
-            <a href="work/bhe-dashboards.html" class="block" tabindex="-1" aria-hidden="true">
+            <a href="work/ukmc.html" class="block" tabindex="-1" aria-hidden="true">
               <div class="frame aspect-[16/10]" data-mask>
-                <div class="slot"><div><p class="slot-name">Agent &amp; Student Dashboards</p><p class="mt-4"><span class="needs-input">[NEEDS INPUT] Image · 2400×1500</span></p></div></div>
+                <div class="type-cover"><span class="meta">UK Management College</span><span class="type-cover-title">UKMC</span></div>
               </div>
             </a>
-            <div class="mt-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-              <h3 id="w3-title" class="font-serif text-[1.75rem] leading-tight"><a href="work/bhe-dashboards.html"><span class="project-title inline-block">Agent &amp; Student Application Dashboard</span></a></h3>
-              <span class="meta">03 · BHE UNI · Live</span>
+            <div class="mt-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+              <h3 id="w3-title" class="font-serif text-[1.75rem] leading-tight"><a href="work/ukmc.html"><span class="project-title inline-block">Website &amp; Digital System</span></a></h3>
+              <span class="meta">03 · UKMC · Live project</span>
             </div>
+            <p class="text-ink/80 mt-2 max-w-[52ch]">The public website and full management system for UK Management College.</p>
+            <p class="mt-3 flex flex-wrap gap-1.5"><span class="tag">EdTech</span><span class="tag">Website</span><span class="tag">Management system</span></p>
           </article>
 
           <article class="project col-span-4 md:col-span-6 md:col-start-3 lg:col-start-9 lg:col-span-4 lg:mt-40" aria-labelledby="w4-title">
             <a href="work/websocify.html" class="block" tabindex="-1" aria-hidden="true">
               <div class="frame aspect-[4/5]" data-mask>
-                <div class="slot"><div><p class="slot-name">Websocify</p><p class="mt-4"><span class="needs-input">[NEEDS INPUT] Image · 1600×2000</span></p></div></div>
+                <div class="type-cover"><span class="meta">Emblaze</span><span class="type-cover-title">Websocify</span></div>
               </div>
             </a>
             <div class="mt-5">
-              <h3 id="w4-title" class="font-serif text-[1.75rem] leading-tight"><a href="work/websocify.html"><span class="project-title inline-block">Websocify</span></a></h3>
-              <p class="meta mt-1">04 · Emblaze · Social media SaaS · Live</p>
+              <h3 id="w4-title" class="font-serif text-[1.75rem] leading-tight"><a href="work/websocify.html"><span class="project-title inline-block">Social Management Software</span></a></h3>
+              <p class="meta mt-1">04 · Websocify for Emblaze · Live project</p>
             </div>
+            <p class="mt-3 flex flex-wrap gap-1.5"><span class="tag">SaaS</span><span class="tag">Social media</span></p>
           </article>
         </div>
 
-        <!-- W5 + W6 — offset pair -->
-        <div class="grid-editorial gap-y-[clamp(3.5rem,7vw,6rem)] mt-[clamp(5rem,10vw,9rem)]">
-          <article class="project col-span-4 md:col-span-5 lg:col-start-2 lg:col-span-5" aria-labelledby="w5-title">
-            <a href="work/ukmc.html" class="block" tabindex="-1" aria-hidden="true">
-              <div class="frame aspect-[4/3]" data-mask>
-                <div class="slot"><div><p class="slot-name">UKMC</p><p class="mt-4"><span class="needs-input">[NEEDS INPUT] Image · 2000×1500</span></p></div></div>
-              </div>
-            </a>
-            <div class="mt-5">
-              <h3 id="w5-title" class="font-serif text-[1.75rem] leading-tight"><a href="work/ukmc.html"><span class="project-title inline-block">UK Management College</span></a></h3>
-              <p class="meta mt-1">05 · Website &amp; full management system · Live</p>
+        <!-- W5 — Skraggle: wide typographic band -->
+        <article class="project mt-[clamp(5rem,10vw,9rem)]" aria-labelledby="w5-title">
+          <a href="work/skraggle.html" class="block" tabindex="-1" aria-hidden="true">
+            <div class="frame aspect-[16/9] md:aspect-[3/1]" data-mask>
+              <div class="type-cover"><span class="meta">Big Gorilla Apps · London, UK</span><span class="type-cover-title">Skraggle</span></div>
             </div>
-          </article>
-
-          <article class="project col-span-4 md:col-span-8 lg:col-start-7 lg:col-span-6 lg:mt-24" aria-labelledby="w6-title">
-            <a href="work/skraggle.html" class="block" tabindex="-1" aria-hidden="true">
-              <div class="frame aspect-[16/10]" data-mask>
-                <div class="slot"><div><p class="slot-name">Skraggle</p><p class="mt-4"><span class="needs-input">[NEEDS INPUT] Image · 2400×1500</span></p></div></div>
-              </div>
-            </a>
-            <div class="mt-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-              <h3 id="w6-title" class="font-serif text-[1.75rem] leading-tight"><a href="work/skraggle.html"><span class="project-title inline-block">Skraggle Fundraiser</span></a></h3>
-              <span class="meta">06 · Big Gorilla Apps · Nonprofit SaaS</span>
+          </a>
+          <div class="grid-editorial gap-y-6 mt-8">
+            <div class="col-span-4 md:col-span-8 lg:col-span-12 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+              <span class="meta">05 · Big Gorilla Apps · Live project</span>
+              <span class="flex flex-wrap gap-1.5"><span class="tag">SaaS</span><span class="tag">Fundraising</span><span class="tag">Nonprofit</span></span>
             </div>
-          </article>
-        </div>
-
-        <!-- More professional work (not featured above) -->
-        <div class="mt-[clamp(6rem,12vw,10rem)]">
-          <div class="flex items-baseline justify-between border-b border-ink pb-3" data-reveal>
-            <h3 class="meta !text-ink">More professional work</h3>
-            <span class="meta hidden md:inline">Company · Type</span>
+            <h3 id="w5-title" class="col-span-4 md:col-span-8 lg:col-span-6 font-serif text-title">
+              <a href="work/skraggle.html"><span class="project-title inline-block">Fundraising Platform</span></a>
+            </h3>
+            <p class="col-span-4 md:col-span-6 lg:col-start-7 lg:col-span-4 text-ink/80">Fundraising software for nonprofits. I designed wireframes, prototypes and pixel-ready UI as a Junior UI/UX Designer at Big Gorilla Apps.</p>
+            <div class="col-span-4 md:col-span-2 lg:col-start-11 lg:col-span-2 lg:justify-self-end">
+              <a href="work/skraggle.html" class="link-line font-medium">View project <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
           </div>
-          <ul class="work-index" data-reveal>
-            <li><a href="work/smanager.html"><span class="meta">07</span><span class="wi-title">sManager</span><span class="meta hidden md:block">Sheba.xyz</span><span class="meta hidden md:block">Management apps</span><span class="arrow" aria-hidden="true">→</span></a></li>
-            <li><a href="work/flagship.html"><span class="meta">08</span><span class="wi-title">Flagship</span><span class="meta hidden md:block">California, US · Remote</span><span class="meta hidden md:block">Accessibility · responsive</span><span class="arrow" aria-hidden="true">→</span></a></li>
-            <li><a href="work/dependopolis.html"><span class="meta">09</span><span class="wi-title">Dependopolis</span><span class="meta hidden md:block">London, UK · Remote</span><span class="meta hidden md:block">Web, mobile &amp; platforms</span><span class="arrow" aria-hidden="true">→</span></a></li>
-          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         02 — More Work: remaining verified professional projects
+         ================================================================= -->
+    <section id="more-work" class="section !pt-0" aria-labelledby="more-title">
+      <div class="wrap">
+        <div class="sh" data-sh>
+          <span class="sh-rule" aria-hidden="true"></span>
+          <div class="sh-grid">
+            <span class="sh-num" aria-hidden="true" data-sh-num="02">02</span>
+            <h2 id="more-title" class="sh-title"><span class="sh-word"><span>More</span></span> <span class="sh-word"><span>Work</span></span></h2>
+            <div class="sh-meta">
+              <span class="meta">Professional · 04 projects</span>
+              <a href="work/?type=shipped" class="sh-link">All shipped work <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+        <ul class="work-index mt-6" data-reveal>
+          <li><a href="work/bhe-dashboards.html"><span class="meta">06</span><span class="wi-title">Agent &amp; Student Dashboards</span><span class="meta hidden md:block">BHE UNI · Live project</span><span class="meta hidden md:block">EdTech · Dashboard UI</span><span class="arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="work/smanager.html"><span class="meta">07</span><span class="wi-title">sManager</span><span class="meta hidden md:block">Sheba.xyz · Live project</span><span class="meta hidden md:block">Management apps</span><span class="arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="work/flagship.html"><span class="meta">08</span><span class="wi-title">Flagship</span><span class="meta hidden md:block">California, US · Remote · 2023–24</span><span class="meta hidden md:block">Accessibility · Responsive</span><span class="arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="work/dependopolis.html"><span class="meta">09</span><span class="wi-title">Dependopolis</span><span class="meta hidden md:block">London, UK · Remote · 2022–23</span><span class="meta hidden md:block">Web · Mobile apps · Platforms</span><span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+        <a href="work/" class="link-line font-medium inline-block mt-8" data-reveal>See all 16 projects, filterable by type and problem area <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         03 — Concepts & Explorations (light): self-initiated, clearly labelled
+         ================================================================= -->
+    <section id="concepts" class="section bg-paper-2/60" data-nav-section="concepts" aria-labelledby="concepts-title">
+      <div class="wrap">
+        <div class="sh" data-sh>
+          <span class="sh-rule" aria-hidden="true"></span>
+          <div class="sh-grid">
+            <span class="sh-num" aria-hidden="true" data-sh-num="03">03</span>
+            <h2 id="concepts-title" class="sh-title"><span class="sh-word"><span>Concepts</span></span> <span class="sh-word"><span>&amp;</span></span> <span class="sh-word"><span>Explorations</span></span></h2>
+            <div class="sh-meta">
+              <span class="meta">Self-initiated · 05 projects</span>
+              <a href="work/?type=concept" class="sh-link">Browse concepts <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="grid-editorial gap-y-6 mt-10">
+          <p class="col-span-4 md:col-span-6 lg:col-span-7 font-serif text-headline" data-reveal>Product concepts that explore <em>complex B2B problems</em>.</p>
+          <p class="col-span-4 md:col-span-5 lg:col-start-9 lg:col-span-4 self-end text-muted" data-reveal>My own work, not client projects and not shipped. They use fictional data and have no measured results. Each page labels what is documented, assumed or only proposed.</p>
+        </div>
+
+        <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-[var(--gutter)] gap-y-12 mt-[clamp(3rem,6vw,5rem)]">
+          <li data-reveal>
+            <a href="work/commerceos.html" class="concept-card">
+              <span class="flex flex-wrap items-center justify-between gap-2"><span class="badge-self">Self-initiated Concept</span><span class="meta">C1</span></span>
+              <span class="frame aspect-[16/10] block"><img src="assets/images/concepts/commerceos-dashboard-1200.webp" width="1200" height="750" loading="lazy" decoding="async" alt="CommerceOS dashboard with sales KPIs and a “Needs attention” queue (fictional data)." /></span>
+              <span class="concept-title">CommerceOS</span>
+              <span class="text-muted mt-1 text-[0.9375rem]">E-commerce ERP · prototype with 11 modules and 74 screens</span>
+              <span class="card-tags"><span class="tag">E-commerce ERP</span><span class="tag">Operations</span><span class="tag">Finance</span></span>
+            </a>
+          </li>
+          <li data-reveal>
+            <a href="work/riskos.html" class="concept-card">
+              <span class="flex flex-wrap items-center justify-between gap-2"><span class="badge-self">Self-initiated Concept</span><span class="meta">C2</span></span>
+              <span class="frame aspect-[16/10] block"><img src="assets/images/concepts/riskos-executive-1200.webp" width="1200" height="900" loading="lazy" decoding="async" alt="RiskOS executive risk dashboard with KPI cards and severity distribution (fictional data)." /></span>
+              <span class="concept-title">RiskOS</span>
+              <span class="text-muted mt-1 text-[0.9375rem]">Enterprise risk management platform · prototype</span>
+              <span class="card-tags"><span class="tag">SaaS</span><span class="tag">Risk</span><span class="tag">Dashboard</span></span>
+            </a>
+          </li>
+          <li data-reveal>
+            <a href="work/inventoryos.html" class="concept-card">
+              <span class="flex flex-wrap items-center justify-between gap-2"><span class="badge-self">Self-initiated Concept</span><span class="meta">C3</span></span>
+              <span class="frame aspect-[16/10] block"><span class="type-cover"><span class="meta">Prototype</span><span class="type-cover-title !text-[clamp(2rem,1.2rem+2.4vw,3.25rem)]">InventoryOS</span></span></span>
+              <span class="concept-title">InventoryOS</span>
+              <span class="text-muted mt-1 text-[0.9375rem]">Inventory management for B2B teams · working prototype</span>
+              <span class="card-tags"><span class="tag">B2B SaaS</span><span class="tag">Inventory</span></span>
+            </a>
+          </li>
+          <li data-reveal>
+            <a href="work/finflow.html" class="concept-card">
+              <span class="flex flex-wrap items-center justify-between gap-2"><span class="badge-self">Product Exploration</span><span class="meta">C4</span></span>
+              <span class="concept-title">FinFlow</span>
+              <span class="text-muted mt-1 text-[0.9375rem]">Business FinTech dashboard · in exploration, no interfaces yet</span>
+              <span class="card-tags"><span class="tag">FinTech</span><span class="tag">Dashboard</span></span>
+            </a>
+          </li>
+          <li data-reveal>
+            <a href="work/b2b-supply.html" class="concept-card">
+              <span class="flex flex-wrap items-center justify-between gap-2"><span class="badge-self">Product Exploration</span><span class="meta">C5</span></span>
+              <span class="concept-title">B2B Supply &amp; Distribution</span>
+              <span class="text-muted mt-1 text-[0.9375rem]">Ordering platform for distributors and retailers · problem framing</span>
+              <span class="card-tags"><span class="tag">B2B</span><span class="tag">Supply chain</span></span>
+            </a>
+          </li>
+        </ul>
+        <a href="work/?type=concept" class="link-line font-medium inline-block mt-12" data-reveal>Browse concepts in the project library <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         04 — Experience & About
+         ================================================================= -->
+    <section id="about" class="section" data-nav-section="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <div class="sh" data-sh>
+          <span class="sh-rule" aria-hidden="true"></span>
+          <div class="sh-grid">
+            <span class="sh-num" aria-hidden="true" data-sh-num="04">04</span>
+            <h2 id="about-title" class="sh-title"><span class="sh-word"><span>Experience</span></span> <span class="sh-word"><span>&amp;</span></span> <span class="sh-word"><span>About</span></span></h2>
+            <div class="sh-meta">
+              <span class="meta">Dhaka, BD · Since 2021</span>
+              <a href="assets/docs/Saiham_Hossain_Resume.pdf" class="sh-link" target="_blank" rel="noopener">Resume <span class="arrow arrow-ne" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-editorial gap-y-14 mt-10">
+          <!-- Left: philosophy + verified facts, pinned while the story scrolls (desktop) -->
+          <div class="col-span-4 md:col-span-8 lg:col-span-5">
+            <div class="about-pin">
+              <p class="font-serif text-statement" data-reveal>I start with the <em>problem</em>, not the screen.</p>
+              <dl class="glance mt-[clamp(2.5rem,5vw,4rem)]" data-reveal>
+                <div><dt class="meta">Years designing products</dt><dd class="glance-num">5+</dd></div>
+                <div><dt class="meta">Less drop-off · BHE UNI</dt><dd class="glance-num">30%</dd></div>
+                <div><dt class="meta">Product teams</dt><dd class="glance-num">4</dd></div>
+                <div><dt class="meta">Countries · BD, UK, US</dt><dd class="glance-num">3</dd></div>
+              </dl>
+            </div>
+          </div>
+
+          <!-- Right: one continuous story — intro, principles, experience, credentials -->
+          <div class="col-span-4 md:col-span-8 lg:col-start-7 lg:col-span-6">
+            <p class="text-lead text-ink max-w-[40ch]" data-reveal>For more than five years I’ve designed SaaS platforms, CRM systems, scholarship portals, FinTech dashboards, responsive websites and mobile apps.</p>
+
+            <ol class="principles mt-10">
+              <li data-reveal>
+                <p class="meta !text-ink">Structure first</p>
+                <p>My work begins with research, user flows and information architecture, so a product has a clear structure before it has a visual style. At BHE UNI that approach shaped the redesign of a scholarship application platform that reduced user drop-off by 30%.</p>
+              </li>
+              <li data-reveal>
+                <p class="meta !text-ink">Close to the team</p>
+                <p>I’ve worked in-house in Dhaka and remotely with teams in London and California: running design workshops, communicating with stakeholders, and staying close to developers through handoff in Agile teams.</p>
+              </li>
+              <li data-reveal>
+                <p class="meta !text-ink">AI in the workflow</p>
+                <p>AI is part of my everyday workflow. I use it to accelerate UX research, generate ideas, optimise user flows and streamline prototyping.</p>
+              </li>
+            </ol>
+
+            <div id="experience" class="flex items-baseline justify-between border-b border-ink pb-3 mt-[clamp(4rem,8vw,6rem)]" data-reveal>
+              <h3 class="meta !text-ink">Experience</h3>
+              <span class="meta">2021 — Present · (04)</span>
+            </div>
+            <ol class="timeline">
+              <li class="is-current" data-reveal>
+                <p class="meta !text-ink">Sep 2023 — Present · Current</p>
+                <div class="timeline-head">
+                  <h4 class="timeline-org">BHE UNI</h4>
+                  <p class="meta">Bangladesh</p>
+                </div>
+                <p class="font-medium mt-2">UI/UX Designer · Product Designer</p>
+                <ul class="timeline-points">
+                  <li>Led the UX redesign of the scholarship application platform, reducing user drop-off by 30%.</li>
+                  <li>Created CRM dashboard interfaces for student applications and agent workflows.</li>
+                </ul>
+              </li>
+              <li data-reveal>
+                <p class="meta">Oct 2023 — Jan 2024</p>
+                <div class="timeline-head">
+                  <h4 class="timeline-org">Flagship</h4>
+                  <p class="meta">California, US · Remote</p>
+                </div>
+                <p class="font-medium mt-2">UI/UX Designer</p>
+                <ul class="timeline-points">
+                  <li>Improved product experiences through accessibility-focused, responsive design.</li>
+                  <li>Conducted usability assessments on advanced prototypes to enhance the user experience.</li>
+                </ul>
+              </li>
+              <li data-reveal>
+                <p class="meta">Nov 2022 — Aug 2023</p>
+                <div class="timeline-head">
+                  <h4 class="timeline-org">Dependopolis Consulting Limited</h4>
+                  <p class="meta">London, UK · Remote</p>
+                </div>
+                <p class="font-medium mt-2">UI/UX Designer</p>
+                <ul class="timeline-points">
+                  <li>Designed user-friendly interfaces for websites, mobile apps and digital platforms.</li>
+                  <li>Conducted user research and usability testing on high-fidelity prototypes.</li>
+                </ul>
+              </li>
+              <li data-reveal>
+                <p class="meta">May 2021 — Apr 2022</p>
+                <div class="timeline-head">
+                  <h4 class="timeline-org">Big Gorilla Apps</h4>
+                  <p class="meta">London, UK · Remote</p>
+                </div>
+                <p class="font-medium mt-2">Junior UI/UX Designer</p>
+                <ul class="timeline-points">
+                  <li>Delivered wireframes, prototypes and pixel-ready UI using reusable design systems.</li>
+                  <li>Created wireframes and user personas aligned with product needs.</li>
+                </ul>
+              </li>
+            </ol>
+
+            <div class="flex items-baseline justify-between border-b border-ink pb-3 mt-[clamp(4rem,8vw,6rem)]" data-reveal>
+              <h3 class="meta !text-ink">Credentials &amp; toolkit</h3>
+              <a href="assets/docs/Saiham_Hossain_Resume.pdf" target="_blank" rel="noopener" class="meta !text-ink link-line">Resume (PDF) <span class="arrow arrow-ne" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+            </div>
+            <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-[var(--gutter)] gap-y-7 pt-6 text-[0.9375rem]" data-reveal>
+              <div><dt class="meta">Education</dt><dd class="mt-1">BA (Hons), Dhaka College, University of Dhaka (2019)</dd></div>
+              <div><dt class="meta">Certification</dt><dd class="mt-1">Google UX Design Certificate (2022)<br />UX Design Theory, Uxcel (2022)</dd></div>
+              <div><dt class="meta">Tools</dt><dd class="mt-1">Figma, FigJam, Adobe XD, Sketch, Illustrator, Photoshop, Miro</dd></div>
+              <div><dt class="meta">Workflow</dt><dd class="mt-1">Jira, Notion, ClickUp, Trello, Zeplin</dd></div>
+            </dl>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- =================================================================
-         03 — Product Solutions (dark): challenges mapped to work
+         05 — How I work: process + expertise
          ================================================================= -->
-    <section id="solutions" class="section bg-ink text-paper" data-nav-section="solutions" data-dark-section aria-labelledby="solutions-title">
+    <section id="approach" class="section" aria-labelledby="approach-title">
       <div class="wrap">
-        <div class="flex items-baseline justify-between gap-4 border-t border-paper/30 pt-4" data-reveal>
-          <span class="meta !text-paper">03</span>
-          <h2 class="meta !text-paper">Product Solutions</h2>
-          <span class="meta !text-paper/60">(05)</span>
+        <div class="sh" data-sh>
+          <span class="sh-rule" aria-hidden="true"></span>
+          <div class="sh-grid">
+            <span class="sh-num" aria-hidden="true" data-sh-num="05">05</span>
+            <h2 id="approach-title" class="sh-title"><span class="sh-word"><span>How</span></span> <span class="sh-word"><span>I</span></span> <span class="sh-word"><span>Work</span></span></h2>
+            <div class="sh-meta">
+              <span class="meta">Process · Expertise · 06 stages</span>
+            </div>
+          </div>
         </div>
         <div class="grid-editorial gap-y-8 mt-10">
-          <p id="solutions-title" class="col-span-4 md:col-span-8 lg:col-span-9 font-serif text-headline" data-reveal>Beyond interfaces. Designing solutions around <em>real product challenges</em>.</p>
-          <p class="col-span-4 md:col-span-5 lg:col-start-10 lg:col-span-3 self-end text-paper/65" data-reveal>Five problem areas I keep returning to, linked to the professional work and self-initiated concepts that explore them.</p>
+          <p class="col-span-4 md:col-span-8 lg:col-span-7 font-serif text-headline" data-reveal>Understand, structure, design, validate, <em>refine</em>.</p>
+          <p class="col-span-4 md:col-span-5 lg:col-start-9 lg:col-span-4 self-end text-muted" data-reveal>Product design for teams with complex workflows, from research and information architecture to design systems and developer handoff.</p>
         </div>
 
-        <ol class="mt-[clamp(3.5rem,7vw,6rem)] border-b border-paper/18" data-solutions>
-          <li class="solution-row" data-reveal>
-            <div class="flex gap-5">
-              <span class="meta !text-paper/60 pt-2">01</span>
-              <div>
-                <h3 class="font-serif text-title">Business operations &amp; workflow</h3>
-                <p class="text-paper/65 mt-2 max-w-[40ch]">Multi-step processes that span several roles, where a clear structure matters more than any single screen.</p>
-              </div>
-            </div>
-            <span class="solution-line" data-connect aria-hidden="true"></span>
-            <ul class="sol-list" aria-label="Related work">
-              <li><a class="sol-proj" href="work/bhe-crm.html">
-                <span class="sol-mark sol-mark--live" aria-hidden="true"></span>
-                <span class="sol-text"><span class="sol-name">BHE UNI CRM</span><span class="sol-meta">Live · BHE UNI · CRM</span></span>
-                <span class="sol-arrow" aria-hidden="true">→</span><img class="sol-thumb" src="assets/images/bhe-crm-dashboard-1200.webp" alt="" width="1200" height="750" loading="lazy" decoding="async">
-              </a></li>
-              <li><a class="sol-proj" href="work/ukmc.html">
-                <span class="sol-mark sol-mark--live" aria-hidden="true"></span>
-                <span class="sol-text"><span class="sol-name">UKMC system</span><span class="sol-meta">Live · UKMC · Management system</span></span>
-                <span class="sol-arrow" aria-hidden="true">→</span>
-              </a></li>
-              <li><a class="sol-proj" href="work/smanager.html">
-                <span class="sol-mark sol-mark--live" aria-hidden="true"></span>
-                <span class="sol-text"><span class="sol-name">sManager</span><span class="sol-meta">Live · Sheba.xyz · Management apps</span></span>
-                <span class="sol-arrow" aria-hidden="true">→</span>
-              </a></li>
-            </ul>
+        <ol class="process-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-[var(--gutter)] gap-y-14 mt-[clamp(3.5rem,7vw,6rem)]">
+          <li>
+            <div class="process-rule" aria-hidden="true"></div>
+            <p class="meta mt-4" data-reveal>01</p>
+            <h3 class="font-serif text-title mt-6" data-reveal>Understand</h3>
+            <p class="text-muted mt-3 max-w-[34ch]" data-reveal>Research users, business goals and constraints before proposing a single screen.</p>
           </li>
-          <li class="solution-row" data-reveal>
-            <div class="flex gap-5">
-              <span class="meta !text-paper/60 pt-2">02</span>
-              <div>
-                <h3 class="font-serif text-title">CRM &amp; customer management</h3>
-                <p class="text-paper/65 mt-2 max-w-[40ch]">Leads, applications and relationships that move through stages, with different views for staff, agents and customers.</p>
-              </div>
-            </div>
-            <span class="solution-line" data-connect aria-hidden="true"></span>
-            <ul class="sol-list" aria-label="Related work">
-              <li><a class="sol-proj" href="work/bhe-crm.html">
-                <span class="sol-mark sol-mark--live" aria-hidden="true"></span>
-                <span class="sol-text"><span class="sol-name">BHE UNI CRM</span><span class="sol-meta">Live · BHE UNI · CRM</span></span>
-                <span class="sol-arrow" aria-hidden="true">→</span><img class="sol-thumb" src="assets/images/bhe-crm-dashboard-1200.webp" alt="" width="1200" height="750" loading="lazy" decoding="async">
-              </a></li>
-              <li><a class="sol-proj" href="work/bhe-dashboards.html">
-                <span class="sol-mark sol-mark--live" aria-hidden="true"></span>
-                <span class="sol-text"><span class="sol-name">Agent &amp; Student Dashboards</span><span class="sol-meta">Live · BHE UNI · Dashboard UI</span></span>
-                <span class="sol-arrow" aria-hidden="true">→</span>
-              </a></li>
-              <li><a class="sol-proj" href="work/bhe-scholarship.html">
-                <span class="sol-mark sol-mark--live" aria-hidden="true"></span>
-                <span class="sol-text"><span class="sol-name">Scholarship Platform</span><span class="sol-meta">Live · BHE UNI · UX redesign</span></span>
-                <span class="sol-arrow" aria-hidden="true">→</span>
-              </a></li>
-            </ul>
+          <li>
+            <div class="process-rule" aria-hidden="true"></div>
+            <p class="meta mt-4" data-reveal>02</p>
+            <h3 class="font-serif text-title mt-6" data-reveal>Structure</h3>
+            <p class="text-muted mt-3 max-w-[34ch]" data-reveal>Map user flows and information architecture so the product has a clear backbone.</p>
           </li>
-          <li class="solution-row" data-reveal>
-            <div class="flex gap-5">
-              <span class="meta !text-paper/60 pt-2">03</span>
-              <div>
-                <h3 class="font-serif text-title">Financial visibility &amp; reporting</h3>
-                <p class="text-paper/65 mt-2 max-w-[40ch]">Dense numbers turned into dashboards that show where money is and what needs attention.</p>
-              </div>
-            </div>
-            <span class="solution-line" data-connect aria-hidden="true"></span>
-            <ul class="sol-list" aria-label="Related work">
-              <li><a class="sol-proj" href="work/finflow.html">
-                <span class="sol-mark sol-mark--concept" aria-hidden="true"></span>
-                <span class="sol-text"><span class="sol-name">FinFlow</span><span class="sol-meta">Concept · Self-initiated · Finance</span></span>
-                <span class="sol-arrow" aria-hidden="true">→</span>
-              </a></li>
-              <li><a class="sol-proj" href="work/commerceos.html">
-                <span class="sol-mark sol-mark--concept" aria-hidden="true"></span>
-                <span class="sol-text"><span class="sol-name">CommerceOS finance</span><span class="sol-meta">Concept · Self-initiated · Commerce</span></span>
-                <span class="sol-arrow" aria-hidden="true">→</span><img class="sol-thumb" src="assets/images/concepts/commerceos-finance-1200.webp" alt="" width="1200" height="750" loading="lazy" decoding="async">
-              </a></li>
-            </ul>
+          <li>
+            <div class="process-rule" aria-hidden="true"></div>
+            <p class="meta mt-4" data-reveal>03</p>
+            <h3 class="font-serif text-title mt-6" data-reveal>Explore</h3>
+            <p class="text-muted mt-3 max-w-[34ch]" data-reveal>Wireframe and prototype several directions quickly, then narrow down with the team.</p>
           </li>
-          <li class="solution-row" data-reveal>
-            <div class="flex gap-5">
-              <span class="meta !text-paper/60 pt-2">04</span>
-              <div>
-                <h3 class="font-serif text-title">Inventory &amp; commerce operations</h3>
-                <p class="text-paper/65 mt-2 max-w-[40ch]">Stock, orders, warehouses and suppliers kept in one consistent system with a traceable history.</p>
-              </div>
-            </div>
-            <span class="solution-line" data-connect aria-hidden="true"></span>
-            <ul class="sol-list" aria-label="Related work">
-              <li><a class="sol-proj" href="work/commerceos.html">
-                <span class="sol-mark sol-mark--concept" aria-hidden="true"></span>
-                <span class="sol-text"><span class="sol-name">CommerceOS</span><span class="sol-meta">Concept · Self-initiated · Commerce</span></span>
-                <span class="sol-arrow" aria-hidden="true">→</span><img class="sol-thumb" src="assets/images/concepts/commerceos-inventory-1200.webp" alt="" width="1200" height="750" loading="lazy" decoding="async">
-              </a></li>
-              <li><a class="sol-proj" href="work/inventoryos.html">
-                <span class="sol-mark sol-mark--concept" aria-hidden="true"></span>
-                <span class="sol-text"><span class="sol-name">InventoryOS</span><span class="sol-meta">Concept · Self-initiated · Inventory</span></span>
-                <span class="sol-arrow" aria-hidden="true">→</span>
-              </a></li>
-              <li><a class="sol-proj" href="work/b2b-supply.html">
-                <span class="sol-mark sol-mark--concept" aria-hidden="true"></span>
-                <span class="sol-text"><span class="sol-name">B2B Supply</span><span class="sol-meta">Concept · Self-initiated · Supply chain</span></span>
-                <span class="sol-arrow" aria-hidden="true">→</span>
-              </a></li>
-            </ul>
+          <li>
+            <div class="process-rule" aria-hidden="true"></div>
+            <p class="meta mt-4" data-reveal>04</p>
+            <h3 class="font-serif text-title mt-6" data-reveal>Design</h3>
+            <p class="text-muted mt-3 max-w-[34ch]" data-reveal>Craft high-fidelity, accessible UI on reusable components and a consistent design system.</p>
           </li>
-          <li class="solution-row" data-reveal>
-            <div class="flex gap-5">
-              <span class="meta !text-paper/60 pt-2">05</span>
-              <div>
-                <h3 class="font-serif text-title">Enterprise risk management</h3>
-                <p class="text-paper/65 mt-2 max-w-[40ch]">Risk, compliance and audit work that needs a shared register, clear ownership and executive reporting.</p>
-              </div>
-            </div>
-            <span class="solution-line" data-connect aria-hidden="true"></span>
-            <ul class="sol-list" aria-label="Related work">
-              <li><a class="sol-proj" href="work/riskos.html">
-                <span class="sol-mark sol-mark--concept" aria-hidden="true"></span>
-                <span class="sol-text"><span class="sol-name">RiskOS</span><span class="sol-meta">Concept · Self-initiated · Risk</span></span>
-                <span class="sol-arrow" aria-hidden="true">→</span><img class="sol-thumb" src="assets/images/concepts/riskos-executive-1200.webp" alt="" width="1200" height="750" loading="lazy" decoding="async">
-              </a></li>
-            </ul>
+          <li>
+            <div class="process-rule" aria-hidden="true"></div>
+            <p class="meta mt-4" data-reveal>05</p>
+            <h3 class="font-serif text-title mt-6" data-reveal>Validate</h3>
+            <p class="text-muted mt-3 max-w-[34ch]" data-reveal>Run usability testing on prototypes and refine based on what real users do.</p>
+          </li>
+          <li>
+            <div class="process-rule" aria-hidden="true"></div>
+            <p class="meta mt-4" data-reveal>06</p>
+            <h3 class="font-serif text-title mt-6" data-reveal>Refine</h3>
+            <p class="text-muted mt-3 max-w-[34ch]" data-reveal>Stay close to developers and stakeholders through handoff and QA, and keep improving what ships.</p>
           </li>
         </ol>
-        <p class="sol-legend meta !text-paper/55 mt-6" data-reveal><span><span class="sol-mark sol-mark--live" aria-hidden="true"></span>Live — shipped professional work</span><span><span class="sol-mark sol-mark--concept" aria-hidden="true"></span>Concept — self-initiated, not client work, no measured results</span></p>
-      </div>
-    </section>
 
-    <!-- =================================================================
-         04 — Expertise
-         ================================================================= -->
-    <section id="services" class="section" aria-labelledby="services-title">
-      <div class="wrap">
-        <div class="section-head" data-reveal>
-          <span class="meta !text-ink">04</span>
-          <h2 id="services-title" class="meta !text-ink">Expertise</h2>
-          <span class="meta">(06)</span>
+        <div id="services" class="flex items-baseline justify-between border-b border-ink pb-3 mt-[clamp(4.5rem,9vw,7.5rem)]" data-reveal>
+          <h3 class="meta !text-ink">Where I’m most useful</h3>
+          <span class="meta">Pick an area · (06)</span>
         </div>
-
-        <div class="grid-editorial gap-y-8 mt-10">
-          <p class="col-span-4 md:col-span-8 lg:col-span-7 font-serif text-headline" data-reveal>Where I’m most <em>useful</em>.</p>
-          <p class="col-span-4 md:col-span-5 lg:col-start-9 lg:col-span-4 self-end text-muted" data-reveal>Product design for teams with complex workflows, from research and information architecture to design systems and developer handoff. Pick an area to see what it includes.</p>
-        </div>
-
-        <ol class="xp mt-[clamp(3rem,6vw,5rem)]" data-accordion>
+        <ol class="xp !border-t-0" data-accordion>
           <li class="xp-item is-open" data-reveal>
             <h3>
               <button type="button" class="xp-trigger" id="xp-btn-01" aria-expanded="true" aria-controls="xp-panel-01">
@@ -646,7 +725,25 @@
                       <ul class="xp-tags"><li>Front-end Design (HTML, CSS, JS)</li><li>Interaction Design</li><li>Website Motion</li></ul>
                     </div>
                   </div>
-                  <p class="xp-related"><span class="meta">Related work</span> <a href="#build">How this website was built</a></p>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-x-[var(--gutter)] gap-y-6 mt-7">
+                    <div class="border-t border-line pt-4">
+                      <p class="meta">What AI does</p>
+                      <ul class="mt-3 space-y-2 text-muted text-[0.9375rem]">
+                        <li>Writes and refactors markup, styles and scripts</li>
+                        <li>Turns a design note into a first working version fast</li>
+                        <li>Handles repetitive work, like generating 16 project pages from one data file</li>
+                      </ul>
+                    </div>
+                    <div class="border-t border-line pt-4">
+                      <p class="meta">What I own</p>
+                      <ul class="mt-3 space-y-2 text-muted text-[0.9375rem]">
+                        <li>Visual direction, typography and layout</li>
+                        <li>Motion timing, easing and when not to animate</li>
+                        <li>Content, accuracy and the final check in the browser</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <p class="xp-related"><span class="meta">Working example</span> <span class="text-[0.9375rem]">This website: I set the design and direction, and built it with AI (Claude Code) as a coding partner using HTML, Tailwind CSS, GSAP and Lenis.</span></p>
                 </div>
               </div>
             </div>
@@ -656,243 +753,20 @@
     </section>
 
     <!-- =================================================================
-         05 — Design approach
-         ================================================================= -->
-    <section id="approach" class="section bg-paper-2/60" aria-labelledby="approach-title">
-      <div class="wrap">
-        <div class="section-head" data-reveal>
-          <span class="meta !text-ink">05</span>
-          <h2 id="approach-title" class="meta !text-ink">Design Approach</h2>
-          <span class="meta">(06)</span>
-        </div>
-        <p class="font-serif text-headline mt-10 max-w-[20ch]" data-reveal>Understand, structure, design, validate, <em>refine</em>.</p>
-
-        <ol class="process-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-[var(--gutter)] gap-y-14 mt-[clamp(3.5rem,7vw,6rem)]">
-          <li>
-            <div class="process-rule" aria-hidden="true"></div>
-            <p class="meta mt-4" data-reveal>01</p>
-            <h3 class="font-serif text-title mt-6" data-reveal>Understand</h3>
-            <p class="text-muted mt-3 max-w-[34ch]" data-reveal>Research users, business goals and constraints before proposing a single screen.</p>
-          </li>
-          <li>
-            <div class="process-rule" aria-hidden="true"></div>
-            <p class="meta mt-4" data-reveal>02</p>
-            <h3 class="font-serif text-title mt-6" data-reveal>Structure</h3>
-            <p class="text-muted mt-3 max-w-[34ch]" data-reveal>Map user flows and information architecture so the product has a clear backbone.</p>
-          </li>
-          <li>
-            <div class="process-rule" aria-hidden="true"></div>
-            <p class="meta mt-4" data-reveal>03</p>
-            <h3 class="font-serif text-title mt-6" data-reveal>Explore</h3>
-            <p class="text-muted mt-3 max-w-[34ch]" data-reveal>Wireframe and prototype several directions quickly, then narrow down with the team.</p>
-          </li>
-          <li>
-            <div class="process-rule" aria-hidden="true"></div>
-            <p class="meta mt-4" data-reveal>04</p>
-            <h3 class="font-serif text-title mt-6" data-reveal>Design</h3>
-            <p class="text-muted mt-3 max-w-[34ch]" data-reveal>Craft high-fidelity, accessible UI on reusable components and a consistent design system.</p>
-          </li>
-          <li>
-            <div class="process-rule" aria-hidden="true"></div>
-            <p class="meta mt-4" data-reveal>05</p>
-            <h3 class="font-serif text-title mt-6" data-reveal>Validate</h3>
-            <p class="text-muted mt-3 max-w-[34ch]" data-reveal>Run usability testing on prototypes and refine based on what real users do.</p>
-          </li>
-          <li>
-            <div class="process-rule" aria-hidden="true"></div>
-            <p class="meta mt-4" data-reveal>06</p>
-            <h3 class="font-serif text-title mt-6" data-reveal>Refine</h3>
-            <p class="text-muted mt-3 max-w-[34ch]" data-reveal>Stay close to developers and stakeholders through handoff and QA, and keep improving what ships.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- =================================================================
-         06 — AI-assisted build: how I take designs into working front-end
-         ================================================================= -->
-    <section id="build" class="section bg-ink text-paper" data-dark-section aria-labelledby="build-title">
-      <div class="wrap">
-        <div class="flex items-baseline justify-between gap-4 border-t border-paper/30 pt-4" data-reveal>
-          <span class="meta !text-paper">06</span>
-          <h2 class="meta !text-paper">AI-Assisted Build</h2>
-          <span class="meta !text-paper/60">(04)</span>
-        </div>
-        <div class="grid-editorial gap-y-8 mt-10">
-          <p id="build-title" class="col-span-4 md:col-span-8 lg:col-span-9 font-serif text-headline" data-reveal>Designs that ship as <em>working front-end</em>, not only mockups.</p>
-          <p class="col-span-4 md:col-span-5 lg:col-start-10 lg:col-span-3 self-end text-paper/65" data-reveal>I use AI as a coding partner to turn my designs into real HTML, CSS and motion. I set the direction and check every result. This website is the working example.</p>
-        </div>
-
-        <ol class="build-flow mt-[clamp(3.5rem,7vw,6rem)]" data-flow>
-          <li class="build-step" data-reveal>
-            <span class="build-dot" aria-hidden="true"></span>
-            <span class="build-line" data-connect aria-hidden="true"></span>
-            <p class="meta !text-paper/60">01</p>
-            <h3 class="font-serif text-title mt-3">Direct</h3>
-            <p class="text-paper/65 mt-3 max-w-[32ch]">Design decisions come first: layout, type scale, colour tokens and how each element should move.</p>
-            <ul class="build-tags"><li>Layout</li><li>Design tokens</li><li>Motion intent</li></ul>
-          </li>
-          <li class="build-step" data-reveal>
-            <span class="build-dot" aria-hidden="true"></span>
-            <span class="build-line" data-connect aria-hidden="true"></span>
-            <p class="meta !text-paper/60">02</p>
-            <h3 class="font-serif text-title mt-3">Generate</h3>
-            <p class="text-paper/65 mt-3 max-w-[32ch]">AI writes semantic HTML and Tailwind CSS from those tokens, one section at a time, so the build follows the design.</p>
-            <ul class="build-tags"><li>Claude Code</li><li>HTML</li><li>Tailwind CSS</li></ul>
-          </li>
-          <li class="build-step" data-reveal>
-            <span class="build-dot" aria-hidden="true"></span>
-            <span class="build-line" data-connect aria-hidden="true"></span>
-            <p class="meta !text-paper/60">03</p>
-            <h3 class="font-serif text-title mt-3">Animate</h3>
-            <p class="text-paper/65 mt-3 max-w-[32ch]">Scroll and interaction motion, with timing and easing tuned by eye in the browser.</p>
-            <ul class="build-tags"><li>GSAP</li><li>ScrollTrigger</li><li>Lenis</li></ul>
-          </li>
-          <li class="build-step" data-reveal>
-            <span class="build-dot" aria-hidden="true"></span>
-            <p class="meta !text-paper/60">04</p>
-            <h3 class="font-serif text-title mt-3">Review</h3>
-            <p class="text-paper/65 mt-3 max-w-[32ch]">I check every change across screen sizes, with the keyboard and with reduced motion before it stays in.</p>
-            <ul class="build-tags"><li>Responsive</li><li>Accessibility</li><li>Reduced motion</li></ul>
-          </li>
-        </ol>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-[var(--gutter)] gap-y-10 mt-[clamp(4rem,8vw,7rem)]">
-          <div class="border-t border-paper/18 pt-5" data-reveal>
-            <p class="meta !text-paper/60">What AI does</p>
-            <ul class="build-list mt-5">
-              <li>Writes and refactors markup, styles and scripts</li>
-              <li>Turns a design note into a first working version fast</li>
-              <li>Handles repetitive work, like generating 16 project pages from one data file</li>
-            </ul>
-          </div>
-          <div class="border-t border-paper/18 pt-5" data-reveal>
-            <p class="meta !text-paper/60">What I own</p>
-            <ul class="build-list mt-5">
-              <li>Visual direction, typography and layout</li>
-              <li>Motion timing, easing and when not to animate</li>
-              <li>Content, accuracy and the final check in the browser</li>
-            </ul>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- =================================================================
-         07 — Experience
-         ================================================================= -->
-    <section id="experience" class="section" aria-labelledby="experience-title">
-      <div class="wrap">
-        <div class="section-head" data-reveal>
-          <span class="meta !text-ink">07</span>
-          <h2 id="experience-title" class="meta !text-ink">Experience</h2>
-          <span class="meta">(04)</span>
-        </div>
-
-        <ol class="mt-10">
-          <li class="grid-editorial gap-y-4 border-b border-line py-10" data-reveal>
-            <p class="meta col-span-4 md:col-span-2 lg:col-span-3 !text-ink pt-3 flex items-center gap-2 self-start"><span class="pulse" aria-hidden="true"></span>Sep 2023 — Present</p>
-            <div class="col-span-4 md:col-span-6 lg:col-span-4">
-              <h3 class="font-serif text-title">BHE UNI</h3>
-              <p class="text-muted mt-1">Bangladesh</p>
-            </div>
-            <div class="col-span-4 md:col-start-3 md:col-span-6 lg:col-start-8 lg:col-span-5">
-              <p class="font-medium">UI/UX Designer · Product Designer</p>
-              <ul class="mt-3 space-y-2 text-muted">
-                <li>Led the UX redesign of the scholarship application platform, reducing user drop-off by 30%.</li>
-                <li>Created CRM dashboard interfaces for student applications and agent workflows.</li>
-              </ul>
-            </div>
-          </li>
-          <li class="grid-editorial gap-y-4 border-b border-line py-10" data-reveal>
-            <p class="meta col-span-4 md:col-span-2 lg:col-span-3 pt-3">Oct 2023 — Jan 2024</p>
-            <div class="col-span-4 md:col-span-6 lg:col-span-4">
-              <h3 class="font-serif text-title">Flagship</h3>
-              <p class="text-muted mt-1">California, US · Remote</p>
-            </div>
-            <div class="col-span-4 md:col-start-3 md:col-span-6 lg:col-start-8 lg:col-span-5">
-              <p class="font-medium">UI/UX Designer</p>
-              <ul class="mt-3 space-y-2 text-muted">
-                <li>Improved product experiences through accessibility-focused, responsive design.</li>
-                <li>Conducted usability assessments on advanced prototypes to enhance the user experience.</li>
-              </ul>
-            </div>
-          </li>
-          <li class="grid-editorial gap-y-4 border-b border-line py-10" data-reveal>
-            <p class="meta col-span-4 md:col-span-2 lg:col-span-3 pt-3">Nov 2022 — Aug 2023</p>
-            <div class="col-span-4 md:col-span-6 lg:col-span-4">
-              <h3 class="font-serif text-title">Dependopolis Consulting Limited</h3>
-              <p class="text-muted mt-1">London, UK · Remote</p>
-            </div>
-            <div class="col-span-4 md:col-start-3 md:col-span-6 lg:col-start-8 lg:col-span-5">
-              <p class="font-medium">UI/UX Designer</p>
-              <ul class="mt-3 space-y-2 text-muted">
-                <li>Designed user-friendly interfaces for websites, mobile apps and digital platforms.</li>
-                <li>Conducted user research and usability testing on high-fidelity prototypes.</li>
-              </ul>
-            </div>
-          </li>
-          <li class="grid-editorial gap-y-4 border-b border-line py-10" data-reveal>
-            <p class="meta col-span-4 md:col-span-2 lg:col-span-3 pt-3">May 2021 — Apr 2022</p>
-            <div class="col-span-4 md:col-span-6 lg:col-span-4">
-              <h3 class="font-serif text-title">Big Gorilla Apps</h3>
-              <p class="text-muted mt-1">London, UK · Remote</p>
-            </div>
-            <div class="col-span-4 md:col-start-3 md:col-span-6 lg:col-start-8 lg:col-span-5">
-              <p class="font-medium">Junior UI/UX Designer</p>
-              <ul class="mt-3 space-y-2 text-muted">
-                <li>Delivered wireframes, prototypes and pixel-ready UI using reusable design systems.</li>
-                <li>Created wireframes and user personas aligned with product needs.</li>
-              </ul>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- =================================================================
-         08 — About
-         ================================================================= -->
-    <section id="about" class="section pt-[clamp(3rem,6vw,5rem)]" data-nav-section="about" aria-labelledby="about-title">
-      <div class="wrap">
-        <div class="section-head" data-reveal>
-          <span class="meta !text-ink">08</span>
-          <h2 id="about-title" class="meta !text-ink">About</h2>
-          <span class="meta">Dhaka, BD</span>
-        </div>
-
-        <div class="grid-editorial gap-y-12 mt-10">
-          <p class="col-span-4 md:col-span-8 lg:col-span-6 font-serif text-statement" data-reveal>
-            I start with the <em>problem</em>, not the screen.
-          </p>
-
-          <div class="col-span-4 md:col-span-6 lg:col-start-8 lg:col-span-5 space-y-5 text-ink/80 text-[1.0625rem]" data-reveal>
-            <p>For more than five years I’ve designed SaaS platforms, CRM systems, scholarship portals, FinTech dashboards, responsive websites and mobile apps.</p>
-            <p>My work begins with research, user flows and information architecture, so a product has a clear structure before it has a visual style. At BHE UNI that approach shaped the redesign of a scholarship application platform that reduced user drop-off by 30%.</p>
-            <p>I’ve worked in-house in Dhaka and remotely with teams in London and California: running design workshops, communicating with stakeholders, and staying close to developers through handoff in Agile teams.</p>
-            <p>AI is part of my everyday workflow. I use it to accelerate UX research, generate ideas, optimise user flows and streamline prototyping.</p>
-          </div>
-
-          <dl class="col-span-4 md:col-span-8 lg:col-start-8 lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-x-[var(--gutter)] gap-y-6 border-t border-line pt-8 text-[0.9375rem]" data-reveal>
-            <div><dt class="meta">Education</dt><dd class="mt-1">BA (Hons), Dhaka College, University of Dhaka (2019)</dd></div>
-            <div><dt class="meta">Certification</dt><dd class="mt-1">Google UX Design Certificate (2022)<br />UX Design Theory, Uxcel (2022)</dd></div>
-            <div><dt class="meta">Tools</dt><dd class="mt-1">Figma, FigJam, Adobe XD, Sketch, Illustrator, Photoshop, Miro</dd></div>
-            <div><dt class="meta">Workflow</dt><dd class="mt-1">Jira, Notion, ClickUp, Trello, Zeplin</dd></div>
-          </dl>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================
-         09 — Contact + footer
+         06 — Contact + footer
          ================================================================= -->
     <section id="contact" class="bg-ink text-paper pt-[var(--section-y)]" data-nav-section="contact" data-dark-section aria-labelledby="contact-title">
       <div class="wrap">
-        <div class="flex items-baseline justify-between gap-4 border-t border-paper/30 pt-4" data-reveal>
-          <span class="meta !text-paper">09</span>
-          <span class="meta !text-paper">Contact</span>
-          <span class="meta !text-paper/60">(Let’s talk)</span>
+        <div class="sh sh--dark" data-sh>
+          <span class="sh-rule" aria-hidden="true"></span>
+          <div class="sh-grid">
+            <span class="sh-num" aria-hidden="true" data-sh-num="06">06</span>
+            <p class="sh-title"><span class="sh-word"><span>Contact</span></span></p>
+            <div class="sh-meta">
+              <span class="meta">Open to senior roles &amp; projects</span>
+              <a href="mailto:saiham.info21@gmail.com" class="sh-link">Email me <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </div>
         </div>
 
         <h2 id="contact-title" class="font-serif text-display mt-[clamp(3rem,7vw,6rem)]">
@@ -948,7 +822,7 @@
   <script src="js/vendor/ScrollTrigger.min.js" defer></script>
   <script src="js/vendor/lenis.min.js" defer></script>
   <script src="js/navigation.js?v=20261213" defer></script>
-  <script src="js/animations.js?v=20261213b" defer></script>
+  <script src="js/animations.js?v=20261214b" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>

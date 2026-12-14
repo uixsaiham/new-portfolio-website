@@ -503,6 +503,14 @@
   @media (min-width: 768px) { .cs-summary .is-wide { grid-column: span 2; } }
   .cs-summary dd { max-width: 44ch; }
   .cs-details { display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem; margin-top: 1.25rem; }
+  .cs-live {
+    display: inline-flex; align-items: center; gap: 0.6rem; margin-top: 1.5rem; height: 2.75rem; padding-inline: 1.25rem;
+    border: 1px solid var(--color-ink); border-radius: 999px; font-size: 0.9375rem; font-weight: 500;
+    transition: background-color 0.4s var(--ease-editorial), color 0.4s var(--ease-editorial);
+  }
+  .cs-live:hover, .cs-live:focus-visible { background: var(--color-ink); color: var(--color-paper); }
+  .cs-live--dark { border-color: rgb(247 246 242 / 0.4); }
+  .cs-live--dark:hover, .cs-live--dark:focus-visible { background: var(--color-paper); color: var(--color-ink); }
 
   /* Typographic cover, used until a project's screenshots are added */
   .type-cover {

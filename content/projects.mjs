@@ -27,6 +27,15 @@ const IMG = {
   cosMobile: { src: 'assets/images/concepts/commerceos-mobile-inventory.webp', w: 780, h: 1688, alt: 'CommerceOS inventory overview on a phone.' },
   riskExec: { src: 'assets/images/concepts/riskos-executive.webp', src1200: 'assets/images/concepts/riskos-executive-1200.webp', w: 2400, h: 1800, alt: 'RiskOS executive risk dashboard with a written posture summary, KPI cards, severity distribution and inherent versus residual exposure (fictional data).' },
   riskFull: { src: 'assets/images/concepts/riskos-executive-full.webp', w: 1600, h: 1801, alt: 'Full RiskOS executive dashboard including exposure trend, severity breakdown and 5×5 risk matrix (fictional data).' },
+  crmApplications: { src: 'assets/images/bhe-crm-applications.webp', src1200: 'assets/images/bhe-crm-applications-1200.webp', w: 2400, h: 1500, alt: 'BHE UNI CRM Applications list with tabs for direct, agent and affiliate applications, filters and application status (sample data).' },
+  crmAgents: { src: 'assets/images/bhe-crm-agents.webp', src1200: 'assets/images/bhe-crm-agents-1200.webp', w: 2400, h: 1500, alt: 'BHE UNI CRM Agents screen with partner agents, commission tiers, applications sent, agreement renewals and status (sample data).' },
+  ambHome: { src: 'assets/images/bhe-ambassador-home.webp', src1200: 'assets/images/bhe-ambassador-home-1200.webp', w: 2400, h: 1500, alt: 'BHE UNI Ambassador Portal homepage: “Help someone take their next step”, with the £500 reward and Become an Ambassador call to action.' },
+  ambMobile: { src: 'assets/images/bhe-ambassador-mobile.webp', w: 780, h: 1688, alt: 'BHE UNI Ambassador Portal homepage on a phone.' },
+  exzHome: { src: 'assets/images/exzell-home.webp', src1200: 'assets/images/exzell-home-1200.webp', w: 2400, h: 1500, alt: 'Exzell IT homepage redesign: “From your first laptop to a live dashboard”, with a service carousel and the Exzell IT wordmark.' },
+  exzMobile: { src: 'assets/images/exzell-mobile.webp', w: 780, h: 1688, alt: 'Exzell IT homepage redesign on a phone.' },
+  exzSystem: { src: 'assets/images/exzell-design-system.webp', src1200: 'assets/images/exzell-design-system-1200.webp', w: 2400, h: 1500, alt: 'Exzell IT design system page showing the colour palette: accent, paper, brand, brand strong and brand soft.' },
+  cosOrders: { src: 'assets/images/concepts/commerceos-orders.webp', src1200: 'assets/images/concepts/commerceos-orders-1200.webp', w: 2400, h: 1500, alt: 'CommerceOS Orders screen with order status totals, a “Needs attention” row and a filterable orders table (fictional data).' },
+  orbytHome: { src: 'assets/images/concepts/orbyt-home.webp', src1200: 'assets/images/concepts/orbyt-home-1200.webp', w: 2400, h: 1500, alt: 'ORBYT electronics store homepage with the Halo One headphones hero, local pricing and key specs.' },
 };
 export { IMG };
 
@@ -60,6 +69,7 @@ export const PROJECTS = [
     summary: 'A CRM that moves every student lead from first contact to enrolment, for admissions teams, counsellors and agent partners.',
     facts: [['Role', 'UI/UX Designer · Product Designer'], ['Company', 'BHE UNI (in-house)'], ['Timeline', 'Sep 2023 — Present'], ['Platform', 'Web · CRM'], ['Type', 'Live Project']],
     cover: { type: 'collage', main: IMG.crmLaptop, inset: IMG.crmDashboard },
+    live: { url: 'https://edu-consult-crm-system.vercel.app/', label: 'View live prototype' },
     chapters: {
       overview: fact(`<p>I created the CRM dashboard interfaces for student applications and agent workflows at BHE UNI.</p>`),
       context: fact(`<p>BHE UNI recruits students for universities abroad directly and through agent partners. The CRM is where that work is managed: leads, applications, communications, institutions, offices and agents.</p>`),
@@ -71,7 +81,14 @@ export const PROJECTS = [
         prototype(`<p>Navigation is grouped into four areas, separating daily work from reference data, reporting and administration.</p>`),
         ia([['Main', ['Admin Dashboard', 'Leads', 'Applications', 'Communications']], ['Directory', ['Countries', 'Institutions', 'Courses', 'Office', 'People', 'Agent Management']], ['Insights', ['Target Setup', 'Finance', 'BHE Training']], ['System', ['Archived', 'Settings']]]),
       ),
-      interface: stack(figure(IMG.crmDashboard, 'Admin dashboard · sample data', { aspect: 'aspect-[16/11]', index: '01' }), figure(IMG.crmLaptop, 'Dashboard · trends, funnel and branch performance', { index: '02' })),
+      interface: stack(
+        figure(IMG.crmDashboard, 'Admin dashboard · sample data', { aspect: 'aspect-[16/11]', index: '01' }),
+        figure(IMG.crmLaptop, 'Dashboard · trends, funnel and branch performance', { index: '02' }),
+        prototype(`<p>Applications are split by source (direct, agent and affiliate) so each team sees its own pipeline, with filters for status, intake, university, branch, counsellor and funding.</p>`),
+        figure(IMG.crmApplications, 'Applications · every source in one list · sample data', { index: '03' }),
+        prototype(`<p>Agent Management shows each recruitment partner’s commission tier, applications sent, enrolment rate and agreement renewal date, with KYC reviews surfaced at the top.</p>`),
+        figure(IMG.crmAgents, 'Agent management · partner tiers and renewals · sample data', { index: '04' }),
+      ),
     },
   },
   {
@@ -82,6 +99,27 @@ export const PROJECTS = [
     cover: { type: 'slot', label: 'Agent & Student', size: 'Cover · 2400×1050' },
     chapters: {
       overview: stack(fact(`<p>Dashboard UI for agents and students following student applications at BHE UNI, part of my work creating interfaces for student applications and agent workflows.</p>`), pending('What the dashboards let agents and students do.')),
+    },
+  },
+  {
+    slug: 'bhe-ambassador', collection: 'professional', layout: 'centered',
+    title: 'BHE UNI', subtitle: 'Ambassador Portal', status: 'Live Project',
+    summary: 'A referral portal where ambassadors introduce friends to free UK study guidance and earn a reward for each eligible enrolment.',
+    facts: [['Role', 'UI/UX Designer · Product Designer'], ['Company', 'BHE UNI (in-house)'], ['Platform', 'Responsive web'], ['Type', 'Live Project']],
+    cover: { type: 'devices', desktop: IMG.ambHome, mobile: IMG.ambMobile },
+    live: { url: 'https://affiliate-frontend-main.vercel.app/', label: 'View the portal' },
+    chapters: {
+      overview: fact(`<p>The Ambassador Portal is BHE UNI’s referral programme. Ambassadors introduce friends to free, impartial UK study guidance and earn £500 for each eligible enrolment, paid in two £250 instalments.</p>`),
+      users: fact(`<p>Two audiences share one page: the ambassador, who wants to know what they earn and when, and the friend they introduce, who needs to trust that the guidance is free and pressure-free.</p>`),
+      strategy: fact(`<p>Trust is designed in before the reward. “Free to join”, “GDPR compliant” and “Consent first” sit directly under the hero, friends are only added “with their permission, always on their terms”, and the reward terms spell out when each instalment is paid and what it depends on.</p>`),
+      architecture: stack(
+        fact(`<p>The programme is explained in three steps:</p>`),
+        `<div class="mt-8" data-reveal>${flow(['Introduce a friend', 'An advisor guides them', 'Get rewarded'])}</div>`,
+        fact(`<p>Recognition grows with introductions, across four levels:</p>`),
+        ia([['Bronze · 10', ['Digital certificate', 'Bronze badge', 'Training access']], ['Silver · 25', ['Silver certificate', 'Branded hoodie', 'Priority support']], ['Gold · 50', ['Gold certificate', 'Social media feature', 'VIP event invites']], ['Platinum · 100', ['Excellence award', 'Hall of Fame', 'Annual awards evening']]]),
+        fact(`<p>Referrals continue inside the BHE UNI CRM, which has dedicated Affiliate Leads, Affiliate Applications and My Ambassadors views.</p>`),
+      ),
+      interface: devices(IMG.ambHome, IMG.ambMobile, 'Portal homepage · desktop and phone'),
     },
   },
   {
@@ -99,6 +137,27 @@ export const PROJECTS = [
     facts: [['Role', NI], ['Client', 'UK Management College'], ['Timeline', NI], ['Platform', 'Website · Management system'], ['Type', 'Live Project']],
     cover: { type: 'slot', label: 'UKMC', size: 'Cover · 2400×1050' },
     chapters: { overview: stack(fact(`<p>The public website and full management system for UK Management College (UKMC).</p>`), pending('Project overview.', ['What the management system covers.', 'Your role and contribution.'])) },
+  },
+  {
+    slug: 'exzell-it', collection: 'professional', layout: 'dark',
+    title: 'Exzell IT', subtitle: 'Website Redesign & Design System', status: 'Client Project',
+    summary: 'A bilingual website redesign for Exzell IT, a German technology partner offering web, IT, data and AI services, built on its own design system.',
+    facts: [['Client', 'Exzell IT · Germany'], ['Platform', 'Responsive website · EN / DE'], ['Scope', 'Website + design system'], ['Type', 'Client Project']],
+    cover: { type: 'devices', desktop: IMG.exzHome, mobile: IMG.exzMobile },
+    live: { url: 'https://uixsaiham.github.io/exzell-it-website-redesign/', label: 'View the redesign' },
+    chapters: {
+      overview: fact(`<p>A redesign of the Exzell IT website. Exzell IT is a Germany-based technology partner covering web development, UI/UX design, IT &amp; WLAN, business intelligence, predictive AI and intelligent automation. The redesign presents all six services as one connected offer: “From your first laptop to a live dashboard. One partner, the whole way.”</p>`),
+      strategy: fact(`<p>The page leads with the customer’s problems before the services: an outdated website, network outages, slow IT support and competitors who look more professional, each linked to the service that solves it. A four-step growth journey (get set up, go live, stay connected, scale smart) then shows which service fits at which stage.</p>`),
+      architecture: stack(
+        fact(`<p>Homepage structure, in order:</p>`),
+        ia([['Lead', ['Hero & discovery call', 'Problems we solve']], ['Offer', ['Six services', 'About · rooted in Germany', 'Growth journey']], ['Proof', ['The Exzell difference', 'Client testimonials']], ['Engage', ['Insights & AI news', 'Contact form']]]),
+      ),
+      interface: devices(IMG.exzHome, IMG.exzMobile, 'Homepage · desktop and phone'),
+      system: stack(
+        fact(`<p>The redesign ships with a documented design system (“Foundation v1”) covering colour, typography, buttons, surfaces and forms. The same components are used on the homepage. Green carries emphasis and navy carries structure, with a strong green reserved for accessible text and button labels.</p>`),
+        figure(IMG.exzSystem, 'Design system · colour foundations', { index: '01' }),
+      ),
+    },
   },
   {
     slug: 'skraggle', collection: 'professional', layout: 'dark',
@@ -146,6 +205,7 @@ export const PROJECTS = [
     summary: 'One operating system for multi-store retail, wholesale, warehouse logistics and accounting.',
     facts: [['Type', 'Self-initiated prototype'], ['Scope', '11 modules · 74 screens'], ['Platform', 'Web · desktop, tablet, mobile'], ['Data', 'Fictional'], ['Status', 'Not a shipped product']],
     cover: { type: 'devices', desktop: IMG.cosDashboard, mobile: IMG.cosMobile },
+    live: { url: 'https://uixsaiham.github.io/ecommerceOS-ERP-system/dashboard-preview/Main.dc.html', label: 'View live prototype' },
     chapters: {
       overview: prototype(`<p>CommerceOS is a modular ERP concept for a business that sells through several storefronts and a wholesale channel, ships from multiple warehouses and needs one view of its finances. The prototype covers 11 integrated modules across 74 screens.</p>`),
       context: assumption(`<p>Growing multi-channel sellers often run orders, stock, purchasing and finance in separate tools, and reconcile them by hand. Each tool is fine alone. The cost is in the gaps between them.</p>`),
@@ -161,6 +221,7 @@ export const PROJECTS = [
       interface: stack(
         devices(IMG.cosInventory, IMG.cosMobile, 'Inventory overview · desktop and phone'),
         `<div class="grid md:grid-cols-2 gap-[var(--gutter)]">${figure(IMG.cosFinance, 'Finance overview', { index: '02' })}${figure(IMG.cosFulfillment, 'Fulfilment overview', { index: '03' })}</div>`,
+        figure(IMG.cosOrders, 'Orders · status totals and a “Needs attention” row', { index: '04' }),
       ),
       system: prototype(`<p>The prototype has its own design system: a 20px grid rhythm aligning headers, toolbars and tables; tabular numerals for financial figures and stock levels; a high-contrast semantic palette for success, warning, danger and info states; and three responsive tiers (desktop, a 768–1279px tablet workstation with an icon rail, and a mobile off-canvas drawer).</p>`),
       outcomes: stack(expected(`<p>If validated, the intended benefits are fewer late or missed actions, a single trusted stock figure across channels, and less manual reconciliation between operations and finance.</p>`), pending('Validation.', ['Any usability testing or feedback on the prototype.', 'What you would change next.'])),
@@ -172,6 +233,7 @@ export const PROJECTS = [
     summary: 'A platform for risk, compliance and audit teams to identify, assess, mitigate and monitor enterprise risk.',
     facts: [['Type', 'Self-initiated prototype'], ['Users', 'Risk, compliance & audit'], ['Platform', 'Web · SaaS'], ['Data', 'Fictional'], ['Status', 'Not a shipped product']],
     cover: { type: 'image', image: IMG.riskExec },
+    live: { url: 'https://uixsaiham.github.io/RiskOS-ERM-system-Design/', label: 'View live prototype' },
     chapters: {
       overview: prototype(`<p>RiskOS is an enterprise risk management concept for risk managers, compliance officers and operational leaders to identify, evaluate, mitigate and monitor risk exposure.</p>`),
       context: assumption(`<p>In many organisations risk lives across spreadsheets, audit tools and slide decks. Leaders get a quarterly picture, while the people who own risks and controls work from separate lists.</p>`),
@@ -195,6 +257,7 @@ export const PROJECTS = [
     summary: 'Stock, warehouses, purchasing and sales in one system, with an audit trail behind every movement.',
     facts: [['Type', 'Self-initiated prototype'], ['Model', 'B2B SaaS'], ['Platform', 'Responsive web app'], ['Users', '6 personas'], ['Status', 'Not a shipped product']],
     cover: { type: 'slot', label: 'InventoryOS', size: 'Cover · 1600×2000', aspect: 'aspect-[4/5]' },
+    live: { url: 'https://inventoryos-saas-system.vercel.app/', label: 'View live prototype' },
     chapters: {
       overview: brief(`<p>InventoryOS is an inventory management system that brings products, stock levels, warehouses, suppliers, purchasing, sales orders and inventory movements into one place.</p>`),
       problem: brief(`<p>The concept brief starts from problems businesses commonly face:</p>${list(['Inaccurate inventory records, overstocking and unexpected shortages.', 'Difficulty tracking products across warehouses.', 'Manual stock adjustments and reporting.', 'Disconnected purchasing and sales workflows.', 'Poor traceability of inventory movements.'])}`),
@@ -232,6 +295,22 @@ export const PROJECTS = [
       architecture: stack(proposal(`<p>A first version of the core workflow:</p>`), `<div class="mt-8" data-reveal>${flow(['Retailer reorders', 'Distributor confirms', 'Route planned', 'Delivered', 'Payment reconciled'])}</div>`),
       interface: pending('Interfaces.', ['Add designs when the exploration moves forward.']),
       outcomes: expected(`<p>Intended benefit: fewer missed or duplicated orders and clearer payment status. Not designed or validated yet.</p>`),
+    },
+  },
+
+  {
+    slug: 'orbyt', collection: 'concept', layout: 'index',
+    title: 'ORBYT', subtitle: 'Electronics E-commerce Website', status: 'Self-initiated concept',
+    summary: 'A storefront concept for a global consumer-electronics brand, built around local pricing, clear specs and confident product storytelling.',
+    facts: [['Type', 'Self-initiated concept'], ['Platform', 'Web storefront'], ['Categories', 'Audio, phones, laptops, wearables, cameras, gaming'], ['Data', 'Fictional products'], ['Status', 'Not a shipped product']],
+    cover: { type: 'image', image: IMG.orbytHome },
+    live: { url: 'https://uixsaiham.github.io/orbyt-ecommerce-website-design/', label: 'View live prototype' },
+    chapters: {
+      overview: prototype(`<p>ORBYT is a concept storefront for a fictional electronics brand selling across six categories. The homepage launches a flagship product, the Halo One headphones, then moves into categories, new arrivals, bestsellers and a trade-in offer.</p>`),
+      problem: assumption(`<p>International shoppers hesitate when they can’t see the final price, delivery cost or return terms up front, and electronics buyers want key specs before they open a product page.</p>`),
+      strategy: prototype(`<p>Three decisions shape the storefront:</p>${list(['<strong>Local by default.</strong> A country and currency switch sits in the top bar, prices show in several currencies, and duties, free express shipping and 30-day returns are stated before any product.', '<strong>Specs as headlines.</strong> The hero leads with four numbers (60h battery, −32 dB ANC, 250 g, LDAC) and every product card carries a one-line spec summary.', '<strong>Decide from the grid.</strong> Product cards offer Compare and Quick add, with ratings, discounts and stock urgency, so shoppers can act without opening each page.'])}`),
+      interface: figure(IMG.orbytHome, 'Homepage hero · Halo One launch', { index: '01' }),
+      outcomes: expected(`<p>If validated: fewer abandoned carts from surprise costs, and faster comparison between products.</p>`),
     },
   },
 
@@ -307,6 +386,14 @@ export const LISTING = {
     kind: 'shipped', label: 'Live project', org: 'Big Gorilla Apps', tags: ['SaaS', 'Fundraising', 'Nonprofit'], areas: ['fundraising'],
     open: { role: 'Junior UI/UX Designer', team: 'Big Gorilla Apps · London, UK (remote)', outcome: LIVE },
   },
+  'bhe-ambassador': {
+    kind: 'shipped', label: 'Live project', org: 'BHE UNI', tags: ['EdTech', 'Referral programme', 'Web'], areas: ['education', 'crm'],
+    open: { role: 'UI/UX Designer · Product Designer', team: 'In-house at BHE UNI', challenge: 'Get people to refer friends while making sure every introduction is consent-first and pressure-free.', outcome: LIVE },
+  },
+  'exzell-it': {
+    kind: 'shipped', label: 'Client project', org: 'Exzell IT · Germany', tags: ['Website', 'Design system', 'B2B services'], areas: [],
+    open: { team: 'Client: Exzell IT, Germany', challenge: ['Present six separate technology services as one partner a growing business can rely on at every stage.', 'assumption'] },
+  },
   'bhe-dashboards': {
     kind: 'shipped', label: 'Live project', org: 'BHE UNI', tags: ['EdTech', 'Dashboard UI'], areas: ['crm', 'education'],
     open: { role: 'UI/UX Designer · Product Designer', team: 'In-house at BHE UNI', challenge: 'Give agent partners and students a clear view of their applications.', outcome: LIVE },
@@ -342,6 +429,10 @@ export const LISTING = {
   'b2b-supply': {
     kind: 'explore', label: 'Product Exploration', org: 'Problem framing', tags: ['B2B', 'Supply chain'], areas: ['operations'],
     open: { team: NOT_SHIPPED, challenge: ['Orders and payments run on calls, messages and paper, so they are hard to track.', 'assumption'], outcome: 'Problem framing. No interfaces yet.' },
+  },
+  'orbyt': {
+    kind: 'concept', label: 'Self-initiated Concept', org: 'Live prototype', tags: ['E-commerce', 'Electronics', 'Storefront'], areas: [],
+    open: { team: NOT_SHIPPED, challenge: ['International shoppers hesitate when price, duties and returns aren’t clear up front.', 'assumption'], outcome: 'Live prototype with fictional products. Not shipped, no measured results.' },
   },
   'jobify': {
     kind: 'study', label: 'UX case study', org: 'Case study', tags: ['Mobile', 'Job search'], areas: [], mobile: true,

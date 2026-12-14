@@ -206,7 +206,10 @@ function facts(p, dark = false) {
   const details = extra.length
     ? `<p class="cs-details meta${dark ? ' !text-paper/60' : ''}">${extra.map(([k, v]) => `<span>${k}: <span class="${dark ? 'text-paper/85' : 'text-ink'}">${v}</span></span>`).join('')}</p>`
     : '';
-  return `<div data-hero-fade><dl class="cs-facts cs-summary${dark ? ' !border-paper/25' : ''}">${dl}</dl>${details}</div>`;
+  const live = p.live
+    ? `<a href="${p.live.url}" target="_blank" rel="noopener" class="cs-live${dark ? ' cs-live--dark' : ''}">${p.live.label} <span class="arrow arrow-ne" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>`
+    : '';
+  return `<div data-hero-fade><dl class="cs-facts cs-summary${dark ? ' !border-paper/25' : ''}">${dl}</dl>${details}${live}</div>`;
 }
 
 /* A deliberate typographic cover for projects whose screenshots are not added yet. */

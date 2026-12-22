@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>InventoryOS — Inventory Management Platform · Saiham Hossain</title>
+  <meta name="description" content="Self-initiated prototype: Stock, warehouses, purchasing and sales in one system, with an audit trail behind every movement." />
+  <meta name="author" content="Saiham Hossain" />
+  <link rel="canonical" href="https://saiham.info/work/inventoryos.html" />
+  <meta name="theme-color" content="#F7F6F2" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="InventoryOS — Inventory Management Platform · Saiham Hossain" />
+  <meta property="og:description" content="Self-initiated prototype: Stock, warehouses, purchasing and sales in one system, with an audit trail behind every movement." />
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300..600&family=Manrope:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('motion-ok');
+    }
+  </script>
+</head>
+
+<body class="bg-paper text-ink">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-ink focus:text-paper focus:px-4 focus:py-2">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="wrap flex h-full items-center justify-between">
+      <a href="../index.html" class="flex items-baseline gap-2" aria-label="Saiham Hossain — home">
+        <span class="font-serif text-[1.5rem] leading-none tracking-[-0.01em]">Saiham Hossain</span>
+        <span class="meta hidden sm:inline">/ Product Designer</span>
+      </a>
+      <nav aria-label="Primary" class="relative hidden md:block">
+        <ul class="flex items-center gap-6 lg:gap-8 text-[0.9375rem]">
+          <li><a class="link-line" href="../index.html#work">Work</a></li>
+          <li><a class="link-line" href="../index.html#concepts" aria-current="page">Concepts</a></li>
+          <li><a class="link-line" href="../work/">All projects</a></li>
+          <li><a class="link-line" href="../index.html#about">About</a></li>
+          <li><a class="link-line" href="../index.html#contact">Contact</a></li>
+          <li><a class="link-line" href="../assets/docs/Saiham_Hossain_Resume.pdf" target="_blank" rel="noopener">Resume <span class="arrow arrow-ne text-[0.8em]" aria-hidden="true">↗</span><span class="sr-only">(PDF, opens in a new tab)</span></a></li>
+        </ul>
+      </nav>
+      <button type="button" class="md:hidden meta !text-current flex items-center gap-2 py-2" aria-expanded="false" aria-controls="mobile-menu" data-menu-open>
+        Menu <span aria-hidden="true" class="inline-block w-5 border-t border-current"></span>
+      </button>
+    </div>
+  </header>
+
+  <div id="mobile-menu" class="mobile-menu md:hidden" role="dialog" aria-modal="true" aria-label="Menu" data-menu>
+    <div class="wrap flex h-[var(--nav-h)] items-center justify-between">
+      <span class="font-serif text-[1.5rem] leading-none">Saiham Hossain</span>
+      <button type="button" class="meta !text-ink py-2" data-menu-close>Close</button>
+    </div>
+    <nav aria-label="Mobile" class="wrap pt-10">
+      <ul class="space-y-2 font-serif text-[3.25rem] leading-[1.05]">
+        <li><a href="../index.html#work">Work</a></li>
+        <li><a href="../index.html#concepts">Concepts</a></li>
+        <li><a href="../work/">All projects</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+        <li><a href="../assets/docs/Saiham_Hossain_Resume.pdf" target="_blank" rel="noopener">Resume <span class="text-[0.6em]" aria-hidden="true">↗</span></a></li>
+      </ul>
+      <p class="meta mt-16">saiham.info21@gmail.com</p>
+    </nav>
+  </div>
+
+  <main id="main">
+    <section id="top" class="pt-[calc(var(--nav-h)+clamp(2rem,5vw,4rem))] pb-[clamp(3rem,6vw,5rem)]" aria-labelledby="hero-title">
+      <div class="wrap grid-editorial gap-y-10">
+        <div class="col-span-4 md:col-span-8 lg:col-span-6 flex flex-col">
+          <p class="meta flex flex-wrap gap-x-3 gap-y-1" data-hero-fade><a href="../index.html#concepts" class="link-line">Product Concepts & Business Solutions</a><span aria-hidden="true">/</span><span>03 of 06</span><span class="status-pill">Self-initiated prototype</span></p>
+          <h1 id="hero-title" class="font-serif text-display mt-8"><span class="mask-word"><span>InventoryOS</span></span></h1>
+          <p class="font-serif text-title text-muted mt-3" data-hero-fade>Inventory Management Platform</p>
+          <p class="text-lead text-ink/80 mt-6 max-w-[34ch]" data-hero-fade>Stock, warehouses, purchasing and sales in one system, with an audit trail behind every movement.</p>
+          <div class="mt-auto pt-12"><div data-hero-fade><dl class="cs-facts cs-summary"><div class=""><dt class="meta">Project</dt><dd>InventoryOS — Inventory Management Platform</dd></div><div class=""><dt class="meta">Team</dt><dd>Self-initiated, not client work</dd></div><div class="is-wide"><dt class="meta">Challenge</dt><dd>Inaccurate stock records, disconnected purchasing and sales, and poor traceability of inventory movements.</dd></div><div class="is-wide"><dt class="meta">Outcome</dt><dd>Working prototype. Not shipped, no measured results.</dd></div></dl><p class="cs-details meta"><span>Type: <span class="text-ink">Self-initiated prototype</span></span><span>Model: <span class="text-ink">B2B SaaS</span></span><span>Platform: <span class="text-ink">Responsive web app</span></span><span>Users: <span class="text-ink">6 personas</span></span><span>Status: <span class="text-ink">Not a shipped product</span></span></p><a href="https://inventoryos-saas-system.vercel.app/" target="_blank" rel="noopener" class="cs-live">View live prototype <span class="arrow arrow-ne" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div></div>
+        </div>
+        <div class="col-span-4 md:col-span-8 lg:col-start-8 lg:col-span-5"><div class="frame aspect-[4/5]" data-hero-mask><div class="type-cover"><span class="meta">Prototype</span><span class="type-cover-title">InventoryOS</span><span class="type-cover-tags"><span class="tag">B2B SaaS</span><span class="tag">Inventory</span></span></div></div></div>
+      </div>
+    </section>
+    <div class="wrap pb-[var(--section-y)]">
+      <div class="grid-editorial"><div class="col-span-4 md:col-span-8 lg:col-start-6 lg:col-span-7 pb-10">
+        <div class="evidence-legend" data-reveal>
+          <p class="meta">How to read this page</p>
+          <ul>
+            <li><span class="evidence evidence--fact">Documented</span> From my resume, the shipped product, or my own prototype and concept brief.</li>
+            <li><span class="evidence evidence--assumption">Assumption</span> A reasoned starting point, not validated with users.</li>
+            <li><span class="evidence evidence--proposal">Concept proposal</span> A direction, not built or tested.</li>
+            <li><span class="evidence evidence--assumption">Expected benefit</span> What the concept aims for, not measured.</li>
+          </ul>
+        </div></div></div>
+        <section id="overview" class="cs-chapter grid-editorial gap-y-6" aria-labelledby="overview-h">
+          <div class="col-span-4 md:col-span-8 lg:col-span-4">
+            <div class="lg:sticky lg:top-[calc(var(--nav-h)+2rem)]">
+              <p class="meta" data-reveal>01 / 05</p>
+              <h2 id="overview-h" class="cs-chapter-title mt-3" data-reveal>Overview</h2>
+            </div>
+          </div>
+          <div class="col-span-4 md:col-span-8 lg:col-start-6 lg:col-span-7"><div class="ev-block" data-reveal>
+              <p class="evidence evidence--fact">Documented · in my concept brief</p>
+              <div class="cs-body"><p>InventoryOS is an inventory management system that brings products, stock levels, warehouses, suppliers, purchasing, sales orders and inventory movements into one place.</p></div>
+            </div></div>
+        </section>
+        <section id="users" class="cs-chapter grid-editorial gap-y-6" aria-labelledby="users-h">
+          <div class="col-span-4 md:col-span-8 lg:col-span-4">
+            <div class="lg:sticky lg:top-[calc(var(--nav-h)+2rem)]">
+              <p class="meta" data-reveal>02 / 05</p>
+              <h2 id="users-h" class="cs-chapter-title mt-3" data-reveal>Users & workflow</h2>
+            </div>
+          </div>
+          <div class="col-span-4 md:col-span-8 lg:col-start-6 lg:col-span-7"><div class="ev-block" data-reveal>
+              <p class="evidence evidence--fact">Documented · in my concept brief</p>
+              <div class="cs-body"><p>Six personas, each with a different need from the same data:</p></div>
+            </div><div class="mt-10"><dl class="grid sm:grid-cols-2 gap-x-[var(--gutter)] gap-y-6 mt-8" data-reveal><div class="border-t border-line pt-4"><dt class="font-serif text-[1.5rem] leading-tight">Business Owner</dt><dd class="text-muted mt-2">Visibility, profitability and approvals.</dd></div><div class="border-t border-line pt-4"><dt class="font-serif text-[1.5rem] leading-tight">Inventory Manager</dt><dd class="text-muted mt-2">Accurate records, adjustments and transfers.</dd></div><div class="border-t border-line pt-4"><dt class="font-serif text-[1.5rem] leading-tight">Warehouse Manager</dt><dd class="text-muted mt-2">Receiving, picking, packing and counts.</dd></div><div class="border-t border-line pt-4"><dt class="font-serif text-[1.5rem] leading-tight">Purchasing Manager</dt><dd class="text-muted mt-2">Purchase orders, suppliers and reorders.</dd></div><div class="border-t border-line pt-4"><dt class="font-serif text-[1.5rem] leading-tight">Sales Executive</dt><dd class="text-muted mt-2">Availability, reservations and order status.</dd></div><div class="border-t border-line pt-4"><dt class="font-serif text-[1.5rem] leading-tight">Accountant</dt><dd class="text-muted mt-2">Valuation and auditable transactions.</dd></div></dl></div></div>
+        </section>
+        <section id="problem" class="cs-chapter grid-editorial gap-y-6" aria-labelledby="problem-h">
+          <div class="col-span-4 md:col-span-8 lg:col-span-4">
+            <div class="lg:sticky lg:top-[calc(var(--nav-h)+2rem)]">
+              <p class="meta" data-reveal>03 / 05</p>
+              <h2 id="problem-h" class="cs-chapter-title mt-3" data-reveal>Business problem</h2>
+            </div>
+          </div>
+          <div class="col-span-4 md:col-span-8 lg:col-start-6 lg:col-span-7"><div class="ev-block" data-reveal>
+              <p class="evidence evidence--fact">Documented · in my concept brief</p>
+              <div class="cs-body"><p>The concept brief starts from problems businesses commonly face:</p><ul><li>Inaccurate inventory records, overstocking and unexpected shortages.</li><li>Difficulty tracking products across warehouses.</li><li>Manual stock adjustments and reporting.</li><li>Disconnected purchasing and sales workflows.</li><li>Poor traceability of inventory movements.</li></ul></div>
+            </div></div>
+        </section>
+        <section id="architecture" class="cs-chapter grid-editorial gap-y-6" aria-labelledby="architecture-h">
+          <div class="col-span-4 md:col-span-8 lg:col-span-4">
+            <div class="lg:sticky lg:top-[calc(var(--nav-h)+2rem)]">
+              <p class="meta" data-reveal>04 / 05</p>
+              <h2 id="architecture-h" class="cs-chapter-title mt-3" data-reveal>User journeys & architecture</h2>
+            </div>
+          </div>
+          <div class="col-span-4 md:col-span-8 lg:col-start-6 lg:col-span-7"><div class="ev-block" data-reveal>
+              <p class="evidence evidence--fact">Documented · in the prototype</p>
+              <div class="cs-body"><p>The working prototype covers these workflows:</p></div>
+            </div><div class="mt-10"><div class="grid grid-cols-2 lg:grid-cols-4 gap-x-[var(--gutter)] gap-y-10 mt-8" data-reveal><div class="ia-group"><p class="meta !text-ink mb-2">Stock</p><ul><li>Products & variants</li><li>On hand · available · reserved · incoming</li><li>Adjustments & approvals</li><li>Transfers & counts</li></ul></div><div class="ia-group"><p class="meta !text-ink mb-2">Orders</p><ul><li>Purchases & receiving</li><li>Sales & reservations</li><li>Picking, packing & dispatch</li><li>Returns</li></ul></div><div class="ia-group"><p class="meta !text-ink mb-2">Places & people</p><ul><li>Warehouses & bins</li><li>Suppliers & customers</li></ul></div><div class="ia-group"><p class="meta !text-ink mb-2">Control</p><ul><li>Reports & exports</li><li>Roles & approvals</li><li>Audit trail</li></ul></div></div></div></div>
+        </section>
+        <section id="outcomes" class="cs-chapter grid-editorial gap-y-6" aria-labelledby="outcomes-h">
+          <div class="col-span-4 md:col-span-8 lg:col-span-4">
+            <div class="lg:sticky lg:top-[calc(var(--nav-h)+2rem)]">
+              <p class="meta" data-reveal>05 / 05</p>
+              <h2 id="outcomes-h" class="cs-chapter-title mt-3" data-reveal>Expected benefits & next steps</h2>
+            </div>
+          </div>
+          <div class="col-span-4 md:col-span-8 lg:col-start-6 lg:col-span-7"><div class="ev-block" data-reveal>
+              <p class="evidence evidence--assumption">Expected benefit · not measured</p>
+              <div class="cs-body"><p>If validated: fewer stock discrepancies and stockouts, and purchasing decisions based on reorder suggestions rather than guesswork.</p></div>
+            </div></div>
+        </section>
+    </div>
+  </main>
+  <section class="bg-ink text-paper pt-[var(--section-y)]" data-dark-section aria-label="Next project">
+    <div class="wrap">
+      <div class="flex items-baseline justify-between gap-4 border-t border-paper/30 pt-4" data-reveal>
+        <span class="meta !text-paper">Next · Product Concepts & Business Solutions</span>
+        <a href="./" class="meta !text-paper/70 link-line">All projects</a>
+      </div>
+      <a href="finflow.html" class="cs-next block mt-[clamp(2.5rem,6vw,5rem)]" data-reveal>
+        <span class="cs-next-title font-serif text-display">FinFlow <span class="arrow" aria-hidden="true">→</span></span>
+        <span class="block text-lead text-paper/60 mt-3">Business FinTech Dashboard</span>
+      </a>
+      <div class="grid-editorial gap-y-6 mt-[clamp(4rem,8vw,7rem)] border-t border-paper/20 pt-8" data-reveal>
+        <p class="col-span-4 md:col-span-5 lg:col-span-6 text-lead text-paper/75">Have a product challenge worth solving?</p>
+        <a href="mailto:saiham.info21@gmail.com" class="col-span-4 md:col-span-3 lg:col-start-8 lg:col-span-5 lg:justify-self-end font-serif text-[clamp(1.5rem,1rem+1.6vw,2.5rem)] link-line">saiham.info21@gmail.com</a>
+      </div>
+      <footer class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between py-10 mt-10">
+        <p class="meta !text-paper/60">© 2026 Saiham Hossain</p>
+        <p class="meta !text-paper/60">Dhaka <span data-clock>--:--</span></p>
+        <a href="#top" class="meta !text-paper link-line">Back to top <span aria-hidden="true">↑</span></a>
+      </footer>
+    </div>
+  </section>
+
+  <script src="../js/vendor/gsap.min.js" defer></script>
+  <script src="../js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="../js/vendor/lenis.min.js" defer></script>
+  <script src="../js/navigation.js" defer></script>
+  <script src="../js/animations.js" defer></script>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

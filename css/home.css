@@ -43,6 +43,48 @@ h1 { font-size: clamp(2.75rem, 1rem + 6.1vw, 7rem); line-height: 0.94; letter-sp
 .hero-text .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.75rem; }
 .hero .btn { background-color: #fff; color: var(--ember); }
 
+/* Floating menu -----------------------------------------------------------
+   One solid bar at the bottom centre. It opens into a row that heats up from
+   ember to orange, like the How I work steps. js/dock.js adds html.is-scrolled,
+   which swaps the header for this menu. */
+.top { transition: opacity 0.35s, visibility 0.35s; }
+.is-scrolled .top:not(:focus-within) { opacity: 0; visibility: hidden; }
+.dock { --move: cubic-bezier(0.2, 0.8, 0.2, 1); --r: 0.5rem; position: fixed; inset: auto 0 calc(var(--lift, 0px) + 1.25rem); z-index: 10; display: flex; justify-content: center; opacity: 0; visibility: hidden; pointer-events: none;
+  font-size: 1.0625rem; font-weight: 600; line-height: 1; letter-spacing: -0.01em; white-space: nowrap; filter: drop-shadow(0 0.6rem 1.1rem rgb(27 13 11 / 0.32));
+  transition: opacity 0.35s, visibility 0.35s, translate 0.5s var(--move), bottom 0.4s var(--move); translate: 0 1.5rem; }
+.is-scrolled .dock { opacity: 1; visibility: visible; translate: 0 0; }
+.dock :is(a, button) { position: relative; display: flex; align-items: center; gap: 0.75rem; height: 3.25rem; padding: 0 1.35rem; border: 0; background: var(--heat); color: var(--text, #fff); font: inherit; letter-spacing: inherit; text-decoration: none; cursor: pointer; pointer-events: auto; }
+.dock :is(a, button):focus-visible { outline: 3px solid currentColor; outline-offset: -7px; }
+.dock .dock-main { --heat: #6d0009; border-radius: var(--r) 0 0 var(--r); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22); }
+.dock .dock-toggle { --heat: #ff6c1f; --text: var(--ink); border-radius: 0 var(--r) var(--r) 0; transition: background-color 0.35s, color 0.35s; }
+.dock.is-open .dock-toggle { --heat: #fff; --text: var(--ember); }
+.dock li:nth-child(1) { --heat: #860509; } .dock li:nth-child(2) { --heat: #b20a08; } .dock li:nth-child(3) { --heat: #d62906; }
+.dock li:nth-child(4) { --heat: #ff6c1f; --text: var(--ink); } .dock li:nth-child(5) { --heat: #ffa53a; --text: var(--ink); }
+.dock b { font-weight: inherit; }
+/* A plus that turns into a cross, as in Where I'm most useful */
+.dock i { width: 0.875rem; height: 0.875rem; background: linear-gradient(currentColor, currentColor) 50% / 100% 2.5px no-repeat, linear-gradient(currentColor, currentColor) 50% / 2.5px 100% no-repeat; transition: rotate 0.45s var(--move); }
+.dock.is-open i { rotate: 135deg; }
+.dock ul { display: flex; }
+.dock-items { visibility: hidden; transition: grid-template-columns 0.5s var(--move), opacity 0.25s, visibility 0.5s; }
+.dock.is-open .dock-items { visibility: visible; }
+@media (min-width: 760px) {
+  .dock-items { display: grid; grid-template-columns: 0fr; }
+  .dock.is-open .dock-items { grid-template-columns: 1fr; }
+  .dock ul { min-width: 0; overflow-x: clip; }
+}
+@media (hover: hover) and (min-width: 760px) {
+  /* The block under the pointer grows taller, like the colour strip and the steps */
+  .dock :is(a, button)::before { content: ""; position: absolute; inset: auto 0 calc(100% - var(--r)); height: var(--r); background: inherit; border-radius: var(--r) var(--r) 0 0; opacity: 0; transition: height 0.35s var(--move), opacity 0.1s 0.25s; }
+  .dock :is(a, button):hover::before { height: calc(var(--r) + 0.65rem); opacity: 1; transition: height 0.35s var(--move), opacity 0s; }
+}
+@media (max-width: 759px) {
+  .dock-items { position: absolute; bottom: calc(100% + 0.5rem); width: min(20rem, 100vw - 2.5rem); opacity: 0; border-radius: var(--r); overflow: hidden; }
+  .dock.is-open .dock-items { opacity: 1; }
+  .dock ul { flex-direction: column; }
+  .dock li a { font-size: 1.25rem; }
+}
+@media print { .dock { display: none; } }
+
 /* Rooms ------------------------------------------------------------------- */
 .r-crm { background: #c6dbf7; color: #0c2145; }
 .r-scholarship { background: #ff8426; color: #2a0f00; }
@@ -239,7 +281,7 @@ h1 { font-size: clamp(2.75rem, 1rem + 6.1vw, 7rem); line-height: 0.94; letter-sp
 @media (prefers-reduced-motion: reduce) { .useful summary::after { transition: none; } }
 
 /* Contact: back to the glow ------------------------------------------------ */
-.contact { position: relative; padding: clamp(5rem, 11vw, 10rem) var(--side) 2rem; color: #fff; background: radial-gradient(90% 120% at 70% 115%, #e0420a 0%, #d01a06 25%, #a30508 52%, var(--ember) 100%); }
+.contact { position: relative; padding: clamp(5rem, 11vw, 10rem) var(--side) 6rem; color: #fff; background: radial-gradient(90% 120% at 70% 115%, #e0420a 0%, #d01a06 25%, #a30508 52%, var(--ember) 100%); }
 .contact > p { margin-top: 1.5rem; max-width: 34rem; font-size: 1.1875rem; }
 /* Two ways to work together, in the two brightest colours of the How I work steps */
 .offers { display: grid; margin: clamp(2.5rem, 5vw, 4rem) calc(var(--side) * -1) 0; }

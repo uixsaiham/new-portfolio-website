@@ -15,11 +15,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap" />
-  <link rel="stylesheet" href="../css/home.css?v=7bb0f216" />
-  <link rel="stylesheet" href="../css/work.css?v=7bb0f216" />
+  <link rel="stylesheet" href="../css/home.css?v=f7eeef29" />
+  <link rel="stylesheet" href="../css/work.css?v=f7eeef29" />
   <!-- Content is only hidden for animation when motion is welcome, and shown again if work.js fails. -->
   <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
-  <script src="../js/work.js?v=7bb0f216" defer onerror="document.documentElement.classList.remove('motion')"></script>
+  <script src="../js/work.js?v=f7eeef29" defer onerror="document.documentElement.classList.remove('motion')"></script>
+  <script src="../js/dock.js?v=f7eeef29" defer></script>
 </head>
 <body class="page" style="--c:#0e0e10;--on:#ffffff">
   <a href="#main" class="skip">Skip to content</a>
@@ -35,6 +36,20 @@
       <a href="#contact">Contact</a>
     </nav>
   </header>
+
+  <nav class="dock" aria-label="Quick menu" inert>
+    <a class="dock-main" href="./">Projects</a>
+    <div class="dock-items" id="dock-items">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#approach">How I work</a></li>
+        <li><a href="../assets/docs/Saiham_Hossain_Resume.pdf" target="_blank" rel="noopener">Resume<span class="sr-only"> (PDF, opens in a new tab)</span></a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <button class="dock-toggle" type="button" aria-expanded="false" aria-controls="dock-items"><b>Menu</b><i aria-hidden="true"></i></button>
+  </nav>
 
   <main id="main">
     <section class="case-hero" aria-labelledby="hero-title">

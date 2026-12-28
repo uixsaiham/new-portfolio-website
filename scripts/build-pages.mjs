@@ -15,7 +15,7 @@ const OUT = new URL('work/', ROOT);
 
 /* Version tag: changes whenever a style or script does, so browsers fetch the new file. */
 const V = createHash('md5')
-  .update(['css/home.css', 'css/work.css', 'js/home.js', 'js/work.js', 'js/projects-filter.js'].map((f) => readFileSync(new URL(f, ROOT))).join(''))
+  .update(['css/home.css', 'css/work.css', 'js/home.js', 'js/work.js', 'js/dock.js', 'js/projects-filter.js'].map((f) => readFileSync(new URL(f, ROOT))).join(''))
   .digest('hex').slice(0, 8);
 
 /* ---------- Chapters ---------------------------------------------------- */
@@ -102,6 +102,7 @@ function pageHead({ title, desc, path, type = 'website', style, theme }) {
   <!-- Content is only hidden for animation when motion is welcome, and shown again if work.js fails. -->
   <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
   <script src="../js/work.js?v=${V}" defer onerror="document.documentElement.classList.remove('motion')"></script>
+  <script src="../js/dock.js?v=${V}" defer></script>
 </head>
 <body class="page" style="${style}">
   <a href="#main" class="skip">Skip to content</a>
@@ -117,8 +118,17 @@ function pageHead({ title, desc, path, type = 'website', style, theme }) {
       <a href="#contact">Contact</a>
     </nav>
   </header>
-`;
+
+${DOCK}`;
 }
+
+/* The floating menu is copied from index.html too, with its links pointed back at the homepage. */
+const DOCK = readFileSync(new URL('index.html', ROOT), 'utf8')
+  .match(/  <nav class="dock"[\s\S]*?<\/nav>\n/)[0]
+  .replace('href="#work"', 'href="./"')
+  .replace('href="#top"', 'href="../index.html"')
+  .replace(/href="#(about|approach)"/g, 'href="../index.html#$1"')
+  .replace('href="assets/', 'href="../assets/');
 
 /* The footer is copied from index.html, so both always match. */
 const FOOTER = readFileSync(new URL('index.html', ROOT), 'utf8')
@@ -266,5 +276,5 @@ writeFileSync(new URL('index.html', OUT), libraryPage());
 
 /* Keep the homepage's version tags in step. */
 const home = new URL('index.html', ROOT);
-writeFileSync(home, readFileSync(home, 'utf8').replace(/(home\.(?:css|js))\?v=[a-z0-9]*/g, `$1?v=${V}`));
+writeFileSync(home, readFileSync(home, 'utf8').replace(/((?:home|dock)\.(?:css|js))\?v=[a-z0-9]*/g, `$1?v=${V}`));
 console.log(`pages: wrote ${PROJECTS.length} case studies and the project library to /work${DRAFTS ? ' (drafts shown)' : ''}`);

@@ -25,12 +25,10 @@ p { text-wrap: pretty; }
 .skip:focus { top: 1rem; }
 .btn { display: inline-block; padding: 0.9rem 1.5rem; border-radius: 0.5rem; background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; }
 .link { display: inline-block; padding-block: 0.6rem; font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
-.link:hover, .btn:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.3em; }
 
 /* Header and hero --------------------------------------------------------- */
 .top { position: absolute; inset: 0 0 auto; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem var(--side); color: #fff; }
 .top a { padding-block: 0.7rem; font-weight: 500; text-decoration: none; }
-.top a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
 .top .name { font-weight: 700; white-space: nowrap; }
 .top nav { display: flex; gap: clamp(1rem, 2.5vw, 2.25rem); }
 
@@ -43,7 +41,7 @@ p { text-wrap: pretty; }
 h1 { font-size: clamp(2.75rem, 1rem + 6.1vw, 7rem); line-height: 0.94; letter-spacing: -0.045em; max-width: 6.6em; }
 .hero-text > p { margin-top: 1.75rem; max-width: 27rem; font-size: 1.125rem; }
 .hero-text .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.75rem; }
-.hero .btn { background: #fff; color: var(--ember); }
+.hero .btn { background-color: #fff; color: var(--ember); }
 
 /* Rooms ------------------------------------------------------------------- */
 .r-crm { background: #c6dbf7; color: #0c2145; }
@@ -54,7 +52,7 @@ h1 { font-size: clamp(2.75rem, 1rem + 6.1vw, 7rem); line-height: 0.94; letter-sp
 .r-orbyt { background: #0e0e10; color: #fff; }
 
 .work { position: relative; }
-.room { position: relative; display: grid; gap: clamp(1.5rem, 3.5vw, 3.5rem); min-height: calc(100svh - var(--doors)); padding: clamp(2rem, 4.5vw, 4rem) var(--side); overflow: hidden; }
+.room { position: relative; isolation: isolate; display: grid; gap: clamp(1.5rem, 3.5vw, 3.5rem); min-height: calc(100svh - var(--doors)); padding: clamp(2rem, 4.5vw, 4rem) var(--side); overflow: hidden; }
 .room p { max-width: 34rem; font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem); }
 .room .say > p { margin-top: 1.25rem; }
 .room .link { margin-top: 0.75rem; }
@@ -64,6 +62,8 @@ h1 { font-size: clamp(2.75rem, 1rem + 6.1vw, 7rem); line-height: 0.94; letter-sp
 }
 
 .r-scholarship .big { max-width: none; font-size: clamp(9rem, 39vw, 40rem); font-weight: 800; font-stretch: 100%; line-height: 0.76; letter-spacing: -0.07em; margin-left: -0.04em; }
+.big b { flex: none; font-weight: inherit; white-space: nowrap; }
+.big i { display: inline-block; font-style: normal; text-align: right; }
 .big span { display: block; margin: 1.5rem 0 0 0.1em; font-size: clamp(1.25rem, 2.4vw, 2.25rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
 
 .duo { position: relative; }
@@ -93,7 +93,7 @@ h1 { font-size: clamp(2.75rem, 1rem + 6.1vw, 7rem); line-height: 0.94; letter-sp
   /* Fades out before the store's own headline, and drops the pale strip at its foot */
   .r-orbyt > img { position: absolute; top: 0; right: 0; width: 72%; height: 112%; object-fit: cover; object-position: right;
     -webkit-mask-image: linear-gradient(90deg, transparent 24%, #000 52%); mask-image: linear-gradient(90deg, transparent 24%, #000 52%); }
-  .r-orbyt .say { position: relative; z-index: 1; }
+  .r-orbyt > img { z-index: -1; }
 }
 @media (max-width: 899px), (max-aspect-ratio: 999/1000) {
   .room { align-content: space-between; }
@@ -129,7 +129,6 @@ h1 { font-size: clamp(2.75rem, 1rem + 6.1vw, 7rem); line-height: 0.94; letter-sp
 .more, .about { position: relative; display: grid; gap: 2rem clamp(2rem, 4vw, 4rem); padding: clamp(4rem, 9vw, 8rem) var(--side); background: #fff; }
 .more li a { display: grid; gap: 0 2rem; padding-block: 1.1rem; text-decoration: none; }
 .more li b { font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
-.more li a:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 .more .btn { margin-top: 2rem; }
 .about { background: #ffe9dc; }
 .about h2 { max-width: 11em; }
@@ -180,11 +179,10 @@ h1 { font-size: clamp(2.75rem, 1rem + 6.1vw, 7rem); line-height: 0.94; letter-sp
 
 .useful { padding-block: clamp(4rem, 9vw, 8rem) clamp(2rem, 5vw, 4rem); }
 .useful > h2 { padding: 0 var(--side) clamp(1.5rem, 3vw, 2.5rem); }
-.useful details:not([open]) { background: #fff; color: var(--ink); }
+.useful details:not([open]):not(:hover) { background: #fff; color: var(--ink); }
 .useful summary { position: relative; display: grid; gap: 0.5rem clamp(2rem, 4vw, 4rem); padding: 1.6rem calc(var(--side) + 3rem) 1.6rem var(--side); list-style: none; cursor: pointer; }
 .useful summary::-webkit-details-marker { display: none; }
 .useful summary h3 { font-size: clamp(1.375rem, 1rem + 1.5vw, 2.25rem); }
-.useful summary:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
 .useful summary:focus-visible { outline-offset: -6px; }
 /* Plus sign that becomes a minus */
 .useful summary::before, .useful summary::after { content: ""; position: absolute; top: 2.55rem; right: var(--side); width: 1.25rem; height: 3px; background: currentColor; }
@@ -195,7 +193,6 @@ h1 { font-size: clamp(2.75rem, 1rem + 6.1vw, 7rem); line-height: 0.94; letter-sp
 .use-body li { padding-block: 0.15rem; }
 .use-work { display: flex; flex-wrap: wrap; gap: 0 1.5rem; align-items: baseline; }
 .use-work a { padding-block: 0.6rem; font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
-.use-work a:hover { text-decoration-thickness: 3px; }
 .use-work span { max-width: 44rem; }
 @media (min-width: 600px) { .use-body { display: flex; flex-wrap: wrap; } .use-body > div { flex: 1 1 11rem; } .use-work { flex-basis: 100%; } }
 @media (min-width: 900px) { .useful summary { grid-template-columns: 1fr 1fr; align-items: baseline; } .use-body { padding-top: 1.5rem; } }
@@ -212,10 +209,15 @@ h1 { font-size: clamp(2.75rem, 1rem + 6.1vw, 7rem); line-height: 0.94; letter-sp
 .contact { position: relative; padding: clamp(5rem, 11vw, 10rem) var(--side) 2rem; color: #fff; background: radial-gradient(90% 120% at 70% 115%, #e0420a 0%, #d01a06 25%, #a30508 52%, var(--ember) 100%); }
 .contact > p { margin-top: 1.5rem; max-width: 34rem; font-size: 1.1875rem; }
 .mail { display: inline-block; margin-top: clamp(2.5rem, 6vw, 5rem); font-size: clamp(2rem, 6.4vw, 6.75rem); font-weight: 700; letter-spacing: -0.045em; line-height: 1.1; text-decoration-thickness: 0.05em; text-underline-offset: 0.12em; }
-.mail:hover { text-decoration-thickness: 0.09em; }
-.foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem; margin-top: clamp(3rem, 8vw, 7rem); }
-.foot ul { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
-.foot a { display: inline-block; padding-block: 0.6rem; font-weight: 600; text-underline-offset: 0.3em; }
+.foot { margin-top: clamp(3rem, 8vw, 7rem); }
+.foot ul { display: grid; gap: 0.5rem 2rem; }
+.foot a { position: relative; display: flex; align-items: center; justify-content: space-between; padding-block: 1.25rem; font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem); font-weight: 500; text-decoration: none; border-bottom: 1px solid rgb(255 255 255 / 0.4); }
+/* The brighter line that draws over the thin one, and the arrow */
+.foot a::before { content: ""; position: absolute; inset: auto 0 -2px; height: 3px; background: currentColor; transform: scaleX(0); transform-origin: left; }
+.foot a::after { content: ""; flex: none; width: 1rem; height: 1rem; background: currentColor; clip-path: polygon(18% 0, 100% 0, 100% 82%, 87% 82%, 87% 22%, 9% 100%, 0 91%, 78% 13%, 18% 13%); }
+.foot p { margin-top: 2rem; }
+@media (min-width: 600px) { .foot ul { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 900px) { .foot ul { grid-template-columns: repeat(4, 1fr); } }
 @media (max-width: 899px), (max-aspect-ratio: 999/1000) {
   .hero { background: radial-gradient(120% 60% at 50% 38%, #e81a06 0%, #a80708 50%, var(--ember) 100%); padding-top: 21rem; }
   .hero-photo { top: 3.5rem; bottom: auto; left: 50%; right: auto; height: max(25rem, 48svh); transform: translateX(-50%);
@@ -231,3 +233,93 @@ h1 { font-size: clamp(2.75rem, 1rem + 6.1vw, 7rem); line-height: 0.94; letter-sp
 @media (min-width: 600px) and (max-width: 899px), (min-width: 600px) and (max-aspect-ratio: 999/1000) {
   .r-orbyt > img { -webkit-mask-image: linear-gradient(90deg, transparent 32%, #000 56%); mask-image: linear-gradient(90deg, transparent 32%, #000 56%); }
 }
+
+/* Hover -------------------------------------------------------------------
+   Lines thicken, buttons heat up, rows and panels take on a room colour.
+   Keyboard focus gets the same treatment as the pointer. */
+:root {
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);    /* scroll reveals: arrive and settle */
+  --soft: 0.55s cubic-bezier(0.4, 0, 0.1, 1); /* hover: ease in as well as out, always reversible */
+}
+.link, .top a, .use-work a { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 0.35rem) / 100% 2px no-repeat; transition: background-size var(--soft); }
+.top a { background-size: 0 2px; transition: background-size var(--soft); }
+.top a:is(:hover, :focus-visible) { background-size: 100% 2px; }
+.btn { background-image: linear-gradient(#ff6c1f, #ff6c1f); background-position: 0 100%; background-size: 100% 0; background-repeat: no-repeat; transition: background-size var(--soft), color var(--soft), translate var(--soft); }
+.btn:is(:hover, :focus-visible) { background-size: 100% 100%; color: var(--ink); translate: 0 -3px; }
+.btn:active { translate: 0 0; }
+/* Hit areas stay put while the element moves, so the edge never flickers */
+.btn { position: relative; }
+.btn::after { content: ""; position: absolute; inset: 0 0 -4px; }
+
+.doors a { align-self: flex-end; height: 100%; transition: flex-grow var(--soft), height var(--soft); }
+.doors a:is(:hover, :focus-visible) { height: calc(100% + 0.75rem); }
+
+.more li a { margin-inline: -1.25rem; padding-inline: 1.25rem; background: linear-gradient(var(--fill), var(--fill)) 0 0 / 0 100% no-repeat; transition: background-size var(--soft), color var(--soft); }
+.more li a:is(:hover, :focus-visible) { background-size: 100% 100%; color: var(--on, var(--ink)); }
+.more li:nth-child(1) { --fill: #c6dbf7; } .more li:nth-child(2) { --fill: #ff8426; }
+.more li:nth-child(3) { --fill: #211f63; --on: #fff; } .more li:nth-child(4) { --fill: #b9ee8c; }
+.more li:nth-child(5) { --fill: #2a45df; --on: #fff; }
+
+.steps li { position: relative; }
+.steps li::before { content: ""; position: absolute; inset: auto 0 calc(100% - 1px); height: 0; background: inherit; transition: height var(--soft); }
+.steps li > * { transition: translate var(--soft); }
+.useful details { transition: background-color var(--soft), color var(--soft); }
+.useful summary h3 { transition: translate var(--soft); }
+.use-body li { position: relative; transition: translate var(--soft); }
+.jobs li { transition: opacity var(--soft); }
+.jobs li > * { transition: translate var(--soft); }
+.mail { background: linear-gradient(90deg, #ffa53a 0 50%, #fff 50% 100%) 100% 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; text-decoration-color: #fff; transition: background-position var(--soft), text-decoration-color var(--soft); }
+.mail:is(:hover, :focus-visible) { background-position: 0 0; text-decoration-color: #ffa53a; }
+.mail:focus-visible { outline-color: #fff; }
+.foot a::before { transition: transform var(--soft); }
+.foot a::after { transition: translate var(--soft); }
+.foot a:is(:hover, :focus-visible)::before { transform: none; }
+.foot a:is(:hover, :focus-visible)::after { translate: 0.25rem -0.25rem; }
+
+@media (hover: hover) {
+  /* The whole room opens its case study */
+  .room .link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+  .room > img, .duo img { transition: scale 0.9s cubic-bezier(0.3, 0, 0.1, 1); }
+  .room:hover > img { scale: 1.015; }
+  .room:hover .duo img + img { scale: 1.06; }
+  .steps li:hover > * { translate: 0 -0.6rem; }
+  .useful summary:hover h3 { translate: 0.75rem 0; }
+  .use-body li::before { content: ""; position: absolute; inset: 0 0 0 -0.4rem; }
+  .use-body li:hover { translate: 0.4rem 0; }
+  .jobs:hover li:not(:hover) { opacity: 0.55; }
+  .jobs li:hover > * { translate: 0.6rem 0; }
+}
+@media (hover: hover) and (min-width: 1100px) { .steps li:hover::before { height: 1.25rem; } }
+@media (hover: hover) { :is(.link, .use-work a):hover, .room:hover .link { background-size: 100% 4px; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; translate: none !important; scale: none !important; }
+}
+
+/* Scroll motion ------------------------------------------------------------
+   html.motion is set in <head>. js/home.js feeds --in (a room arriving, 0 to 1),
+   --cover (the next room sliding over it) and --hero (leaving the hero). */
+.motion .hero-photo { animation: light-up 1.6s var(--ease) both; translate: 0 calc(var(--hero, 0) * 12svh); }
+@keyframes light-up { from { opacity: 0; filter: brightness(0.15); scale: 1.07; } to { opacity: 1; filter: brightness(1); scale: 1; } }
+.motion .hero-text > * { animation: rise 0.9s var(--ease) both; }
+.motion .hero-text > :nth-child(1) { animation-delay: 0.25s; } .motion .hero-text > :nth-child(2) { animation-delay: 0.4s; } .motion .hero-text > :nth-child(3) { animation-delay: 0.52s; }
+@keyframes rise { from { opacity: 0; translate: 0 2.5rem; } }
+/* Light that follows the pointer */
+.hero::before { content: ""; position: absolute; left: 0; top: 0; width: 60rem; height: 60rem; margin: -30rem; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 110 20 / 0.42), transparent); opacity: 0; translate: var(--mx, 0) var(--my, 0); will-change: translate; transition: opacity 0.9s; pointer-events: none; }
+.motion .hero.is-lit::before { opacity: 1; }
+
+.motion .room > img, .motion .duo img { --out: calc(1 - var(--in, 1)); will-change: translate, transform, scale; }
+.motion .r-crm > img { translate: 0 calc(var(--out) * 22svh); }
+.motion .duo img:first-child { translate: 0 calc(var(--out) * 12svh); }
+.motion .duo img + img { translate: 0 calc(var(--out) * 55svh); }
+.motion .r-exzell > img { translate: calc(var(--out) * -45%) 0; }
+.motion .r-commerceos > img { translate: calc(var(--out) * 45%) 0; }
+.motion .r-orbyt > img { translate: calc(var(--out) * 22%) 0; }
+.motion .room::after { content: ""; position: absolute; inset: 0; z-index: 2; background: #000; opacity: calc(var(--cover, 0) * 0.5); pointer-events: none; }
+
+.motion .rv { opacity: 0; translate: 0 2.25rem; transition: opacity 0.7s, translate 0.9s var(--ease); transition-delay: calc(var(--d, 0) * 80ms); }
+.motion .rv.in { opacity: 1; translate: 0 0; }
+.motion .word { opacity: clamp(0.15, calc(var(--read, 1) * var(--n) - var(--i)), 1); }
+.motion .steps:not(.done) li { clip-path: inset(100% 0 0 0); transition: clip-path 0.9s var(--ease); transition-delay: calc(var(--i) * 110ms); }
+.motion .steps.in:not(.done) li { clip-path: inset(0); }
+@media (max-width: 1099px) { .motion .steps:not(.done):not(.in) li { clip-path: inset(0 100% 0 0); } }
+@media print { .motion .rv, .motion .word { opacity: 1; translate: none; } .motion .steps li { clip-path: none !important; } }

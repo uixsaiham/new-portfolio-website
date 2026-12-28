@@ -16,6 +16,7 @@ Static editorial portfolio: HTML, Tailwind CSS v4, GSAP/ScrollTrigger and Lenis,
   - Rooms slide over each other as you scroll. The colour strip at the bottom shows where you are and jumps between projects. Rooms don't stack under `prefers-reduced-motion`.
   - To add a room: add an empty `.at` element with an id, an `article.room` with the matching `data-room`, a link in `.doors`, and an `.r-*` colour. Keep all four in the same order.
   - "How I work" (`#approach`): six process steps that climb and heat up in colour, then six areas of expertise as native `<details name="useful">` (one open at a time, no JavaScript). Each area takes its colour from an `.r-*` class.
+  - Motion: `html.motion` is set in `<head>` unless the visitor prefers reduced motion. `js/home.js` feeds scroll progress to CSS (`--in`, `--cover`, `--hero`, `--read`) and reveals `.rv` blocks once. Hover and scroll styles are the last two parts of `css/home.css`.
   - `css/home.css` and `js/home.js` are linked with a `?v=` tag. Change it in `index.html` whenever you edit either file, so browsers don't keep the old copy.
 - `archive/proof-home/`: the previous "Proof level" homepage, kept for reference. Preview it at `/archive/proof-home/`. Leave it out when publishing.
 - `work/index.html`: **generated.** The project library: all 16 projects with Type (Shipped, Concepts, Mobile) and Problem-area (CRM, Finance, Education, Operations, Fundraising) filters, run by `js/projects-filter.js`. Filters can be preset from the URL, e.g. `work/?type=concept` or `work/?area=education`.

@@ -19,8 +19,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap" />
-  <link rel="stylesheet" href="css/home.css?v=1893f6b3" />
-  <script src="js/home.js?v=1893f6b3" defer></script>
+  <link rel="stylesheet" href="css/home.css?v=1262b581" />
+  <!-- Content is only hidden for animation when motion is welcome, and shown again if home.js fails. -->
+  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
+  <script src="js/home.js?v=1262b581" defer onerror="document.documentElement.classList.remove('motion')"></script>
 </head>
 <body>
   <a href="#main" class="skip">Skip to content</a>
@@ -63,7 +65,7 @@
 
       <div class="at" id="scholarship"></div>
       <article class="room r-scholarship" data-room="scholarship">
-        <p class="big">30%<span>fewer students dropping off</span></p>
+        <p class="big"><b><i data-count>30</i>%</b> <span>fewer students dropping off</span></p>
         <div class="say">
           <h2>Scholarship Platform</h2>
           <div>
@@ -244,6 +246,7 @@
         <li><a href="https://linkedin.com/in/saiham-hossain/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
         <li><a href="https://www.behance.net/saihamhossain" target="_blank" rel="noopener">Behance<span class="sr-only"> (opens in a new tab)</span></a></li>
         <li><a href="https://dribbble.com/Saiham_Hossain" target="_blank" rel="noopener">Dribbble<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="assets/docs/Saiham_Hossain_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)<span class="sr-only"> (opens in a new tab)</span></a></li>
       </ul>
       <p>© 2026 Saiham Hossain, Dhaka</p>
     </div>

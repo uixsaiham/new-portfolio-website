@@ -6,7 +6,8 @@
 [hidden] { display: none !important; }
 .page .top { color: var(--on); }
 .page .top nav a[aria-current] { background-size: 100% 2px; }
-@media (max-width: 899px) { .page .top nav .wide { display: none; } }
+@media (min-width: 760px) and (max-width: 899px) { .page .top nav .wide { display: none; } }
+@media (max-width: 759px) { html:not(.js) .page .top nav .wide { display: none; } }
 
 /* Hero: the project's room ------------------------------------------------ */
 .case-hero { display: grid; gap: 1.5rem clamp(2rem, 4vw, 4rem); padding: 8rem var(--side) 0; background: var(--c); color: var(--on); overflow: hidden; }

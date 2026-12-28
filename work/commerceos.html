@@ -15,19 +15,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap" />
-  <link rel="stylesheet" href="../css/home.css?v=f7eeef29" />
-  <link rel="stylesheet" href="../css/work.css?v=f7eeef29" />
+  <link rel="stylesheet" href="../css/home.css?v=a53ee0df" />
+  <link rel="stylesheet" href="../css/work.css?v=a53ee0df" />
   <!-- Content is only hidden for animation when motion is welcome, and shown again if work.js fails. -->
-  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
-  <script src="../js/work.js?v=f7eeef29" defer onerror="document.documentElement.classList.remove('motion')"></script>
-  <script src="../js/dock.js?v=f7eeef29" defer></script>
+  <script>document.documentElement.classList.add('js'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
+  <script src="../js/work.js?v=a53ee0df" defer onerror="document.documentElement.classList.remove('motion')"></script>
+  <script src="../js/dock.js?v=a53ee0df" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body class="page" style="--c:#2a45df;--on:#ffffff">
   <a href="#main" class="skip">Skip to content</a>
 
   <header class="top" id="top">
     <a href="../index.html" class="name">Saiham Hossain</a>
-    <nav aria-label="Primary">
+    <button class="burger" type="button" aria-expanded="false" aria-controls="top-nav" aria-label="Menu"><i aria-hidden="true"></i></button>
+    <nav id="top-nav" aria-label="Primary">
       <a class="wide" href="../index.html#work">Work</a>
       <a href="./">All projects</a>
       <a class="wide" href="../index.html#about">About</a>

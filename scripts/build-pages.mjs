@@ -100,16 +100,17 @@ function pageHead({ title, desc, path, type = 'website', style, theme }) {
   <link rel="stylesheet" href="../css/home.css?v=${V}" />
   <link rel="stylesheet" href="../css/work.css?v=${V}" />
   <!-- Content is only hidden for animation when motion is welcome, and shown again if work.js fails. -->
-  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
+  <script>document.documentElement.classList.add('js'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
   <script src="../js/work.js?v=${V}" defer onerror="document.documentElement.classList.remove('motion')"></script>
-  <script src="../js/dock.js?v=${V}" defer></script>
+  <script src="../js/dock.js?v=${V}" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body class="page" style="${style}">
   <a href="#main" class="skip">Skip to content</a>
 
   <header class="top" id="top">
     <a href="../index.html" class="name">Saiham Hossain</a>
-    <nav aria-label="Primary">
+    <button class="burger" type="button" aria-expanded="false" aria-controls="top-nav" aria-label="Menu"><i aria-hidden="true"></i></button>
+    <nav id="top-nav" aria-label="Primary">
       <a class="wide" href="../index.html#work">Work</a>
       <a href="./"${path === 'work/' ? ' aria-current="page"' : ''}>All projects</a>
       <a class="wide" href="../index.html#about">About</a>

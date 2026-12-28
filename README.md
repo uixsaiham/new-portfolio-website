@@ -11,14 +11,12 @@ Static editorial portfolio: HTML, Tailwind CSS v4, GSAP/ScrollTrigger and Lenis,
 - Preview: run `python3 -m http.server 4321 --bind 127.0.0.1`, then open http://127.0.0.1:4321.
 
 ## Structure
-- `index.html`: the homepage, hand-authored. Work is ordered by strength of evidence, not by project type. Sections in order:
-  - Hero
-  - (01) Selected Work: the 5 strongest shipped projects, largest presentation
-  - (02) More Work: the remaining professional projects as a compact list
-  - (03) Concepts & Explorations (light): self-initiated work, each labelled "Self-initiated Concept" or "Product Exploration"
-  - (04) Experience & About
-  - (05) How I Work: six-stage process plus the Expertise accordion (the AI-assisted build notes live in its last item)
-  - (06) Contact
+- `index.html`: the homepage, hand-authored, built around one idea: **rooms**. It uses only `css/home.css` and `js/home.js` (no Tailwind, GSAP or Lenis).
+  - The hero takes its colour from the portrait. Each project then fills the screen in a colour taken from that product's own interface (`.r-*` classes in `css/home.css`).
+  - Rooms slide over each other as you scroll. The colour strip at the bottom shows where you are and jumps between projects. Rooms don't stack under `prefers-reduced-motion`.
+  - To add a room: add an empty `.at` element with an id, an `article.room` with the matching `data-room`, a link in `.doors`, and an `.r-*` colour. Keep all four in the same order.
+  - `css/home.css` and `js/home.js` are linked with a `?v=` tag. Change it in `index.html` whenever you edit either file, so browsers don't keep the old copy.
+- `archive/proof-home/`: the previous "Proof level" homepage, kept for reference. Preview it at `/archive/proof-home/`. Leave it out when publishing.
 - `work/index.html`: **generated.** The project library: all 16 projects with Type (Shipped, Concepts, Mobile) and Problem-area (CRM, Finance, Education, Operations, Fundraising) filters, run by `js/projects-filter.js`. Filters can be preset from the URL, e.g. `work/?type=concept` or `work/?area=education`.
 - `content/projects.mjs`: **all project content.** It holds 16 projects in three collections (professional, concept, mobile), plus the image records.
   - `LISTING` at the end of the file sets each project's type, badge label, tags, problem areas (`AREAS`) and its **opening summary** (`open`: role, team, timeline, challenge, outcome). Only verified values go there; a missing field is simply not shown.

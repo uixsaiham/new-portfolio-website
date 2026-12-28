@@ -19,10 +19,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap" />
-  <link rel="stylesheet" href="css/home.css?v=78e5a78d" />
+  <link rel="stylesheet" href="css/home.css?v=13fa5e87" />
   <!-- Content is only hidden for animation when motion is welcome, and shown again if home.js fails. -->
   <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
-  <script src="js/home.js?v=78e5a78d" defer onerror="document.documentElement.classList.remove('motion')"></script>
+  <script src="js/home.js?v=13fa5e87" defer onerror="document.documentElement.classList.remove('motion')"></script>
 </head>
 <body>
   <a href="#main" class="skip">Skip to content</a>
@@ -60,7 +60,14 @@
             <a class="link" href="work/bhe-crm.html">Read the CRM case study</a>
           </div>
         </div>
-        <img src="assets/images/bhe-crm-dashboard-1200.webp" srcset="assets/images/bhe-crm-dashboard-1200.webp 1200w, assets/images/bhe-crm-dashboard.webp 2400w" sizes="92vw" width="2400" height="1650" loading="lazy" decoding="async" alt="CRM dashboard: four summary figures above lists of leads needing attention, upcoming deadlines and blocked applications (sample data)." />
+        <!-- The product's own cards lift out of the laptop: css/home.css places them, --in and the pointer move them. -->
+        <div class="lift">
+          <img class="lift-device" src="assets/images/devices/bhe-crm-hero-1200.webp" srcset="assets/images/devices/bhe-crm-hero-1200.webp 1200w, assets/images/devices/bhe-crm-hero.webp 2400w" sizes="(min-width: 900px) 80vw, 170vw" width="2400" height="1500" loading="lazy" decoding="async" alt="BHE UNI CRM dashboard on a laptop. Four of its cards float in front: leads needing attention, upcoming deadlines, total leads and the lead conversion funnel (sample data)." />
+          <img class="lift-leads" src="assets/images/crm-cards/leads.webp" width="465" height="242" loading="lazy" decoding="async" alt="" />
+          <img class="lift-funnel" src="assets/images/crm-cards/funnel.webp" width="789" height="501" loading="lazy" decoding="async" alt="" />
+          <img class="lift-attention" src="assets/images/crm-cards/attention.webp" width="621" height="670" loading="lazy" decoding="async" alt="" />
+          <img class="lift-deadlines" src="assets/images/crm-cards/deadlines.webp" width="621" height="670" loading="lazy" decoding="async" alt="" />
+        </div>
       </article>
 
       <div class="at" id="scholarship"></div>
@@ -82,18 +89,15 @@
           <p>A referral programme that asks permission first. Consent sits right under the headline, and the terms say exactly when each reward is paid.</p>
           <a class="link" href="work/bhe-ambassador.html">Read the Ambassador case study</a>
         </div>
-        <div class="duo">
-          <img src="assets/images/bhe-ambassador-home-1200.webp" srcset="assets/images/bhe-ambassador-home-1200.webp 1200w, assets/images/bhe-ambassador-home.webp 2400w" sizes="(min-width: 900px) 62vw, 92vw" width="2400" height="1500" loading="lazy" decoding="async" alt="Ambassador Portal homepage: “Help someone take their next step”." />
-          <img src="assets/images/bhe-ambassador-mobile.webp" width="780" height="1688" loading="lazy" decoding="async" alt="The same homepage on a phone." />
-        </div>
+        <img class="device" src="assets/images/devices/bhe-ambassador-hero-1200.webp" srcset="assets/images/devices/bhe-ambassador-hero-1200.webp 1200w, assets/images/devices/bhe-ambassador-hero.webp 2400w" sizes="(min-width: 900px) 72vw, 120vw" width="2400" height="1500" loading="lazy" decoding="async" alt="Ambassador Portal homepage, “Help someone take their next step”, on a laptop, with the dashboard on a phone (sample data)." />
       </article>
 
       <div class="at" id="exzell"></div>
       <article class="room r-exzell" data-room="exzell">
-        <img src="assets/images/exzell-home-1200.webp" srcset="assets/images/exzell-home-1200.webp 1200w, assets/images/exzell-home.webp 2400w" sizes="(min-width: 900px) 66vw, 100vw" width="2400" height="1500" loading="lazy" decoding="async" alt="Exzell IT homepage redesign: “From your first laptop to a live dashboard”." />
+        <img class="device" src="assets/images/devices/exzell-it-hero-1200.webp" srcset="assets/images/devices/exzell-it-hero-1200.webp 1200w, assets/images/devices/exzell-it-hero.webp 2400w" sizes="(min-width: 900px) 72vw, 120vw" width="2400" height="1500" loading="lazy" decoding="async" alt="Exzell IT homepage, “From your first laptop to a live dashboard”, on a monitor and a phone." />
         <div class="say">
           <h2>Exzell IT</h2>
-          <p>A bilingual website and design system for a German IT company. It starts with the customer’s problem, then points to the service that fixes it.</p>
+          <p>A new website and design system for a German IT company. It starts with the customer’s problem, then points to the service that fixes it.</p>
           <a class="link" href="work/exzell-it.html">Read the Exzell IT case study</a>
         </div>
       </article>
@@ -102,10 +106,12 @@
       <article class="room r-commerceos" data-room="commerceos">
         <div class="say">
           <h2>CommerceOS</h2>
-          <p>My own concept for running an online shop from one place: stock, orders and money together. The prototype has 11 modules and 74 screens, all with fictional data.</p>
-          <a class="link" href="work/commerceos.html">Read the CommerceOS case study</a>
+          <div>
+            <p>My own concept for running an online shop from one place: stock, orders and money together. The prototype has 11 modules and 74 screens, all with fictional data.</p>
+            <a class="link" href="work/commerceos.html">Read the CommerceOS case study</a>
+          </div>
         </div>
-        <img src="assets/images/concepts/commerceos-dashboard-1200.webp" srcset="assets/images/concepts/commerceos-dashboard-1200.webp 1200w, assets/images/concepts/commerceos-dashboard.webp 2400w" sizes="(min-width: 900px) 80vw, 100vw" width="2400" height="1500" loading="lazy" decoding="async" alt="CommerceOS dashboard with sales figures and a “Needs attention” queue (fictional data)." />
+        <img class="device" src="assets/images/devices/commerceos-hero-1200.webp" srcset="assets/images/devices/commerceos-hero-1200.webp 1200w, assets/images/devices/commerceos-hero.webp 2400w" sizes="(min-width: 900px) 108vw, 190vw" width="2400" height="1000" loading="lazy" decoding="async" alt="Three monitors side by side showing CommerceOS orders, dashboard and finance (fictional data)." />
       </article>
 
       <div class="at" id="orbyt"></div>
@@ -135,10 +141,11 @@
           <li><a href="work/ukmc.html"><b>UK Management College</b><span>Website and management system</span></a></li>
           <li><a href="work/skraggle.html"><b>Skraggle</b><span>Fundraising software for nonprofits</span></a></li>
           <li><a href="work/bhe-dashboards.html"><b>Agent and student dashboards</b><span>Application tracking for BHE UNI</span></a></li>
+          <li><a href="work/al-afrah.html"><b>Al Afrah</b><span>Real estate website, designed and built</span></a></li>
           <li><a href="work/riskos.html"><b>RiskOS</b><span>Risk management, my own concept</span></a></li>
           <li><a href="work/inventoryos.html"><b>InventoryOS</b><span>Stock control, my own concept</span></a></li>
         </ul>
-        <a class="btn" href="work/">Browse all 19 projects</a>
+        <a class="btn" href="work/">Browse all 20 projects</a>
       </div>
     </section>
 

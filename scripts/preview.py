@@ -20,7 +20,11 @@ class Preview(http.server.SimpleHTTPRequestHandler):
         super().end_headers()
 
 
+class Server(http.server.ThreadingHTTPServer):
+    request_queue_size = 128  # the default of 5 drops files when a page loads many at once
+
+
 port = int(sys.argv[1]) if len(sys.argv) > 1 else 4321
 root = pathlib.Path(__file__).resolve().parent.parent
 print(f"Preview: http://127.0.0.1:{port}", flush=True)
-http.server.ThreadingHTTPServer(("127.0.0.1", port), functools.partial(Preview, directory=str(root))).serve_forever()
+Server(("127.0.0.1", port), functools.partial(Preview, directory=str(root))).serve_forever()

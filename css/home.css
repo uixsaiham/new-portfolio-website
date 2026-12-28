@@ -66,10 +66,8 @@ h1 { font-size: clamp(2.75rem, 1rem + 6.1vw, 7rem); line-height: 0.94; letter-sp
 .big i { display: inline-block; font-style: normal; text-align: right; }
 .big span { display: block; margin: 1.5rem 0 0 0.1em; font-size: clamp(1.25rem, 2.4vw, 2.25rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
 
-.duo { position: relative; }
-.duo img { border-radius: 0.6rem; }
-.duo img + img { position: absolute; right: 0; bottom: -2rem; width: 25%; border-radius: 1rem; box-shadow: 0 1rem 3rem rgb(5 4 40 / 0.45); }
-.duo img:first-child { width: 90%; }
+/* Photo-like device renders. The mask fades their shadow out before the edge of the image. */
+.device { max-width: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(#000 95%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(#000 95%, transparent); mask-composite: intersect; }
 
 @media (min-width: 900px) and (min-aspect-ratio: 1/1) {
   .room > * { min-width: 0; }
@@ -77,18 +75,18 @@ h1 { font-size: clamp(2.75rem, 1rem + 6.1vw, 7rem); line-height: 0.94; letter-sp
   :is(.r-ambassador, .r-exzell, .r-commerceos, .r-orbyt) h2 { font-size: clamp(2.25rem, 3.7vw, 4rem); }
   /* Title row, then the dashboard running off the bottom of the room */
   .room.r-crm { grid-template-rows: auto 1fr; padding-bottom: 0; }
-  .r-crm .say, .r-scholarship .say { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem clamp(2rem, 4vw, 4rem); align-items: start; }
-  .r-crm > img { width: 100%; height: 100%; min-height: 22rem; max-height: 68vw; object-fit: cover; object-position: top; border-radius: 0.75rem 0.75rem 0 0; }
+  .r-crm .say, .r-scholarship .say, .r-commerceos .say { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem clamp(2rem, 4vw, 4rem); align-items: start; }
+  .lift { min-height: 24rem; }
   .room.r-scholarship { align-content: space-between; }
   .r-scholarship .big { font-size: min(39vw, 62svh); display: flex; align-items: flex-end; }
   .big span { max-width: 8em; margin: 0 0 0 1.5rem; }
-  .room.r-ambassador { grid-template-columns: minmax(18rem, 4fr) 8fr; align-items: center; }
+  .room.r-ambassador { grid-template-columns: minmax(18rem, 4fr) 9fr; align-items: center; padding-right: 0; }
   /* Screens that run off an edge of the room */
   .room.r-exzell { grid-template-columns: 8fr minmax(18rem, 4fr); align-items: center; padding-left: 0; }
-  .r-exzell > img { border-radius: 0 0.75rem 0.75rem 0; }
-  .room.r-commerceos { grid-template-columns: minmax(18rem, 4fr) 8fr; padding-block-end: 0; padding-right: 0; }
-  .r-commerceos .say { align-self: center; padding-bottom: 4rem; }
-  .r-commerceos > img { align-self: end; width: 100%; height: calc(100svh - var(--doors) - 7rem); min-height: 28rem; object-fit: cover; object-position: left top; border-radius: 0.75rem 0 0 0; }
+  .room > .device { width: 116%; margin-left: -8%; max-height: calc(100svh - var(--doors) - 2rem); object-fit: contain; }
+  /* A control room: three monitors across the full width */
+  .room.r-commerceos { grid-template: auto 1fr / minmax(0, 1fr); padding-bottom: 0; }
+  .room.r-commerceos > .device { place-self: center; width: min(100vw, (100svh - var(--doors) - 15rem) * 2.4); margin: 0; max-height: none; }
   .room.r-orbyt { grid-template-columns: minmax(18rem, 4fr) 9fr; align-items: center; padding-right: 0; padding-block: 0; }
   /* Fades out before the store's own headline, and drops the pale strip at its foot */
   .r-orbyt > img { position: absolute; top: 0; right: 0; width: 72%; height: 112%; object-fit: cover; object-position: right;
@@ -98,15 +96,33 @@ h1 { font-size: clamp(2.75rem, 1rem + 6.1vw, 7rem); line-height: 0.94; letter-sp
 @media (max-width: 899px), (max-aspect-ratio: 999/1000) {
   .room { align-content: space-between; }
   .room h2 + div { margin-top: 1rem; }
-  .r-crm > img, .r-commerceos > img { width: calc(100% + var(--side)); max-width: none; height: max(22rem, 52svh); object-fit: cover; object-position: left top; border-radius: 0.6rem 0 0 0; }
+  .room.r-commerceos > .device { width: 270vw; margin-inline: calc(-85vw - var(--side)); }
   .room.r-crm, .room.r-commerceos { padding-bottom: 0; }
   .r-exzell > img, .r-orbyt > img { order: 2; width: calc(100% + 2 * var(--side)); max-width: none; margin-inline: calc(var(--side) * -1); }
   .room.r-exzell, .room.r-orbyt { padding-bottom: 0; }
-  .r-exzell > img { height: max(20rem, 48svh); object-fit: cover; object-position: left; }
+  .room > .device { width: 124vw; margin-inline: calc(-12vw - var(--side)); }
+  .room.r-ambassador > .device { width: 114vw; margin-inline: calc(-9.5vw - var(--side)); }
   .r-orbyt > img { height: max(22rem, 52svh); margin-bottom: -2.5rem; object-fit: cover; object-position: 97%;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%); mask-image: linear-gradient(90deg, transparent, #000 30%); }
-  .duo { margin-bottom: 2rem; }
-  .duo img + img { width: 32%; }
+}
+
+/* CRM: cards lifted out of the laptop. --z is a card's depth: nearer cards follow the pointer more. */
+.lift { position: relative; }
+.lift > img { position: absolute; height: auto; max-width: none; }
+.lift-device { left: 50%; top: -4.5vw; width: 82vw; margin-left: -41vw; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.lift > :not(.lift-device) { border-radius: var(--round); box-shadow: 0 0 0 1px rgb(12 33 69 / 0.06), 0 0.75rem 1.5rem -0.5rem rgb(12 33 69 / 0.22), 0 2.5rem 5rem -1rem rgb(12 33 69 / 0.42);
+  transform: perspective(1400px) translate3d(calc(var(--mx, 0) * var(--z) * 1px), calc(var(--my, 0) * var(--z) * 1px), 0) rotateY(calc(var(--ry) + var(--mx, 0) * 7deg)) rotateX(calc(var(--rx, 0deg) - var(--my, 0) * 6deg)) rotate(var(--rz, 0deg)); }
+.lift-attention { left: 0; top: min(26%, 8.5vw); width: 21.5vw; --round: 5.6% / 5.2%; --z: 46; --ry: 14deg; --rz: -2deg; --from-x: 26vw; --from-y: 0px; }
+.lift-deadlines { right: 0; top: 4%; width: 23vw; --round: 5.6% / 5.2%; --z: 60; --ry: -14deg; --rz: 2deg; --from-x: -27vw; --from-y: 2vw; }
+.lift-leads { left: 14.5%; top: -1vw; width: 15.5vw; --round: 5% / 9.6%; --z: 26; --ry: 9deg; --rz: -1deg; --from-x: 14vw; --from-y: 9vw; }
+.lift-funnel { right: 24%; top: min(56%, 19vw); width: 20vw; --round: 4.4% / 7%; --z: 80; --ry: -9deg; --rz: 1deg; --from-x: -13vw; --from-y: -9vw; }
+@media (max-width: 899px), (max-aspect-ratio: 999/1000) {
+  .lift { height: max(27rem, 60svh); }
+  .lift-device { width: 165vw; margin-left: -82.5vw; top: -11vw; -webkit-mask-image: none; mask-image: none; }
+  .lift-attention { left: -2%; top: 50%; width: min(50vw, 19rem); --from-x: 20vw; --from-y: -30vw; }
+  .lift-deadlines { right: -2%; top: 38%; width: min(52vw, 21rem); --from-x: -20vw; --from-y: -20vw; }
+  .lift-leads { left: 0; top: 24%; width: min(42vw, 16rem); --from-x: 20vw; }
+  .lift-funnel { display: none; }
 }
 
 /* Doors: the colour strip that moves between rooms ------------------------ */
@@ -295,9 +311,8 @@ h1 { font-size: clamp(2.75rem, 1rem + 6.1vw, 7rem); line-height: 0.94; letter-sp
 @media (hover: hover) {
   /* The whole room opens its case study */
   .room .link::after, .jobs .link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
-  .room > img, .duo img { transition: scale 0.9s cubic-bezier(0.3, 0, 0.1, 1); }
+  .room > img { transition: scale 0.9s cubic-bezier(0.3, 0, 0.1, 1); }
   .room:hover > img { scale: 1.015; }
-  .room:hover .duo img + img { scale: 1.06; }
   .steps li:hover > * { translate: 0 -0.6rem; }
   .useful summary:hover h3 { translate: 0.75rem 0; }
   .use-body li::before { content: ""; position: absolute; inset: 0 0 0 -0.4rem; }
@@ -321,12 +336,15 @@ h1 { font-size: clamp(2.75rem, 1rem + 6.1vw, 7rem); line-height: 0.94; letter-sp
 .hero::before { content: ""; position: absolute; left: 0; top: 0; width: 60rem; height: 60rem; margin: -30rem; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 110 20 / 0.42), transparent); opacity: 0; translate: var(--mx, 0) var(--my, 0); will-change: translate; transition: opacity 0.9s; pointer-events: none; }
 .motion .hero.is-lit::before { opacity: 1; }
 
-.motion .room > img, .motion .duo img { --out: calc(1 - var(--in, 1)); will-change: translate, transform, scale; }
-.motion .r-crm > img { translate: 0 calc(var(--out) * 22svh); }
-.motion .duo img:first-child { translate: 0 calc(var(--out) * 12svh); }
-.motion .duo img + img { translate: 0 calc(var(--out) * 55svh); }
+.motion .room > img { --out: calc(1 - var(--in, 1)); will-change: translate, transform, scale; }
+.motion .lift { --out: calc(1 - var(--in, 1)); }
+.motion .lift > img { will-change: translate, transform, scale; }
+.motion .lift-device { translate: 0 calc(var(--out) * 22svh); }
+/* Cards start small inside the laptop screen and fly out to their places */
+.motion .lift > :not(.lift-device) { translate: calc(var(--out) * var(--from-x)) calc(var(--out) * var(--from-y)); scale: calc(1 - var(--out) * 0.55); }
+.motion .r-ambassador > img { translate: 0 calc(var(--out) * 26svh); }
 .motion .r-exzell > img { translate: calc(var(--out) * -45%) 0; }
-.motion .r-commerceos > img { translate: calc(var(--out) * 45%) 0; }
+.motion .r-commerceos > img { translate: 0 calc(var(--out) * 30svh); }
 .motion .r-orbyt > img { translate: calc(var(--out) * 22%) 0; }
 .motion .room::after { content: ""; position: absolute; inset: 0; z-index: 2; background: #000; opacity: calc(var(--cover, 0) * 0.5); pointer-events: none; }
 

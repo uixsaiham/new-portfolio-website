@@ -124,6 +124,14 @@
 
       // Screens lean slightly towards the pointer.
       rooms.forEach((room) => {
+        const lift = room.querySelector('.lift');
+        if (lift) {
+          // Cards lifted out of a screen: each follows the pointer by its own depth (see css).
+          const drift = glide((x, y) => { lift.style.setProperty('--mx', x.toFixed(4)); lift.style.setProperty('--my', y.toFixed(4)); });
+          room.addEventListener('pointermove', (e) => drift(e.clientX / innerWidth - 0.5, e.clientY / innerHeight - 0.5));
+          room.addEventListener('pointerleave', () => drift(0, 0));
+          return;
+        }
         const shots = room.matches('.r-orbyt') ? [] : [...room.querySelectorAll('img')];
         if (!shots.length) return;
         const lean = glide((x, y) => shots.forEach((s) => {

@@ -56,7 +56,12 @@ const PROMPTS = {
 const titleFor = (p, key) => (p.collection === 'concept' && CONCEPT_TITLES[key]) || Object.fromEntries(CHAPTERS)[key];
 const bodyFor = (p, key) => p.chapters[key] || (DRAFTS ? pending(`${titleFor(p, key)}.`, PROMPTS[key]) : '');
 /* Only chapters with content are shown (all of them in drafts mode), numbered in order. */
-const chaptersFor = (p) => CHAPTERS.filter(([k]) => bodyFor(p, k).trim());
+const chaptersFor = (p) => {
+  const list = CHAPTERS.filter(([k]) => bodyFor(p, k).trim());
+  if (!p.screensFirst) return list;
+  const screens = list.find(([k]) => k === 'interface');
+  return [list[0], screens, ...list.slice(1).filter((c) => c !== screens)];
+};
 
 /* Short names for the chapter strip */
 const SHORT = {
@@ -70,7 +75,7 @@ const nameOf = (p) => NAMES[p.slug] || p.title;
 const lineOf = (p) => (nameOf(p) === p.subtitle ? p.title : NAMES[p.slug] ? `${p.title}, ${p.subtitle}` : p.subtitle);
 const subOf = (p) => (nameOf(p) === p.subtitle ? '' : `<span>${p.subtitle}</span>`);
 const colors = (p) => `--c:${COLORS[p.slug][0]};--on:${COLORS[p.slug][1]}`;
-const coverImage = (p) => ({ image: p.cover.image, collage: p.cover.main, devices: p.cover.desktop })[p.cover.type];
+const coverImage = (p) => ({ image: p.cover.image, collage: p.cover.main, devices: p.cover.desktop, device: p.cover.screen })[p.cover.type];
 
 /* ---------- Shared partials --------------------------------------------- */
 function pageHead({ title, desc, path, type = 'website', style, theme }) {
@@ -127,6 +132,7 @@ function cover(p) {
   const c = p.cover;
   const opts = { eager: true, sizes: '92vw' };
   if (c.type === 'devices') return `<div class="cover cover--duo">${img(c.desktop, opts)}${img(c.mobile, { sizes: '22vw' })}</div>`;
+  if (c.type === 'device') return `<div class="cover cover--device">${img(c.image, opts)}</div>`;
   if (coverImage(p)) return `<div class="cover">${img(coverImage(p), opts)}</div>`;
   return DRAFTS ? slot(c.label || c.labels.join(', '), c.size || 'Phone screens') : '';
 }

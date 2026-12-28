@@ -87,6 +87,14 @@ export function devices(desktop, mobile, caption) {
             </figure>`;
 }
 
+/* ---------- Device mockups ----------------------------------------------
+   Photo-like 3D renders with transparent backgrounds, made by scripts/mockups/.
+   One screen (or group) with a short plain explanation. notes: [title, text] each. */
+export const scene = (image, ...notes) => `<figure class="scene" data-reveal>${img(image)}<figcaption>${notes.map(([t, d]) => `<p><strong>${t}</strong> ${d}</p>`).join('')}</figcaption></figure>`;
+
+/** Two scenes side by side. */
+export const scenes = (...items) => `<div class="scene-pair">${items.join('')}</div>`;
+
 /* ---------- Structures -------------------------------------------------- */
 const stages = (items, cls) => `<ol class="stages ${cls}" style="--n:${items.length}" data-reveal>${items.map((s, i) => `<li style="--i:${i}">${s}</li>`).join('')}</ol>`;
 

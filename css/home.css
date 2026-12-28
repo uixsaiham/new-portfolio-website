@@ -126,25 +126,42 @@ h1 { font-size: clamp(2.75rem, 1rem + 6.1vw, 7rem); line-height: 0.94; letter-sp
 @media (prefers-reduced-motion: reduce) { .doors a { transition: none; } }
 
 /* More work and about ------------------------------------------------------ */
-.more, .about { position: relative; display: grid; gap: 2rem clamp(2rem, 4vw, 4rem); padding: clamp(4rem, 9vw, 8rem) var(--side); background: #fff; }
+.more { position: relative; display: grid; gap: 2rem clamp(2rem, 4vw, 4rem); padding: clamp(4rem, 9vw, 8rem) var(--side); background: #fff; }
 .more li a { display: grid; gap: 0 2rem; padding-block: 1.1rem; text-decoration: none; }
 .more li b { font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
 .more .btn { margin-top: 2rem; }
-.about { background: #ffe9dc; }
-.about h2 { max-width: 11em; }
-.about-text { display: grid; align-content: start; gap: 1rem; max-width: 38rem; font-size: 1.1875rem; }
-.jobs li { display: grid; gap: 0 2rem; padding-block: 0.9rem; }
-.jobs b { font-size: 1.1875rem; font-weight: 700; }
-.creds { max-width: 38rem; }
 @media (min-width: 900px) {
-  .more, .about { grid-template-columns: 5fr 7fr; }
+  .more { grid-template-columns: 5fr 7fr; }
   .more li a { grid-template-columns: 7fr 5fr; align-items: baseline; }
-  .about h2 { grid-column: 1 / -1; margin-bottom: 2rem; font-size: clamp(3rem, 6.4vw, 6.5rem); }
-  .about-text { grid-row: 2 / span 2; }
-  .jobs { margin-top: -0.9rem; }
-  .jobs li { grid-template-columns: 3fr 5fr 3fr; align-items: baseline; }
-  .creds { grid-column: 2; }
 }
+
+/* About: the text stays in view on the left while each job passes as a block in
+   the colour of the project page it links to. */
+.r-flagship { background: #ddd3ff; color: #22114f; }
+.r-dependopolis { background: #432a70; color: #fff; }
+.r-skraggle { background: #f9b3cd; color: #3a0a20; }
+.about { position: relative; background: #ffe9dc; }
+.about-say { padding: clamp(4rem, 9vw, 8rem) var(--side) clamp(2.5rem, 5vw, 4rem); }
+.about-text { display: grid; gap: 1rem; max-width: 34rem; margin-top: 2rem; font-size: 1.1875rem; }
+.jobs li { position: relative; display: grid; align-content: space-between; gap: 1.5rem 2rem; padding: clamp(1.75rem, 2.6vw, 2.5rem) var(--side); }
+.jobs h3 { margin: 0 0 0.6rem; font-size: clamp(1.75rem, 1.1rem + 1.6vw, 2.75rem); font-weight: 700; font-stretch: 112%; letter-spacing: -0.03em; line-height: 1.05; }
+.jobs li > div:last-child { display: grid; align-content: start; justify-items: start; gap: 0.75rem; }
+.jobs .when { margin-top: 0.6rem; font-weight: 600; }
+.creds { display: grid; gap: 1.75rem clamp(1.5rem, 3vw, 3rem); margin: 0; padding: clamp(2.5rem, 4.5vw, 4rem) var(--side); }
+.creds dt { margin-bottom: 0.35rem; font-weight: 700; }
+.creds dd { margin: 0; max-width: 24rem; }
+@media (min-width: 600px) { .jobs li { grid-template-columns: 1fr 1fr; } .creds { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1000px) {
+  .about { display: grid; grid-template-columns: 5fr 7fr; }
+  .about-say { padding-right: clamp(2rem, 4vw, 4rem); padding-block: clamp(3rem, 5vw, 5rem); }
+  .about h2 { font-size: clamp(2.75rem, 4.9vw, 5.75rem); }
+  .jobs li { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); min-height: 16rem; padding-left: clamp(1.75rem, 2.6vw, 2.5rem); }
+  .jobs h3 { font-size: clamp(1.625rem, 2.8vw, 2.75rem); }
+  .jobs li:first-child { min-height: 20rem; }
+  .jobs li:first-child h3 { font-size: clamp(2.5rem, 4.2vw, 4.5rem); }
+  .creds { grid-column: 1 / -1; grid-template-columns: repeat(4, 1fr); }
+}
+@media (min-width: 1000px) and (min-height: 680px) { .about-say { position: sticky; top: 0; } } /* .about-side ends with the jobs, so the text never reaches .creds */
 
 /* How I work ---------------------------------------------------------------
    The steps climb and heat up, from the portrait's darkest red to its brightest
@@ -256,9 +273,9 @@ h1 { font-size: clamp(2.75rem, 1rem + 6.1vw, 7rem); line-height: 0.94; letter-sp
 
 .more li a { margin-inline: -1.25rem; padding-inline: 1.25rem; background: linear-gradient(var(--fill), var(--fill)) 0 0 / 0 100% no-repeat; transition: background-size var(--soft), color var(--soft); }
 .more li a:is(:hover, :focus-visible) { background-size: 100% 100%; color: var(--on, var(--ink)); }
-.more li:nth-child(1) { --fill: #c6dbf7; } .more li:nth-child(2) { --fill: #ff8426; }
-.more li:nth-child(3) { --fill: #211f63; --on: #fff; } .more li:nth-child(4) { --fill: #b9ee8c; }
-.more li:nth-child(5) { --fill: #2a45df; --on: #fff; }
+.more li:nth-child(1) { --fill: #123f63; --on: #fff; } .more li:nth-child(2) { --fill: #f9b3cd; }
+.more li:nth-child(3) { --fill: #a5dfe6; } .more li:nth-child(4) { --fill: #b5e6d3; }
+.more li:nth-child(5) { --fill: #ffd158; }
 
 .steps li { position: relative; }
 .steps li::before { content: ""; position: absolute; inset: auto 0 calc(100% - 1px); height: 0; background: inherit; transition: height var(--soft); }
@@ -266,8 +283,7 @@ h1 { font-size: clamp(2.75rem, 1rem + 6.1vw, 7rem); line-height: 0.94; letter-sp
 .useful details { transition: background-color var(--soft), color var(--soft); }
 .useful summary h3 { transition: translate var(--soft); }
 .use-body li { position: relative; transition: translate var(--soft); }
-.jobs li { transition: opacity var(--soft); }
-.jobs li > * { transition: translate var(--soft); }
+.jobs li::before { content: ""; position: absolute; inset: 0 calc(100% - 1px) 0 auto; width: 0; background: inherit; transition: width var(--soft); }
 .mail { background: linear-gradient(90deg, #ffa53a 0 50%, #fff 50% 100%) 100% 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; text-decoration-color: #fff; transition: background-position var(--soft), text-decoration-color var(--soft); }
 .mail:is(:hover, :focus-visible) { background-position: 0 0; text-decoration-color: #ffa53a; }
 .mail:focus-visible { outline-color: #fff; }
@@ -278,7 +294,7 @@ h1 { font-size: clamp(2.75rem, 1rem + 6.1vw, 7rem); line-height: 0.94; letter-sp
 
 @media (hover: hover) {
   /* The whole room opens its case study */
-  .room .link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+  .room .link::after, .jobs .link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
   .room > img, .duo img { transition: scale 0.9s cubic-bezier(0.3, 0, 0.1, 1); }
   .room:hover > img { scale: 1.015; }
   .room:hover .duo img + img { scale: 1.06; }
@@ -286,11 +302,9 @@ h1 { font-size: clamp(2.75rem, 1rem + 6.1vw, 7rem); line-height: 0.94; letter-sp
   .useful summary:hover h3 { translate: 0.75rem 0; }
   .use-body li::before { content: ""; position: absolute; inset: 0 0 0 -0.4rem; }
   .use-body li:hover { translate: 0.4rem 0; }
-  .jobs:hover li:not(:hover) { opacity: 0.55; }
-  .jobs li:hover > * { translate: 0.6rem 0; }
 }
-@media (hover: hover) and (min-width: 1100px) { .steps li:hover::before { height: 1.25rem; } }
-@media (hover: hover) { :is(.link, .use-work a):hover, .room:hover .link { background-size: 100% 4px; } }
+@media (hover: hover) and (min-width: 1100px) { .steps li:hover::before { height: 1.25rem; } .jobs li:hover::before { width: 1.25rem; } }
+@media (hover: hover) { :is(.link, .use-work a):hover, .room:hover .link, .jobs li:hover .link { background-size: 100% 4px; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; translate: none !important; scale: none !important; }
 }

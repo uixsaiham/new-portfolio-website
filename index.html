@@ -19,10 +19,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap" />
-  <link rel="stylesheet" href="css/home.css?v=1262b581" />
+  <link rel="stylesheet" href="css/home.css?v=78e5a78d" />
   <!-- Content is only hidden for animation when motion is welcome, and shown again if home.js fails. -->
   <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
-  <script src="js/home.js?v=1262b581" defer onerror="document.documentElement.classList.remove('motion')"></script>
+  <script src="js/home.js?v=78e5a78d" defer onerror="document.documentElement.classList.remove('motion')"></script>
 </head>
 <body>
   <a href="#main" class="skip">Skip to content</a>
@@ -143,18 +143,39 @@
     </section>
 
     <section class="about" id="about" aria-labelledby="about-title">
-      <h2 id="about-title">I start with the problem, not the screen.</h2>
-      <div class="about-text">
-        <p>I begin with research, user flows and information architecture, so a product has a clear structure before it has a visual style. Then I stay close to developers and stakeholders through handoff and QA.</p>
-        <p>I use AI to speed up research, ideas and prototyping. I directed the design of this website and built it with Claude Code.</p>
+      <div class="about-side">
+        <div class="about-say">
+          <h2 id="about-title">I start with the problem, not the screen.</h2>
+          <div class="about-text">
+            <p>I begin with research, user flows and information architecture, so a product has a clear structure before it has a visual style. Then I stay close to developers and stakeholders through handoff and QA.</p>
+            <p>I use AI to speed up research, ideas and prototyping. I directed the design of this website and built it with Claude Code.</p>
+          </div>
+        </div>
       </div>
-      <ol class="jobs">
-        <li><b>BHE UNI</b><span>UI/UX and Product Designer, Bangladesh</span><span>Sep 2023 to now</span></li>
-        <li><b>Flagship</b><span>UI/UX Designer, California (remote)</span><span>Oct 2023 to Jan 2024</span></li>
-        <li><b>Dependopolis</b><span>UI/UX Designer, London (remote)</span><span>Nov 2022 to Aug 2023</span></li>
-        <li><b>Big Gorilla Apps</b><span>Junior UI/UX Designer, London (remote)</span><span>May 2021 to Apr 2022</span></li>
+      <ol class="jobs" aria-label="Experience">
+        <li class="r-scholarship">
+          <div><h3>BHE UNI</h3><p>UI/UX and Product Designer<br />Bangladesh</p><p class="when">Sep 2023 to now</p></div>
+          <div><p>Led the UX redesign of the scholarship application platform, reducing user drop-off by 30%.</p><p>Created CRM dashboard interfaces for student applications and agent workflows.</p><a class="link" href="work/bhe-scholarship.html">See the scholarship platform</a></div>
+        </li>
+        <li class="r-flagship">
+          <div><h3>Flagship</h3><p>UI/UX Designer<br />California (remote)</p><p class="when">Oct 2023 to Jan 2024</p></div>
+          <div><p>Improved product experiences through accessibility-focused, responsive design.</p><p>Conducted usability assessments on advanced prototypes.</p><a class="link" href="work/flagship.html">See the Flagship work</a></div>
+        </li>
+        <li class="r-dependopolis">
+          <div><h3>Dependopolis</h3><p>UI/UX Designer<br />London (remote)</p><p class="when">Nov 2022 to Aug 2023</p></div>
+          <div><p>Designed interfaces for websites, mobile apps and digital platforms.</p><p>Conducted user research and usability testing on high-fidelity prototypes.</p><a class="link" href="work/dependopolis.html">See the Dependopolis work</a></div>
+        </li>
+        <li class="r-skraggle">
+          <div><h3>Big Gorilla Apps</h3><p>Junior UI/UX Designer<br />London (remote)</p><p class="when">May 2021 to Apr 2022</p></div>
+          <div><p>Delivered wireframes, prototypes and pixel-ready UI using reusable design systems.</p><p>Created user personas aligned with product needs.</p><a class="link" href="work/skraggle.html">See Skraggle, designed there</a></div>
+        </li>
       </ol>
-      <p class="creds">BA (Hons), Dhaka College, University of Dhaka, 2019. Google UX Design Certificate, 2022. UX Design Theory, Uxcel, 2022.</p>
+      <dl class="creds">
+        <div><dt>Education</dt><dd>BA (Hons), Dhaka College, University of Dhaka, 2019</dd></div>
+        <div><dt>Certificates</dt><dd>Google UX Design Certificate, 2022<br />UX Design Theory, Uxcel, 2022</dd></div>
+        <div><dt>Design tools</dt><dd>Figma, FigJam, Adobe XD, Sketch, Illustrator, Photoshop, Miro</dd></div>
+        <div><dt>Team tools</dt><dd>Jira, Notion, ClickUp, Trello, Zeplin</dd></div>
+      </dl>
     </section>
 
     <!-- How I work: the steps heat up from ember to orange; each area opens in a room colour. -->
@@ -230,7 +251,7 @@
             <div><h4>Build</h4><ul><li>Front-end Design (HTML, CSS, JS)</li><li>Interaction Design</li><li>Website Motion</li></ul></div>
             <div><h4>What AI does</h4><ul><li>Writes and refactors markup, styles and scripts</li><li>Turns a design note into a first working version fast</li><li>Handles repetitive work, like generating 19 project pages from one data file</li></ul></div>
             <div><h4>What I own</h4><ul><li>Visual direction, typography and layout</li><li>Motion timing, easing and when not to animate</li><li>Content, accuracy and the final check in the browser</li></ul></div>
-            <p class="use-work"><b>Working example</b> <span>This website: I set the design and direction, and built it with AI (Claude Code) as a coding partner using HTML, Tailwind CSS, GSAP and Lenis.</span></p>
+            <p class="use-work"><b>Working example</b> <span>This website: I set the design and direction, and built it with AI (Claude Code) as a coding partner using HTML, CSS and JavaScript.</span></p>
           </div>
         </details>
       </div>

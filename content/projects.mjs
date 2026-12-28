@@ -82,12 +82,12 @@ export const PROJECTS = [
         ia([['Main', ['Admin Dashboard', 'Leads', 'Applications', 'Communications']], ['Directory', ['Countries', 'Institutions', 'Courses', 'Office', 'People', 'Agent Management']], ['Insights', ['Target Setup', 'Finance', 'BHE Training']], ['System', ['Archived', 'Settings']]]),
       ),
       interface: stack(
-        figure(IMG.crmDashboard, 'Admin dashboard · sample data', { aspect: 'aspect-[16/11]', index: '01' }),
-        figure(IMG.crmLaptop, 'Dashboard · trends, funnel and branch performance', { index: '02' }),
+        figure(IMG.crmDashboard, 'Admin dashboard · sample data'),
+        figure(IMG.crmLaptop, 'Dashboard · trends, funnel and branch performance'),
         prototype(`<p>Applications are split by source (direct, agent and affiliate) so each team sees its own pipeline, with filters for status, intake, university, branch, counsellor and funding.</p>`),
-        figure(IMG.crmApplications, 'Applications · every source in one list · sample data', { index: '03' }),
+        figure(IMG.crmApplications, 'Applications · every source in one list · sample data'),
         prototype(`<p>Agent Management shows each recruitment partner’s commission tier, applications sent, enrolment rate and agreement renewal date, with KYC reviews surfaced at the top.</p>`),
-        figure(IMG.crmAgents, 'Agent management · partner tiers and renewals · sample data', { index: '04' }),
+        figure(IMG.crmAgents, 'Agent management · partner tiers and renewals · sample data'),
       ),
     },
   },
@@ -114,7 +114,7 @@ export const PROJECTS = [
       strategy: fact(`<p>Trust is designed in before the reward. “Free to join”, “GDPR compliant” and “Consent first” sit directly under the hero, friends are only added “with their permission, always on their terms”, and the reward terms spell out when each instalment is paid and what it depends on.</p>`),
       architecture: stack(
         fact(`<p>The programme is explained in three steps:</p>`),
-        `<div class="mt-8" data-reveal>${flow(['Introduce a friend', 'An advisor guides them', 'Get rewarded'])}</div>`,
+        flow(['Introduce a friend', 'An advisor guides them', 'Get rewarded']),
         fact(`<p>Recognition grows with introductions, across four levels:</p>`),
         ia([['Bronze · 10', ['Digital certificate', 'Bronze badge', 'Training access']], ['Silver · 25', ['Silver certificate', 'Branded hoodie', 'Priority support']], ['Gold · 50', ['Gold certificate', 'Social media feature', 'VIP event invites']], ['Platinum · 100', ['Excellence award', 'Hall of Fame', 'Annual awards evening']]]),
         fact(`<p>Referrals continue inside the BHE UNI CRM, which has dedicated Affiliate Leads, Affiliate Applications and My Ambassadors views.</p>`),
@@ -155,7 +155,7 @@ export const PROJECTS = [
       interface: devices(IMG.exzHome, IMG.exzMobile, 'Homepage · desktop and phone'),
       system: stack(
         fact(`<p>The redesign ships with a documented design system (“Foundation v1”) covering colour, typography, buttons, surfaces and forms. The same components are used on the homepage. Green carries emphasis and navy carries structure, with a strong green reserved for accessible text and button labels.</p>`),
-        figure(IMG.exzSystem, 'Design system · colour foundations', { index: '01' }),
+        figure(IMG.exzSystem, 'Design system · colour foundations'),
       ),
     },
   },
@@ -214,14 +214,14 @@ export const PROJECTS = [
       strategy: prototype(`<p>Three decisions shape the product:</p>${list(['<strong>Action before analysis.</strong> The dashboard’s “Needs attention” queue lists what to act on now, sorted by urgency, with a direct action on each item (Review, Start picking, Create POs).', '<strong>Four stock buckets.</strong> On hand, Allocated, Available and In transit are tracked separately across warehouses, so “in stock” is never ambiguous.', '<strong>Decision panels per module.</strong> Inventory has a “Needs a decision” panel for low stock, overstock, adjustments and delayed transfers; Finance has its own task list.'])}`),
       architecture: stack(
         prototype(`<p>The order-to-delivery workflow the fulfilment modules support:</p>`),
-        `<div class="mt-8" data-reveal>${flow(['Order received', 'Stock allocated', 'Batch picked', 'Packed', 'Manifested & shipped', 'Returns handled'])}</div>`,
+        flow(['Order received', 'Stock allocated', 'Batch picked', 'Packed', 'Manifested & shipped', 'Returns handled']),
         prototype(`<p>Navigation follows the business’s operating areas, with administration separated below.</p>`),
         ia([['Operate', ['Dashboard', 'Sales', 'Products', 'Inventory', 'Warehouses']], ['Supply', ['Procurement', 'Fulfillment']], ['Grow', ['Customers', 'Marketing', 'Finance', 'Analytics']], ['Management', ['Users & Roles', 'Integrations', 'Settings']]]),
       ),
       interface: stack(
         devices(IMG.cosInventory, IMG.cosMobile, 'Inventory overview · desktop and phone'),
-        `<div class="grid md:grid-cols-2 gap-[var(--gutter)]">${figure(IMG.cosFinance, 'Finance overview', { index: '02' })}${figure(IMG.cosFulfillment, 'Fulfilment overview', { index: '03' })}</div>`,
-        figure(IMG.cosOrders, 'Orders · status totals and a “Needs attention” row', { index: '04' }),
+        `<div class="two">${figure(IMG.cosFinance, 'Finance overview')}${figure(IMG.cosFulfillment, 'Fulfilment overview')}</div>`,
+        figure(IMG.cosOrders, 'Orders · status totals and a “Needs attention” row'),
       ),
       system: prototype(`<p>The prototype has its own design system: a 20px grid rhythm aligning headers, toolbars and tables; tabular numerals for financial figures and stock levels; a high-contrast semantic palette for success, warning, danger and info states; and three responsive tiers (desktop, a 768–1279px tablet workstation with an icon rail, and a mobile off-canvas drawer).</p>`),
       outcomes: stack(expected(`<p>If validated, the intended benefits are fewer late or missed actions, a single trusted stock figure across channels, and less manual reconciliation between operations and finance.</p>`), pending('Validation.', ['Any usability testing or feedback on the prototype.', 'What you would change next.'])),
@@ -242,11 +242,11 @@ export const PROJECTS = [
       strategy: prototype(`<p>The executive dashboard opens with a written assessment (“Overall risk exposure is moderately elevated”) before any chart, so the conclusion comes first. It then shows inherent versus residual exposure side by side to make the effect of controls visible, and a severity distribution with direct links into the register.</p>`),
       architecture: stack(
         brief(`<p>The risk assessment is a five-step flow ending in reviewer approval:</p>`),
-        `<div class="mt-8" data-reveal>${flow(['Scope & period', 'Likelihood & impact', 'Control effectiveness', 'Residual risk', 'Review & submit'])}</div>`,
+        flow(['Scope & period', 'Likelihood & impact', 'Control effectiveness', 'Residual risk', 'Review & submit']),
         prototype(`<p>Navigation follows the risk lifecycle:</p>`),
         ia([['Overview', ['Dashboard', 'My work']], ['Risk management', ['Risk register', 'Assessments', 'Scenarios & KRIs']], ['Control environment', ['Controls', 'Frameworks', 'Policies & standards']], ['Response & assurance', ['Action plans', 'Incidents', 'Issues & findings', 'Audits & reviews']]]),
       ),
-      interface: figure(IMG.riskFull, 'Executive risk dashboard · full view', { aspect: 'aspect-[16/18]', index: '01' }),
+      interface: figure(IMG.riskFull, 'Executive risk dashboard · full view'),
       system: prototype(`<p>Built with React, TypeScript and Tailwind CSS using custom enterprise design tokens, with shared components for badges, breadcrumbs, buttons and status states.</p>`),
       outcomes: stack(expected(`<p>If validated: faster executive reviews, clearer ownership of actions, and a visible link between control work and reduced exposure.</p>`), pending('Validation and next steps.')),
     },
@@ -292,7 +292,7 @@ export const PROJECTS = [
       overview: proposal(`<p>Draft direction for review: an ordering and distribution platform where retailers reorder from distributors, and distributors plan deliveries and track payments.</p>`),
       problem: assumption(`<p>Many distributor–retailer relationships still run on phone calls, messaging apps and paper invoices, which makes orders hard to track and payments hard to reconcile.</p>`),
       users: assumption(`<p>Distributor sales and operations staff, delivery teams, and retail store owners placing orders.</p>`),
-      architecture: stack(proposal(`<p>A first version of the core workflow:</p>`), `<div class="mt-8" data-reveal>${flow(['Retailer reorders', 'Distributor confirms', 'Route planned', 'Delivered', 'Payment reconciled'])}</div>`),
+      architecture: stack(proposal(`<p>A first version of the core workflow:</p>`), flow(['Retailer reorders', 'Distributor confirms', 'Route planned', 'Delivered', 'Payment reconciled'])),
       interface: pending('Interfaces.', ['Add designs when the exploration moves forward.']),
       outcomes: expected(`<p>Intended benefit: fewer missed or duplicated orders and clearer payment status. Not designed or validated yet.</p>`),
     },
@@ -309,7 +309,7 @@ export const PROJECTS = [
       overview: prototype(`<p>ORBYT is a concept storefront for a fictional electronics brand selling across six categories. The homepage launches a flagship product, the Halo One headphones, then moves into categories, new arrivals, bestsellers and a trade-in offer.</p>`),
       problem: assumption(`<p>International shoppers hesitate when they can’t see the final price, delivery cost or return terms up front, and electronics buyers want key specs before they open a product page.</p>`),
       strategy: prototype(`<p>Three decisions shape the storefront:</p>${list(['<strong>Local by default.</strong> A country and currency switch sits in the top bar, prices show in several currencies, and duties, free express shipping and 30-day returns are stated before any product.', '<strong>Specs as headlines.</strong> The hero leads with four numbers (60h battery, −32 dB ANC, 250 g, LDAC) and every product card carries a one-line spec summary.', '<strong>Decide from the grid.</strong> Product cards offer Compare and Quick add, with ratings, discounts and stock urgency, so shoppers can act without opening each page.'])}`),
-      interface: figure(IMG.orbytHome, 'Homepage hero · Halo One launch', { index: '01' }),
+      interface: figure(IMG.orbytHome, 'Homepage hero · Halo One launch'),
       outcomes: expected(`<p>If validated: fewer abandoned carts from surprise costs, and faster comparison between products.</p>`),
     },
   },
@@ -364,6 +364,40 @@ export const AREAS = {
 
 const LIVE = 'Live product.';
 const NOT_SHIPPED = 'Self-initiated, not client work';
+
+/* Page colours: [background, text]. The first six match the homepage rooms. */
+export const COLORS = {
+  'bhe-crm': ['#c6dbf7', '#0c2145'],
+  'bhe-scholarship': ['#ff8426', '#2a0f00'],
+  'bhe-ambassador': ['#211f63', '#ffffff'],
+  'exzell-it': ['#b9ee8c', '#06290f'],
+  commerceos: ['#2a45df', '#ffffff'],
+  orbyt: ['#0e0e10', '#ffffff'],
+  ukmc: ['#123f63', '#ffffff'],
+  skraggle: ['#f9b3cd', '#3a0a20'],
+  'bhe-dashboards': ['#a5dfe6', '#05303a'],
+  websocify: ['#6533d6', '#ffffff'],
+  smanager: ['#0c6353', '#ffffff'],
+  flagship: ['#ddd3ff', '#22114f'],
+  dependopolis: ['#432a70', '#ffffff'],
+  riskos: ['#b5e6d3', '#06332a'],
+  inventoryos: ['#ffd158', '#332400'],
+  finflow: ['#0a4a38', '#ffffff'],
+  'b2b-supply': ['#ec7146', '#2a0b00'],
+  jobify: ['#9ad2ff', '#04274a'],
+  stylii: ['#ffc6b2', '#401306'],
+};
+
+/* The name shown on the site where a project's title alone (e.g. BHE UNI) is not enough. */
+export const NAMES = {
+  'bhe-crm': 'BHE UNI CRM',
+  'bhe-scholarship': 'Scholarship Platform',
+  'bhe-ambassador': 'Ambassador Portal',
+  'bhe-dashboards': 'Agent and student dashboards',
+};
+
+/* A figure that opens the page in place of a screenshot. Verified numbers only. */
+export const HERO_STAT = { 'bhe-scholarship': ['30%', 'fewer students dropping off'] };
 
 export const LISTING = {
   'bhe-crm': {

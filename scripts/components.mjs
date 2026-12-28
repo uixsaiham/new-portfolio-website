@@ -20,9 +20,9 @@ const EVIDENCE = {
 /** A labelled block of prose. kind: fact | prototype | brief | assumption | proposal | expected */
 export function block(kind, html) {
   const [cls, label] = EVIDENCE[kind];
-  return `<div class="ev-block" data-reveal>
+  return `<div class="prose" data-reveal>
               <p class="evidence ${cls}">${label}</p>
-              <div class="cs-body">${html}</div>
+              ${html}
             </div>`;
 }
 
@@ -45,86 +45,72 @@ export function pending(title, prompts = []) {
   const items = prompts.map((p) => `<li>${p}</li>`).join('');
   return draft(`<div class="cs-pending" data-reveal>
               <p><span class="needs-input">[NEEDS INPUT]</span> ${title}</p>
-              ${items ? `<ul class="mt-2 list-disc pl-5 space-y-1">${items}</ul>` : ''}
+              ${items ? `<ul>${items}</ul>` : ''}
             </div>`);
 }
 
-export function slot(label, size, aspect = 'aspect-[16/10]') {
-  return draft(`<div class="frame ${aspect}" data-mask>
-              <div class="slot"><div><p class="slot-name !text-[clamp(1.75rem,1rem+2.4vw,3.5rem)]">${label}</p><p class="mt-3"><span class="needs-input">[NEEDS INPUT] ${size}</span></p></div></div>
-            </div>`);
+export function slot(label, size) {
+  return draft(`<div class="slot"><p class="slot-name">${label}</p><p><span class="needs-input">[NEEDS INPUT] ${size}</span></p></div>`);
 }
 
 /* ---------- Media ------------------------------------------------------- */
 /** img: { src, src1200?, w, h, alt, position? } */
-export function img(i, { sizes = '(min-width: 1024px) 70vw, 92vw', eager = false, cls = '' } = {}) {
+export function img(i, { sizes = '(min-width: 1024px) 70vw, 92vw', eager = false } = {}) {
   const srcset = i.src1200 ? ` srcset="${asset(i.src1200)} 1200w, ${asset(i.src)} ${i.w}w" sizes="${sizes}"` : '';
   const loading = eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"';
-  return `<img src="${asset(i.src)}"${srcset} width="${i.w}" height="${i.h}" ${loading} alt="${i.alt}" class="${i.position || 'object-top'} ${cls}" />`;
+  return `<img src="${asset(i.src)}"${srcset} width="${i.w}" height="${i.h}" ${loading} alt="${i.alt}" />`;
 }
 
-export function figure(i, caption, { aspect = 'aspect-[16/10]', index = '' } = {}) {
-  return `<figure class="cs-figure" data-reveal>
-              <div class="frame ${aspect}" data-mask>${img(i)}</div>
-              <figcaption><span class="meta">${caption}</span><span class="meta">${index}</span></figcaption>
+export function figure(i, caption) {
+  return `<figure class="shot" data-reveal>
+              ${img(i)}
+              <figcaption>${caption}</figcaption>
             </figure>`;
 }
 
-/** Phone frame (CSS) holding an image or a placeholder. */
+/** A phone screen, or a placeholder in drafts mode. */
 export function phone(content, caption = '') {
   if (typeof content === 'string' && content.includes('needs-input') && !DRAFTS) return '';
   const inner = typeof content === 'string' ? content : img(content, { sizes: '320px' });
-  return `<figure class="phone-figure" data-reveal>
-              <div class="phone"><div class="phone-screen">${inner}</div></div>
-              ${caption ? `<figcaption class="meta mt-4 text-center">${caption}</figcaption>` : ''}
-            </figure>`;
+  return `<figure class="shot shot--phone" data-reveal>${inner}${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`;
 }
 
 export function phoneSlot(label) {
-  return `<div class="slot !p-4"><div><p class="slot-name !text-[1.6rem]">${label}</p><p class="mt-2"><span class="needs-input">[NEEDS INPUT] Screen</span></p></div></div>`;
+  return `<div class="slot"><p class="slot-name">${label}</p><p><span class="needs-input">[NEEDS INPUT] Screen</span></p></div>`;
 }
 
 /** Desktop screen with a phone overlapping — a multi-device composition. */
 export function devices(desktop, mobile, caption) {
-  return `<figure class="devices" data-reveal>
-              <div class="frame aspect-[16/10]" data-mask>${img(desktop)}</div>
-              <div class="devices-phone" data-depth><div class="phone"><div class="phone-screen">${img(mobile, { sizes: '260px' })}</div></div></div>
-              <figcaption class="meta mt-4">${caption}</figcaption>
+  return `<figure class="shot" data-reveal>
+              <div class="pair-screens">${img(desktop)}${img(mobile, { sizes: '260px' })}</div>
+              <figcaption>${caption}</figcaption>
             </figure>`;
 }
 
 /* ---------- Structures -------------------------------------------------- */
-export function pipeline(stages) {
-  return `<ol class="pipeline mt-8 max-w-[42rem]" data-reveal>${stages.map((s) => `<li>${s}</li>`).join('')}</ol>`;
-}
+const stages = (items, cls) => `<ol class="stages ${cls}" style="--n:${items.length}" data-reveal>${items.map((s, i) => `<li style="--i:${i}">${s}</li>`).join('')}</ol>`;
 
-/** Horizontal workflow diagram with connecting lines (animated). */
-export function flow(steps) {
-  return `<ol class="flow" data-flow>${steps
-    .map((s, i) => `<li class="flow-step"><span class="meta">${String(i + 1).padStart(2, '0')}</span><span class="flow-label">${s}</span>${i < steps.length - 1 ? '<span class="flow-line" data-connect aria-hidden="true"></span>' : ''}</li>`)
-    .join('')}</ol>`;
-}
+/** A long sequence, wrapped into rows. */
+export const pipeline = (items) => stages(items, 'stages--wrap');
+
+/** A short sequence that climbs, like "How I work" on the homepage. */
+export const flow = (items) => stages(items, 'stages--climb');
 
 /** groups: [[title, [items]]] */
 export function ia(groups) {
-  return `<div class="grid grid-cols-2 lg:grid-cols-${Math.min(groups.length, 4)} gap-x-[var(--gutter)] gap-y-10 mt-8" data-reveal>${groups
-    .map(([t, items]) => `<div class="ia-group"><p class="meta !text-ink mb-2">${t}</p><ul>${items.map((x) => `<li>${x}</li>`).join('')}</ul></div>`)
+  return `<div class="groups" data-reveal>${groups
+    .map(([t, items]) => `<div><h3>${t}</h3><ul>${items.map((x) => `<li>${x}</li>`).join('')}</ul></div>`)
     .join('')}</div>`;
 }
 
 /** people: [[name, description]] */
 export function personas(people) {
-  return `<dl class="grid sm:grid-cols-2 gap-x-[var(--gutter)] gap-y-6 mt-8" data-reveal>${people
-    .map(([n, d]) => `<div class="border-t border-line pt-4"><dt class="font-serif text-[1.5rem] leading-tight">${n}</dt><dd class="text-muted mt-2">${d}</dd></div>`)
-    .join('')}</dl>`;
+  return `<dl class="people" data-reveal>${people.map(([n, d]) => `<div><dt>${n}</dt><dd>${d}</dd></div>`).join('')}</dl>`;
 }
 
 export function stat(value, label) {
-  return `<div class="grid grid-cols-1 md:grid-cols-[auto_1fr] gap-x-12 gap-y-4 items-end" data-reveal>
-              <p class="cs-stat-value">${value}</p>
-              <p class="text-lead max-w-[26ch] pb-3">${label}</p>
-            </div>`;
+  return `<p class="stat" data-reveal><b>${value}</b> <span>${label}</span></p>`;
 }
 
 export const list = (items) => `<ul>${items.map((x) => `<li>${x}</li>`).join('')}</ul>`;
-export const stack = (...blocks) => blocks.filter((b) => b && b.trim()).map((b, i) => (i ? `<div class="mt-10">${b}</div>` : b)).join('');
+export const stack = (...blocks) => blocks.filter((b) => b && b.trim()).join('');

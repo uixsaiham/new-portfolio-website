@@ -51,7 +51,7 @@
     };
 
     // Text blocks rise in, staggered within their group.
-    ['.room h2, .room .say p', '.more h2, .more li, .more .btn', '.about-text p', '.jobs li, .creds', '.how-say > *', '.useful > h2, .useful details', '.contact > :not(.foot)'].forEach((sel) => {
+    ['.room h2, .room .say p', '.more h2, .more li, .more .btn', '.about-text p', '.jobs li > div', '.creds > div', '.how-say > *', '.useful > h2, .useful details', '.contact > :not(.foot)'].forEach((sel) => {
       const seen = new Map();
       document.querySelectorAll(sel).forEach((el) => {
         const group = el.closest('.room, ul, ol') || el.parentElement;

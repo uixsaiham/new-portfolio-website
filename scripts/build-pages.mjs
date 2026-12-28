@@ -12,10 +12,12 @@ import { img, pending, slot, NI, DRAFTS } from './components.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const OUT = new URL('work/', ROOT);
+/* Windows checkouts use CRLF line endings; read every file the same way on all systems. */
+const read = (f) => readFileSync(new URL(f, ROOT), 'utf8').replace(/\r\n/g, '\n');
 
 /* Version tag: changes whenever a style or script does, so browsers fetch the new file. */
 const V = createHash('md5')
-  .update(['css/home.css', 'css/work.css', 'js/home.js', 'js/work.js', 'js/dock.js', 'js/projects-filter.js'].map((f) => readFileSync(new URL(f, ROOT))).join(''))
+  .update(['css/home.css', 'css/work.css', 'js/home.js', 'js/work.js', 'js/dock.js', 'js/projects-filter.js'].map(read).join(''))
   .digest('hex').slice(0, 8);
 
 /* ---------- Chapters ---------------------------------------------------- */
@@ -124,15 +126,15 @@ ${DOCK}`;
 }
 
 /* The floating menu is copied from index.html too, with its links pointed back at the homepage. */
-const DOCK = readFileSync(new URL('index.html', ROOT), 'utf8')
+const DOCK = read('index.html')
   .match(/  <nav class="dock"[\s\S]*?<\/nav>\n/)[0]
-  .replace('href="#work"', 'href="./"')
+  .replace('href="work/"', 'href="./"')
   .replace('href="#top"', 'href="../index.html"')
   .replace(/href="#(about|approach)"/g, 'href="../index.html#$1"')
   .replace('href="assets/', 'href="../assets/');
 
 /* The footer is copied from index.html, so both always match. */
-const FOOTER = readFileSync(new URL('index.html', ROOT), 'utf8')
+const FOOTER = read('index.html')
   .match(/  <footer class="contact"[\s\S]*?<\/footer>\n/)[0]
   .replaceAll('href="assets/', 'href="../assets/');
 

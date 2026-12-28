@@ -241,7 +241,21 @@ h1 { font-size: clamp(2.75rem, 1rem + 6.1vw, 7rem); line-height: 0.94; letter-sp
 /* Contact: back to the glow ------------------------------------------------ */
 .contact { position: relative; padding: clamp(5rem, 11vw, 10rem) var(--side) 2rem; color: #fff; background: radial-gradient(90% 120% at 70% 115%, #e0420a 0%, #d01a06 25%, #a30508 52%, var(--ember) 100%); }
 .contact > p { margin-top: 1.5rem; max-width: 34rem; font-size: 1.1875rem; }
-.mail { display: inline-block; margin-top: clamp(2.5rem, 6vw, 5rem); font-size: clamp(2rem, 6.4vw, 6.75rem); font-weight: 700; letter-spacing: -0.045em; line-height: 1.1; text-decoration-thickness: 0.05em; text-underline-offset: 0.12em; }
+/* Two ways to work together, in the two brightest colours of the How I work steps */
+.offers { display: grid; margin: clamp(2.5rem, 5vw, 4rem) calc(var(--side) * -1) 0; }
+.offer { position: relative; display: grid; align-content: space-between; justify-items: start; gap: 1.25rem; padding: clamp(1.75rem, 3vw, 3rem) var(--side); background: #ff6c1f; color: var(--ink); }
+.offer + .offer { background: #ffa53a; }
+.offer h3 { margin: 0; font-size: clamp(1.75rem, 1.1rem + 2vw, 3rem); font-weight: 700; font-stretch: 112%; letter-spacing: -0.03em; line-height: 1.05; text-wrap: balance; }
+.offer p { max-width: 32rem; font-size: 1.1875rem; }
+.offer b { display: block; }
+.offer::before { content: ""; position: absolute; inset: auto 0 calc(100% - 1px); height: 0; background: inherit; transition: height var(--soft); }
+.offer .link::after { content: ""; position: absolute; inset: 0; }
+.offer .link:focus-visible { outline: 0; }
+.offer:focus-within:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: -8px; }
+@media (min-width: 900px) { .offers { grid-template-columns: 1fr 1fr; } .offer { grid-template-rows: 1fr auto auto; min-height: 23rem; } }
+@media (hover: hover) { .offer:hover::before { height: 1.25rem; } .offer:hover .link { background-size: 100% 4px; } }
+.contact > .direct { margin-top: clamp(3rem, 7vw, 6rem); }
+.mail { display: inline-block; margin-top: 0.5rem; font-size: clamp(2rem, 6.4vw, 6.75rem); font-weight: 700; letter-spacing: -0.045em; line-height: 1.1; text-decoration-thickness: 0.05em; text-underline-offset: 0.12em; }
 .foot { margin-top: clamp(3rem, 8vw, 7rem); }
 .foot ul { display: grid; gap: 0.5rem 2rem; }
 .foot a { position: relative; display: flex; align-items: center; justify-content: space-between; padding-block: 1.25rem; font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem); font-weight: 500; text-decoration: none; border-bottom: 1px solid rgb(255 255 255 / 0.4); }

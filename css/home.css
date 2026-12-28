@@ -147,6 +147,67 @@ h1 { font-size: clamp(2.75rem, 1rem + 6.1vw, 7rem); line-height: 0.94; letter-sp
   .creds { grid-column: 2; }
 }
 
+/* How I work ---------------------------------------------------------------
+   The steps climb and heat up, from the portrait's darkest red to its brightest
+   orange. Below, each area of expertise opens in one of the room colours. */
+.r-ember { background: #a30508; color: #fff; }
+.how { background: #fff; }
+.how h3 { margin: 0; font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; }
+.how-say { padding: clamp(4rem, 9vw, 8rem) var(--side) 2.5rem; }
+.how-say p { margin-top: 1.25rem; max-width: 27rem; }
+.how-say .how-line { max-width: 24em; font-size: clamp(1.25rem, 1rem + 0.8vw, 1.625rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
+.steps li { display: grid; gap: 0.35rem 2rem; padding: 1.6rem var(--side); color: #fff; }
+.steps h3 { font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2rem); }
+.steps p { max-width: 32rem; }
+.steps li:nth-child(1) { background: var(--ember); }
+.steps li:nth-child(2) { background: #860509; }
+.steps li:nth-child(3) { background: #b20a08; }
+.steps li:nth-child(4) { background: #d62906; }
+.steps li:nth-child(5) { background: #ff6c1f; color: var(--ink); }
+.steps li:nth-child(6) { background: #ffa53a; color: var(--ink); }
+@media (min-width: 600px) and (max-width: 1099px) { .steps li { grid-template-columns: 1fr 2fr; align-items: baseline; } }
+@media (min-width: 1100px) {
+  .how-top { display: grid; padding-top: 6rem; }
+  .how-top > * { grid-area: 1 / 1; }
+  .how-say { z-index: 1; align-self: start; width: 50%; padding-block: 0; }
+  .steps { display: grid; grid-template-columns: repeat(6, 1fr); align-items: end; }
+  .steps li { align-content: start; gap: 0.9rem; min-height: calc(17rem + var(--up) * 5.75rem); padding: 1.5rem 1.25rem; }
+  .steps li:first-child { padding-left: var(--side); }
+  .steps h3 { font-size: clamp(1.375rem, 1.95vw, 2.25rem); }
+  .steps li:nth-child(1) { --up: 0; } .steps li:nth-child(2) { --up: 1; } .steps li:nth-child(3) { --up: 2; }
+  .steps li:nth-child(4) { --up: 3; } .steps li:nth-child(5) { --up: 4; } .steps li:nth-child(6) { --up: 5; }
+}
+
+.useful { padding-block: clamp(4rem, 9vw, 8rem) clamp(2rem, 5vw, 4rem); }
+.useful > h2 { padding: 0 var(--side) clamp(1.5rem, 3vw, 2.5rem); }
+.useful details:not([open]) { background: #fff; color: var(--ink); }
+.useful summary { position: relative; display: grid; gap: 0.5rem clamp(2rem, 4vw, 4rem); padding: 1.6rem calc(var(--side) + 3rem) 1.6rem var(--side); list-style: none; cursor: pointer; }
+.useful summary::-webkit-details-marker { display: none; }
+.useful summary h3 { font-size: clamp(1.375rem, 1rem + 1.5vw, 2.25rem); }
+.useful summary:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+.useful summary:focus-visible { outline-offset: -6px; }
+/* Plus sign that becomes a minus */
+.useful summary::before, .useful summary::after { content: ""; position: absolute; top: 2.55rem; right: var(--side); width: 1.25rem; height: 3px; background: currentColor; }
+.useful summary::after { transform: rotate(90deg); transition: transform 0.3s; }
+.useful [open] summary::after { transform: none; }
+.use-body { display: grid; gap: 1.75rem clamp(1.5rem, 3vw, 3rem); padding: 1rem var(--side) 3rem; }
+.use-body h4 { margin: 0 0 0.4rem; font-size: 1.0625rem; font-weight: 700; }
+.use-body li { padding-block: 0.15rem; }
+.use-work { display: flex; flex-wrap: wrap; gap: 0 1.5rem; align-items: baseline; }
+.use-work a { padding-block: 0.6rem; font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+.use-work a:hover { text-decoration-thickness: 3px; }
+.use-work span { max-width: 44rem; }
+@media (min-width: 600px) { .use-body { display: flex; flex-wrap: wrap; } .use-body > div { flex: 1 1 11rem; } .use-work { flex-basis: 100%; } }
+@media (min-width: 900px) { .useful summary { grid-template-columns: 1fr 1fr; align-items: baseline; } .use-body { padding-top: 1.5rem; } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) {
+    .useful { interpolate-size: allow-keywords; }
+    .useful details::details-content { height: 0; overflow: clip; transition: height 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), content-visibility 0.4s allow-discrete; }
+    .useful details[open]::details-content { height: auto; }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .useful summary::after { transition: none; } }
+
 /* Contact: back to the glow ------------------------------------------------ */
 .contact { position: relative; padding: clamp(5rem, 11vw, 10rem) var(--side) 2rem; color: #fff; background: radial-gradient(90% 120% at 70% 115%, #e0420a 0%, #d01a06 25%, #a30508 52%, var(--ember) 100%); }
 .contact > p { margin-top: 1.5rem; max-width: 34rem; font-size: 1.1875rem; }
@@ -164,7 +225,7 @@ h1 { font-size: clamp(2.75rem, 1rem + 6.1vw, 7rem); line-height: 0.94; letter-sp
 @media (max-width: 480px) {
   .top { font-size: 0.9375rem; }
   .top nav { gap: 0.9rem; }
-  .top nav a[href="#work"] { display: none; }
+  .top nav a[href="#work"], .top nav a[href="#approach"] { display: none; }
 }
 /* Portrait tablets: fade ORBYT's screenshot out before its own headline is cut */
 @media (min-width: 600px) and (max-width: 899px), (min-width: 600px) and (max-aspect-ratio: 999/1000) {

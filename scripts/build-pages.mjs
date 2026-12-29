@@ -55,7 +55,7 @@ const PROMPTS = {
   outcomes: ['Verified results with source and timeframe.', 'What you learned and would do differently.'],
 };
 
-const titleFor = (p, key) => (p.collection === 'concept' && CONCEPT_TITLES[key]) || Object.fromEntries(CHAPTERS)[key];
+const titleFor = (p, key) => p.titles?.[key] || (p.collection === 'concept' && CONCEPT_TITLES[key]) || Object.fromEntries(CHAPTERS)[key];
 const bodyFor = (p, key) => p.chapters[key] || (DRAFTS ? pending(`${titleFor(p, key)}.`, PROMPTS[key]) : '');
 /* Only chapters with content are shown (all of them in drafts mode), numbered in order. */
 const chaptersFor = (p) => {

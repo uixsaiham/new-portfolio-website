@@ -5,7 +5,8 @@
   python3 scripts/mockups/render.py --draft NAME    small and quick, saved as PNG in the temp folder
 
 Screens are in scripts/mockups/screens/. Finished images go to assets/images/devices/.
-Needs Blender (set BLENDER=/path/to/Blender if it is not in /Applications) and cwebp.
+Each is saved in three widths: -1200, the listed width, and -xl (1.6 times it) for sharp screens.
+Needs Blender 4.5 (set BLENDER=/path/to/Blender if it is not in /Applications) and cwebp.
 """
 import json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
@@ -72,8 +73,16 @@ JOBS = {
     'alafrah-cost': ('monitor', ['al-calc'], 14, 1800, 1300),
     'alafrah-visit': ('monitor', ['al-visit'], -14, 1800, 1300),
     'alafrah-phones': ('phones', ['al-phone-home', 'al-phone-list', 'al-phone-detail', 'al-phone-calc'], 0, 2400, 1060),
+    'beyond-hero': ('fan', ['bt-scan', 'bt-details', 'bt-priyo'], 0, 2400, 1500),
+    'beyond-pay': ('arc', ['bt-scan', 'bt-send', 'bt-added', 'bt-done'], 0, 2400, 1060),
+    'beyond-check': ('solo', ['bt-new'], 20, 1300, 1250),
+    'beyond-full': ('solo', ['bt-full'], -20, 1300, 1250),
+    'beyond-history': ('cascade', ['bt-agents', 'bt-priyo', 'bt-actions', 'bt-history'], 0, 2400, 1160),
+    'gohome-hero': ('duo', ['gh-match', 'gh-setup'], 0, 2400, 1500),
+    'gohome-steps': ('flat', ['gh-setup', 'gh-match', 'gh-why'], 0, 2400, 1160),
 }
 
+XL = 1.6
 names = [a for a in sys.argv[1:] if not a.startswith('--')] or list(JOBS)
 draft = '--draft' in sys.argv
 unknown = [n for n in names if n not in JOBS]
@@ -83,10 +92,10 @@ tmp = Path(tempfile.mkdtemp(prefix='mockups-'))
 OUT.mkdir(parents=True, exist_ok=True)
 for name in names:
     scene, screens, turn, w, h = JOBS[name]
-    k = 0.3 if draft else 1
+    k = 0.3 if draft else XL
     png = tmp / f'{name}.png'
     job = dict(scene=scene, screens=[str(HERE / 'screens' / f'{s}.webp') for s in screens], turn=turn,
-               w=int(w * k), h=int(h * k), samples=24 if draft else 110, out=str(png))
+               w=round(w * k), h=round(h * k), samples=24 if draft else 40, out=str(png))
     run = subprocess.run([BLENDER, '-b', '--factory-startup', '-P', str(HERE / 'devices.py'), '--', json.dumps(job)],
                          capture_output=True, text=True)
     if not png.exists():
@@ -94,7 +103,7 @@ for name in names:
     if draft:
         print(png)
         continue
-    for suffix, width in (('', w), ('-1200', 1200)):
-        subprocess.run(['cwebp', '-quiet', '-q', '84', '-alpha_q', '90', '-m', '6', '-resize', str(width), '0',
+    for suffix, width in (('-xl', round(w * XL)), ('', w), ('-1200', 1200)):
+        subprocess.run(['cwebp', '-quiet', '-q', '90', '-alpha_q', '90', '-m', '6', '-sharp_yuv', '-resize', str(width), '0',
                         str(png), '-o', str(OUT / f'{name}{suffix}.webp')], check=True)
     print('done', name)

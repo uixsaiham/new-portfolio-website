@@ -50,7 +50,9 @@ def screen_mat(path):
     p.inputs['Roughness'].default_value = 0.08
     p.inputs['Specular IOR Level'].default_value = 0.07
     l.new(t.outputs['Color'], p.inputs['Emission Color'])
-    p.inputs['Emission Strength'].default_value = 0.94
+    p.inputs['Emission Strength'].default_value = 1.0
+    # Marks the screen's pixels, so the compositor can keep them away from the denoiser
+    a = n.new('ShaderNodeOutputAOV'); a.aov_name = 'screen'; a.inputs['Value'].default_value = 1
     return m
 
 # ---------------------------------------------------------------- geometry
@@ -238,7 +240,7 @@ elif kind == 'flat':          # phones lying on the table, seen from above
     for i, p in enumerate(P):
         k = i - (n - 1) / 2
         handset(p, (k * 0.86, -0.78 - k * 0.47 + (0.16 if i % 2 else -0.16), 0.085), (-90, 0, 0))
-    studio(0.8); camera((-2.6, -4.6, 9.2), (0.05, 0, 0), 71)
+    studio(0.8); camera((-2.6, -4.6, 9.2), (0.05, 0, 0), 71 if n > 3 else 90)
 elif kind == 'arc':           # phones standing in a curve, the middle one nearest
     n = len(P)
     for i, p in enumerate(P):
@@ -256,6 +258,18 @@ elif kind == 'cascade':       # phones overlapping, each one a step further forw
         k = i - (n - 1) / 2
         handset(p, (k * 0.64, -k * 0.40, 0), (-5, 0, 24))
     studio(0.8); camera((0, -10.5, 1.9), (0.04, 0, 0.74), 92)
+elif kind == 'fan':           # three phones fanned out on the table like cards, the middle one on top
+    handset(P[0], (-0.62, -0.62, 0.085), (-90, 0, 17))
+    handset(P[2], (0.62, -0.62, 0.085), (-90, 0, -17))
+    handset(P[1], (0, -0.86, 0.19), (-90, 0, 0))
+    studio(0.8); camera((0, -5.4, 8.6), (0, -0.06, 0.05), 116)
+elif kind == 'duo':           # two phones standing, turned towards each other, one in front
+    handset(P[0], (0.36, -0.55, 0), (-6, 0, -20))
+    handset(P[1], (-0.50, 0.25, 0), (-6, 0, 22))
+    studio(0.8); camera((0, -9.5, 1.7), (-0.03, 0, 0.75), 116)
+elif kind == 'solo':          # a single phone, turned
+    handset(P[0], (0, 0, 0), (-6, 0, turn))
+    studio(0.7); camera((0, -9.5, 1.5), (0, 0, 0.76), 190)
 elif kind == 'tablets':       # two tablets side by side
     handset(P[0], (-1.12, 0, 0), (-9, 0, 12), 'tablet')
     handset(P[1], (1.12, 0, 0), (-9, 0, -12), 'tablet')
@@ -298,10 +312,23 @@ except Exception as e:
     print('GPU not available', e)
 S.cycles.samples = job.get('samples', 128)
 S.cycles.use_denoising = True
+S.cycles.denoising_use_gpu = True
+S.cycles.filter_width = 1.2
 S.cycles.max_bounces = 8
 S.render.film_transparent = True
 S.render.resolution_x = job['w']; S.render.resolution_y = job['h']; S.render.resolution_percentage = 100
 S.view_settings.view_transform = 'Standard'
 S.render.image_settings.file_format = 'PNG'; S.render.image_settings.color_mode = 'RGBA'
 S.render.filepath = job['out']
+# The denoiser cleans up metal and shadows but smears small text. Screens light themselves and have
+# next to no noise, so their pixels come straight from the undenoised image.
+V = S.view_layers[0]
+V.cycles.denoising_store_passes = True
+aov = V.aovs.add(); aov.name = 'screen'; aov.type = 'VALUE'
+S.use_nodes = True
+n, l = S.node_tree.nodes, S.node_tree.links
+n.clear()
+r = n.new('CompositorNodeRLayers'); mix = n.new('CompositorNodeMixRGB'); out = n.new('CompositorNodeComposite')
+l.new(r.outputs['screen'], mix.inputs[0]); l.new(r.outputs['Image'], mix.inputs[1]); l.new(r.outputs['Noisy Image'], mix.inputs[2])
+l.new(mix.outputs[0], out.inputs[0])
 bpy.ops.render.render(write_still=True)

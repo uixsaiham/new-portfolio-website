@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 /* ==========================================================================
    Case-study components — small HTML helpers used by content/projects.mjs.
    Every block that states something carries an evidence label, so readers
@@ -56,7 +57,12 @@ export function slot(label, size) {
 /* ---------- Media ------------------------------------------------------- */
 /** img: { src, src1200?, w, h, alt, position? } */
 export function img(i, { sizes = '(min-width: 1024px) 70vw, 92vw', eager = false } = {}) {
-  const srcset = i.src1200 ? ` srcset="${asset(i.src1200)} 1200w, ${asset(i.src)} ${i.w}w" sizes="${sizes}"` : '';
+  // Device renders also come 1.6 times larger, for high-density displays (scripts/mockups/render.py)
+  // Listed only once rendered, so a missing file never shows as a broken image
+  const xlSrc = i.src.replace('.webp', '-xl.webp');
+  const hasXl = i.src.includes('/devices/') && existsSync(new URL(`../${xlSrc.replace(/^\//, '')}`, import.meta.url));
+  const xl = hasXl ? `, ${asset(xlSrc)} ${Math.round(i.w * 1.6)}w` : '';
+  const srcset = i.src1200 ? ` srcset="${asset(i.src1200)} 1200w, ${asset(i.src)} ${i.w}w${xl}" sizes="${sizes}"` : '';
   const loading = eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"';
   return `<img src="${asset(i.src)}"${srcset} width="${i.w}" height="${i.h}" ${loading} alt="${i.alt}" />`;
 }

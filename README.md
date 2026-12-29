@@ -18,8 +18,8 @@ Static portfolio in plain HTML, CSS and JavaScript. A small Node script generate
   - "How I work" (`#approach`): six process steps that climb and heat up in colour, then six areas of expertise as native `<details name="useful">` (one open at a time, no JavaScript). Each area takes its colour from an `.r-*` class.
   - Motion: `html.motion` is set in `<head>` unless the visitor prefers reduced motion. `js/home.js` feeds scroll progress to CSS (`--in`, `--cover`, `--hero`, `--read`) and reveals `.rv` blocks once. Hover and scroll styles are the last two parts of `css/home.css`.
 - `archive/proof-home/`: the previous "Proof level" homepage, kept for reference. Preview it at `/archive/proof-home/`. Leave it out when publishing.
-- `work/index.html`: **generated.** The project library: a colour tile for all 22 projects, with Type and Problem-area filters run by `js/projects-filter.js`. Filters can be preset from the URL, e.g. `work/?type=concept` or `work/?area=education`.
-- `content/projects.mjs`: **all project content.** It holds 22 projects in three collections (professional, concept, mobile), plus the image records.
+- `work/index.html`: **generated.** The project library: a colour tile for all 24 projects, with Type and Problem-area filters run by `js/projects-filter.js`. Filters can be preset from the URL, e.g. `work/?type=concept` or `work/?area=education`.
+- `content/projects.mjs`: **all project content.** It holds 24 projects in three collections (professional, concept, mobile), plus the image records.
   - `COLORS` sets each project's page colour, `NAMES` the name shown on the site, and `HERO_STAT` a verified number to open on. `.more li` in `css/home.css` repeats five of these colours.
   - `LISTING` at the end of the file sets each project's type, badge label, tags, problem areas (`AREAS`) and its **opening summary** (`open`: role, team, timeline, challenge, outcome). Only verified values go there; a missing field is simply not shown.
 - `scripts/components.mjs`: HTML helpers:
@@ -41,7 +41,9 @@ The laptops, monitors, tablets and phones are 3D renders with the real screensho
 3. Add a line to `JOBS` in `scripts/mockups/render.py`, then run `python3 scripts/mockups/render.py name`. Use `--draft` first for a quick look.
 4. Add the finished image to `IMG` in `content/projects.mjs`.
 
-This needs [Blender](https://www.blender.org/download/) and `cwebp`. Visitors only ever load the finished images.
+Every mockup is saved in three widths (`-1200`, normal and `-xl`), and the browser picks one to suit the display. Screens skip the denoiser so small text stays sharp.
+
+This needs [Blender 4.5](https://www.blender.org/download/lts/4-5/) and `cwebp`. Visitors only ever load the finished images.
 
 ## Evidence rules
 Every statement on a project page is labelled:

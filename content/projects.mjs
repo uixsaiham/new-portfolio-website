@@ -90,6 +90,13 @@ const IMG = {
   exzHome: { src: 'assets/images/exzell-home.webp', src1200: 'assets/images/exzell-home-1200.webp', w: 2400, h: 1500, alt: 'Exzell IT homepage redesign: “From your first laptop to a live dashboard”, with a service carousel and the Exzell IT wordmark.' },
   exzMobile: { src: 'assets/images/exzell-mobile.webp', w: 780, h: 1688, alt: 'Exzell IT homepage redesign on a phone.' },
   exzSystem: { src: 'assets/images/exzell-design-system.webp', src1200: 'assets/images/exzell-design-system-1200.webp', w: 2400, h: 1500, alt: 'Exzell IT design system page showing the colour palette: accent, paper, brand, brand strong and brand soft.' },
+  dvBt: { src: 'assets/images/devices/beyond-hero.webp', src1200: 'assets/images/devices/beyond-hero-1200.webp', w: 2400, h: 1500, alt: 'Three phones fanned out on a table: scanning a QR code, a payment with the option to save the person, and the Priyo list (sample data).' },
+  dvBtHistory: { src: 'assets/images/devices/beyond-history.webp', src1200: 'assets/images/devices/beyond-history-1200.webp', w: 2400, h: 1160, alt: 'Four phones in a row: Priyo agents, Priyo numbers, actions for one person, and the payment history (sample data).' },
+  dvBtPay: { src: 'assets/images/devices/beyond-pay.webp', src1200: 'assets/images/devices/beyond-pay-1200.webp', w: 2400, h: 1060, alt: 'Four phones showing a QR payment: scan, send money, saved to Priyo in one tap, and success (sample data).' },
+  dvBtCheck: { src: 'assets/images/devices/beyond-check.webp', src1200: 'assets/images/devices/beyond-check-1200.webp', w: 1300, h: 1250, alt: 'Send Money screen on a phone, warning that this is the first payment to this number (sample data).' },
+  dvBtFull: { src: 'assets/images/devices/beyond-full.webp', src1200: 'assets/images/devices/beyond-full-1200.webp', w: 1300, h: 1250, alt: 'Phone screen explaining that all five Priyo slots are in use, with a choice of who to replace (sample data).' },
+  dvGh: { src: 'assets/images/devices/gohome-hero.webp', src1200: 'assets/images/devices/gohome-hero-1200.webp', w: 2400, h: 1500, alt: 'Two phones: choosing a destination, and a ride that earns 320 taka and adds 8 minutes to the way home (sample data).' },
+  dvGhSteps: { src: 'assets/images/devices/gohome-steps.webp', src1200: 'assets/images/devices/gohome-steps-1200.webp', w: 2400, h: 1160, alt: 'Three phones lying on a table: set the destination, see a matching ride, and read why it was recommended (sample data).' },
   orbytHome: { src: 'assets/images/concepts/orbyt-home.webp', src1200: 'assets/images/concepts/orbyt-home-1200.webp', w: 2400, h: 1500, alt: 'ORBYT electronics store homepage with the Halo One headphones hero, local pricing and key specs.' },
 };
 export { IMG };
@@ -639,6 +646,101 @@ export const PROJECTS = [
 
   /* ===================== C · MOBILE ===================== */
   {
+    slug: 'beyond-transactions', collection: 'mobile', layout: 'dark',
+    title: 'Beyond Transactions', subtitle: 'Mobile Payment UX Case Study', status: 'Independent concept',
+    summary: 'An easier way to find, save and manage the people you pay in bKash, without slowing down the payment.',
+    facts: [['Type', 'Independent UX concept'], ['Product', 'bKash mobile app'], ['Role', 'UI/UX & Product Designer'], ['Tools', 'Figma, FigJam'], ['Status', 'Designed, not tested yet']],
+    screensFirst: true,
+    cover: { type: 'device', image: IMG.dvBt, screen: IMG.dvBt },
+    chapters: {
+      overview: prototype(`<p>People often pay the same family, friends and shops. bKash already lets them send money again and save favourites, called Priyo. This concept connects those features around the person being paid, so saving someone takes one tap at the moment it makes sense.</p><h3>What I did</h3>${list([
+        '<strong>Studied the live app.</strong> I mapped where history, QR payments and Priyo sit today, and what happens when a limit is reached.',
+        '<strong>Set five rules.</strong> The most important one: never interrupt the payment.',
+        '<strong>Mapped five journeys.</strong> Add from history, pay by QR, cash out by QR, handle a full list and save to contacts.',
+        '<strong>Designed the screens.</strong> Every state is covered, including errors, limits and undo.',
+        '<strong>Made a small design system.</strong> Colours, type, components and button states.',
+      ])}`),
+      context: fact(`<p>These limits come from bKash and shaped the design:</p>${list([
+        '<strong>5 Priyo Numbers</strong> for each account, used for sending money.',
+        '<strong>2 new Priyo Agents</strong> in a calendar month, used for cashing out.',
+        '<strong>The monthly limit appears late.</strong> The app explains it only after someone tries to add another agent, and closing the message is the only action.',
+      ])}`),
+      problem: assumption(`<p>Four problems I expect people to have. They come from exploring the product, not from user research:</p>${list([
+        '<strong>Actions are spread out.</strong> Statements, Send Money and My bKash each hold a part of the same task.',
+        '<strong>Priyo is easy to miss.</strong> Nothing suggests it during a payment.',
+        '<strong>A full list is a dead end.</strong> It is not clear what to do next.',
+        '<strong>Is this the right person?</strong> People need to be sure before they save or pay.',
+      ])}`),
+      strategy: proposal(`<p>Five principles guided every screen:</p>${list([
+        '<strong>In context.</strong> Show an action where it is useful.',
+        '<strong>Open about limits.</strong> Explain the rule and the reason before someone tries.',
+        '<strong>The user decides.</strong> Nothing is saved or replaced automatically.',
+        '<strong>Consistent.</strong> Pink always means a Priyo Number and blue always means a Priyo Agent.',
+        '<strong>Payment first.</strong> Proceed works exactly as it does today.',
+      ])}`),
+      architecture: stack(
+        prototype(`<p>Paying by QR keeps the same steps. Saving the person is optional, before or after paying:</p>`),
+        flow(['Scan QR', 'Check who it is', 'Send Money', 'Proceed & PIN', 'Success']),
+        prototype(`<p>When all five slots are full, the app shows a way forward:</p>`),
+        flow(['Add to Priyo', 'Limit reached', 'Choose who to replace', 'Confirm the change', 'List updated']),
+      ),
+      interface: stack(
+        scene(IMG.dvBtPay, ['Pay first, save in one tap.', 'Scan, check the name and pay. “Add to Priyo” is one optional tap, with Undo if it was a mistake.']),
+        scenes(
+          scene(IMG.dvBtCheck, ['Know who you are paying.', 'The card people already check now says if this is a first payment to that number.']),
+          scene(IMG.dvBtFull, ['A limit with a next step.', 'When the list is full, people see who is on it and choose. Nothing changes until they confirm.']),
+        ),
+        scene(IMG.dvBtHistory, ['Start from the person.', 'Frequent people come first in the history. From there you can send again, save or copy the number.']),
+      ),
+      system: prototype(`<p>A calmer version of the familiar bKash pink, made for this concept and not taken from official specifications. White text on pink reaches a 4.61:1 contrast ratio, main touch targets are at least 44 points, and every status uses an icon and a word as well as a colour.</p>`),
+      outcomes: stack(
+        expected(`<p>If testing confirms it: people find a familiar person faster, understand their Priyo limits and make informed choices when the list is full. These are intentions, not measured results.</p>`),
+        proposal(`<p>The next step is a usability test with five tasks:</p>${list(['Find someone you paid before and add them to Priyo.', 'Scan a person’s QR code and understand the suggestion.', 'Scan an agent’s QR code and see that Priyo Agent is separate.', 'Manage a full Priyo list.', 'Ignore a suggestion and finish the payment.'])}`),
+      ),
+    },
+  },
+  {
+    slug: 'go-home-and-earn', collection: 'mobile', layout: 'split',
+    title: 'Go Home & Earn', subtitle: 'Driver App UX Case Study', status: 'Independent concept',
+    summary: 'A driver app feature that finds rides on the way home, so the last trip of the day can earn too.',
+    facts: [['Type', 'Independent UX case study'], ['Platform', 'Driver mobile app'], ['Role', 'Product Designer'], ['Place', 'Dhaka, Bangladesh'], ['Status', 'Not tested with drivers yet']],
+    screensFirst: true,
+    cover: { type: 'device', image: IMG.dvGh, screen: IMG.dvGh },
+    chapters: {
+      overview: prototype(`<p>A driver finishes work in Gulshan and lives in Mohammadpur. A ride request arrives, but it goes to Mirpur, away from home. Accept it and get home late, or reject it and earn nothing? Go Home &amp; Earn looks for rides that fit the way home.</p><h3>What I did</h3>${list([
+        '<strong>Found the real decision.</strong> Not “which ride pays more?” but “does this ride fit my way home?”',
+        '<strong>Compared three layouts.</strong> Fare first, map first and decision first. I chose decision first.',
+        '<strong>Designed the key screens.</strong> Set the destination, see a match and read why it was suggested.',
+        '<strong>Planned the testing.</strong> What to measure, with whom and in which order.',
+      ])}`),
+      users: stack(assumption(`<p>I designed for one example driver. He is a starting point based on a scenario, not on interviews:</p>`), personas([['Rahim, 29', 'Rides a motorcycle after office hours. He wants extra income and to be home on time.']])),
+      problem: assumption(`<p>A request shows the fare, the pickup and the drop-off. The driver must work out alone how much time it adds and whether it goes the right way. A wrong guess costs time, and saying no costs money.</p>`),
+      strategy: proposal(`<p>Five principles for every decision:</p>${list([
+        '<strong>Keep home in view.</strong> The destination stays visible all the time.',
+        '<strong>Show the cost.</strong> Added minutes sit next to the fare.',
+        '<strong>The driver decides.</strong> The app suggests, and the driver sets the limits.',
+        '<strong>Explain the match.</strong> Say why this ride fits.',
+        '<strong>Think about the whole journey.</strong> Getting home matters, not only the next trip.',
+      ])}`),
+      architecture: stack(prototype(`<p>The driver describes the journey first, then judges the ride:</p>`), flow(['Set destination', 'Set flexibility', 'Get a fitting ride', 'Check the added time', 'Accept or skip', 'Head home'])),
+      exploration: prototype(`<p>I sketched three versions of the same request:</p>${list([
+        '<strong>Fare first.</strong> The money is clear, but not whether the ride fits.',
+        '<strong>Map first.</strong> The route is clear, but time and money come second.',
+        '<strong>Decision first, my choice.</strong> It opens with “Good match for your journey”, then shows the fare and the added minutes.',
+      ])}`),
+      interface: stack(
+        scene(IMG.dvGhSteps,
+          ['Say where home is.', 'Pick a destination, an arrival time and how flexible you are.'],
+          ['See the trade-off.', '৳320 more for about 8 extra minutes, on one screen.'],
+          ['Know why.', 'Four short reasons explain the match. The driver still decides.']),
+      ),
+      outcomes: stack(
+        expected(`<p>If testing confirms it: drivers decide faster, understand each suggestion and earn on trips they would make anyway. All fares, times and routes here are examples.</p>`),
+        proposal(`<p>How I would test it:</p>${list(['<strong>Usability test</strong> with 5 to 8 drivers.', '<strong>Prototype test</strong> against today’s request screen, measuring time and understanding.', '<strong>Small pilot</strong> comparing journeys home with and without the feature.', '<strong>Improve</strong> the matching and what happens when no ride fits.'])}`),
+      ),
+    },
+  },
+  {
     slug: 'jobify', collection: 'mobile', layout: 'split',
     title: 'Jobify', subtitle: 'Job-Finding Mobile Application', status: 'Case Study',
     summary: 'A job-finding mobile app — a UX case study.',
@@ -696,6 +798,7 @@ export const COLORS = {
   'exzell-it': ['#b9ee8c', '#06290f'],
   commerceos: ['#2a45df', '#ffffff'],
   orbyt: ['#0e0e10', '#ffffff'],
+  'beyond-transactions': ['#d60f64', '#ffffff'],
   ukmc: ['#123f63', '#ffffff'],
   skraggle: ['#f9b3cd', '#3a0a20'],
   'bhe-dashboards': ['#a5dfe6', '#05303a'],
@@ -710,6 +813,7 @@ export const COLORS = {
   homecue: ['#8b4a79', '#ffffff'],
   finflow: ['#0a4a38', '#ffffff'],
   'b2b-supply': ['#ec7146', '#2a0b00'],
+  'go-home-and-earn': ['#17573a', '#ffffff'],
   jobify: ['#9ad2ff', '#04274a'],
   stylii: ['#ffc6b2', '#401306'],
 };
@@ -805,6 +909,14 @@ export const LISTING = {
   'orbyt': {
     kind: 'concept', label: 'Self-initiated Concept', org: 'Live prototype', tags: ['E-commerce', 'Electronics', 'Storefront'], areas: [],
     open: { team: NOT_SHIPPED, challenge: ['International shoppers hesitate when price, duties and returns aren’t clear up front.', 'assumption'], outcome: 'Live prototype with fictional products. Not shipped, no measured results.' },
+  },
+  'beyond-transactions': {
+    kind: 'concept', label: 'UX case study', org: 'Independent concept', tags: ['FinTech', 'Mobile app', 'Payments'], areas: ['finance'], mobile: true,
+    open: { team: 'Independent concept, not made for or with bKash', challenge: ['Saving and managing the people you pay happens in several places, and limits appear only after you reach them.', 'assumption'], outcome: 'Full set of designed screens with sample data. Not tested or shipped, no measured results.' },
+  },
+  'go-home-and-earn': {
+    kind: 'concept', label: 'UX case study', org: 'Independent concept', tags: ['Mobility', 'Mobile app', 'Drivers'], areas: [], mobile: true,
+    open: { team: 'Independent concept, not client work', challenge: ['Drivers can’t easily tell if a ride fits their way home, so they risk a long detour or lose the income.', 'assumption'], outcome: 'Interactive screens with example rides. Not tested with drivers yet, no measured results.' },
   },
   'jobify': {
     kind: 'study', label: 'UX case study', org: 'Case study', tags: ['Mobile', 'Job search'], areas: [], mobile: true,

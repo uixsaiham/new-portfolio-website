@@ -15,12 +15,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap" />
-  <link rel="stylesheet" href="../css/home.css?v=fa00ab85" />
-  <link rel="stylesheet" href="../css/work.css?v=fa00ab85" />
+  <link rel="stylesheet" href="../css/home.css?v=26e418e8" />
+  <link rel="stylesheet" href="../css/work.css?v=26e418e8" />
   <!-- Content is only hidden for animation when motion is welcome, and shown again if work.js fails. -->
   <script>document.documentElement.classList.add('js'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
-  <script src="../js/work.js?v=fa00ab85" defer onerror="document.documentElement.classList.remove('motion')"></script>
-  <script src="../js/dock.js?v=fa00ab85" defer onerror="document.documentElement.classList.remove('js')"></script>
+  <script src="../js/work.js?v=26e418e8" defer onerror="document.documentElement.classList.remove('motion')"></script>
+  <script src="../js/dock.js?v=26e418e8" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body class="page" style="--c:#ddd3ff;--on:#22114f">
   <a href="#main" class="skip">Skip to content</a>
@@ -69,7 +69,7 @@
 
     <div class="chapters">
       <section id="overview" class="chapter" aria-labelledby="overview-h">
-        <div class="chapter-head"><h2 id="overview-h" data-reveal>Overview</h2><details class="legend"><summary>What the labels mean</summary><ul><li><span class="evidence evidence--fact">Documented</span> From my resume, the shipped product, or my own prototype and concept brief.</li><li><span class="evidence evidence--proposal">Concept proposal</span> A direction, not built or tested.</li></ul></details></div>
+        <div class="chapter-head"><h2 id="overview-h" data-reveal>Overview</h2><details class="legend"><summary>What the labels mean</summary><ul><li><span class="evidence evidence--fact">Documented</span> From my resume, the shipped product, or my own prototype and concept brief.</li><li><span class="evidence evidence--assumption">Assumption</span> A reasoned starting point, not validated with users.</li><li><span class="evidence evidence--proposal">Concept proposal</span> A direction, not built or tested.</li></ul></details></div>
         <div class="chapter-body"><div class="prose" data-reveal>
               <p class="evidence evidence--fact">Documented</p>
               <p>As a UI/UX Designer at Flagship I improved product experiences through accessibility-focused, responsive design, and conducted usability assessments on advanced prototypes.</p>
@@ -85,11 +85,18 @@
               <figcaption>The short flow: booking a seat that suits you.</figcaption>
             </figure></div>
       </section>
+      <section id="strategy" class="chapter" aria-labelledby="strategy-h">
+        <div class="chapter-head"><h2 id="strategy-h" data-reveal>Problems and solutions</h2></div>
+        <div class="chapter-body"><div class="prose" data-reveal>
+              <p class="evidence evidence--assumption">Assumption · not validated</p>
+              <p>The concept is for people who need larger text, less movement or a step-free seat. These problems are my starting point, not research findings:</p>
+            </div><dl class="solve" data-reveal><div><dt><span>Problem</span>Access settings are buried in a menu, away from the task.</dt><dd><span>Solution</span>Put one comfort dial on the booking page.</dd></div><div><dt><span>Problem</span>Changing a setting makes people lose their place.</dt><dd><span>Solution</span>The page reshapes, and they stay on the same step.</dd></div><div><dt><span>Problem</span>People book, then find out the seat doesn’t suit them.</dt><dd><span>Solution</span>Ask what they need and mark the seats that fit.</dd></div></dl></div>
+      </section>
     </div>
 
     <a class="next" href="dependopolis.html" style="--c:#432a70;--on:#ffffff">
       <span class="next-say"><span>Next project</span><strong>Dependopolis</strong><span>Websites, mobile apps & digital platforms</span></span>
-      
+      <img src="../assets/images/concepts/dp-walk.webp" srcset="../assets/images/concepts/dp-walk-1200.webp 1200w, ../assets/images/concepts/dp-walk.webp 2400w" sizes="50vw" width="2400" height="1500" loading="lazy" decoding="async" alt="" />
     </a>
   </main>
 

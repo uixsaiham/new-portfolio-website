@@ -1,0 +1,38 @@
+import { tick, bang, arrow } from './kit.mjs';
+export const meta = { id: 'jb', name: 'Jobify', title: 'From what matters to an answer', note: 'New self-initiated concept. Not tested with job seekers. Sample data.', font: 'Onest' };
+export const css = `:root{--bg:#f3f9ff;--ink:#04274a;--c:#04274a;--onc:#fff;--sky:#9ad2ff;--tint:#d6ecff;--acc:#b3310f;--mut:#48637c;--line:#7c97ae;--r:18px}
+h1{letter-spacing:-.04em}
+.dial{padding:20px 0 24px;border-top:1.5px solid var(--tint)}.track{height:12px;border-radius:9px;background:var(--tint);position:relative;margin-top:14px}.track i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:var(--sky)}.track u{position:absolute;top:-9px;width:30px;height:30px;border-radius:50%;background:var(--ink);border:5px solid #fff;box-shadow:0 2px 8px #04274a44;margin-left:-15px}
+.fit{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px}.fit span{border-radius:12px;padding:10px 11px;background:var(--tint);font-size:13px;line-height:1.25}.fit b{display:block;font-size:17px;letter-spacing:-.02em}.fit .no{background:none;box-shadow:inset 0 0 0 2px var(--acc);color:var(--acc)}
+.line{display:flex;gap:14px;padding:0 0 38px;position:relative}.line:not(:last-child):before{content:"";position:absolute;left:12px;top:26px;bottom:0;width:2px;background:var(--line)}`;
+const top = (a, b) => `<div class="row"><span class="brand">${a}</span><span class="mut sm">${b}</span></div>`;
+const dial = (t, v, w) => `<div class="dial"><div class="row"><span>${t}</span><b style="font-size:20px">${v}</b></div><div class="track"><i style="width:${w}%"></i><u style="left:${w}%"></u></div></div>`;
+const cell = (b, t, no) => `<span class="${no ? 'no' : ''}"><b>${b}</b>${t}</span>`;
+export const screens = {
+  matter: ['phone', `${top('Jobify', 'Step 1 of 1')}<h1 style="font-size:36px;margin:24px 0 8px">What makes a job worth it to you?</h1><p class="mut" style="margin-bottom:14px">Set three limits. No CV needed yet.</p>
+    ${dial('Pay, at least', '£26,000', 46)}${dial('Travel, at most', '35 min', 58)}${dial('Evenings a week, at most', '1', 20)}
+    <div class="card" style="background:var(--sky);margin-top:14px"><div class="row"><b style="font-size:46px;letter-spacing:-.05em;line-height:1">14</b><p style="font-weight:600;flex:1">jobs pass all three. Relax one limit and you’ll see more.</p></div></div><a class="btn push">Show me the 14 ${arrow()}</a>`],
+  jobs: ['phone', `${top('Jobify', '14 fit you')}<h1 style="margin:20px 0 14px">Closest to home first</h1>
+    <div class="card" style="background:var(--sky)"><p class="sm" style="font-weight:600">Harbour Books</p><h2 style="font-size:23px">Shop supervisor</h2><div class="fit">${['£27,500|a year', '18 min|by bus', '0|evenings'].map((x) => `<span style="background:#fff">${x.replace(/(.*)\|(.*)/, '<b>$1</b>$2')}</span>`).join('')}</div></div>
+    <div class="card" style="margin-top:12px"><p class="mut sm">Linden Clinic</p><h2 style="font-size:21px">Front desk assistant</h2><div class="fit">${cell('£26,200', 'a year')}${cell('24 min', 'by train')}${cell('1', 'evening')}</div></div>
+    <div class="card" style="margin-top:12px"><p class="mut sm">Otter Foods</p><h2 style="font-size:21px">Stock planner</h2><div class="fit">${cell('£29,000', 'a year')}${cell('33 min', 'by bus')}${cell('0', 'evenings')}</div></div>
+    <a class="btn alt push">Change my limits</a>`],
+  fit: ['phone', `${top('Harbour Books', 'Closes Friday')}<h1 style="font-size:36px;margin:20px 0 14px">Shop supervisor</h1>
+    <div class="card" style="background:var(--sky)"><h2>Fits your limits</h2><div class="fit">${['£27,500|a year', '18 min|by bus', '0|evenings'].map((x) => `<span style="background:#fff">${x.replace(/(.*)\|(.*)/, '<b>$1</b>$2')}</span>`).join('')}</div></div>
+    <div class="card" style="margin-top:12px"><h2>You’ve done 3 of 4 things they ask for</h2><div style="display:grid;gap:16px;margin-top:18px">${['Served customers', 'Trained new staff', 'Handled a till'].map((t) => `<span class="gap"><span class="dot">${tick(15)}</span>${t}</span>`).join('')}<span class="gap"><span class="dot no">${bang(15)}</span><span>Planned a rota. <b>They’ll teach this.</b></span></span></div></div>
+    <p style="margin-top:16px"><b>A normal day</b><br><span class="mut">Open at 9, run the floor with two people, order stock, close at 17:30.</span></p><a class="btn push">Apply with 3 answers</a>`],
+  apply: ['phone', `${top('Shop supervisor', '2 of 3')}<div class="row" style="gap:6px;margin:18px 0 22px">${[1, 1, 0].map((x) => `<i style="flex:1;height:8px;border-radius:8px;background:${x ? 'var(--ink)' : 'var(--tint)'}"></i>`).join('')}</div>
+    <h1 style="margin-bottom:8px">Tell them about a busy day you kept calm</h1><p class="mut">Two or three sentences. Speak it or type it.</p>
+    <div class="card" style="margin-top:18px;min-height:250px;font-size:18px;line-height:1.5;box-shadow:inset 0 0 0 2px var(--ink)">On the Saturday before Christmas our till broke. I opened a second queue, wrote receipts by hand and</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:5px;height:104px;margin-top:10px">${[16, 30, 52, 38, 66, 44, 74, 50, 62, 34, 56, 28, 42, 20].map((h, i) => `<i style="width:9px;height:${h}px;border-radius:9px;background:${i < 9 ? 'var(--ink)' : 'var(--sky)'}"></i>`).join('')}</div><p class="sm" style="text-align:center;font-weight:600">Listening. Tap to stop.</p>
+    <div class="row push"><a class="btn alt" style="flex:1">Type</a><a class="btn" style="flex:1">Next</a></div>`],
+  track: ['phone', `${top('Your applications', '1 active')}<h1 style="font-size:36px;margin:22px 0 6px">They read it this morning</h1><p class="mut">Shop supervisor, Harbour Books</p>
+    <div class="card" style="background:var(--sky);margin:20px 0 24px"><p style="font-weight:600">An answer is due by</p><b style="font-size:42px;letter-spacing:-.05em">Tuesday 19 Jan</b></div>
+    <div><div class="line"><span class="dot">${tick(15)}</span><div><b>Sent</b><p class="mut sm">Monday 11 January, 19:20</p></div></div><div class="line"><span class="dot">${tick(15)}</span><div><b>Read by Priya, shop manager</b><p class="mut sm">Wednesday 13 January, 09:05</p></div></div><div class="line"><span class="dot off">.</span><div><b>Answer</b><p class="mut sm">Yes, no, or a question</p></div></div></div>
+    <a class="btn push">Get ready for a call</a>`],
+  quiet: ['phone', `${top('Your applications', 'Overdue')}<h1 style="font-size:36px;margin:22px 0 6px">No answer yet. That’s on them.</h1><p class="mut">Harbour Books said Tuesday. It’s now Thursday.</p>
+    <div class="card" style="margin-top:22px"><span class="gap bad"><span class="dot no">${bang(15)}</span><b>2 days late</b></span><p style="margin-top:12px">We’ve asked them once for you. If they stay silent until Monday, we’ll close this and show it on their page.</p></div>
+    <h2 style="margin:26px 0 12px">Two like it, still open</h2><div class="card row"><div><b>Shop supervisor</b><p class="mut sm">Pine Street Toys, 22 min</p></div>${arrow()}</div><div class="card row" style="margin-top:10px"><div><b>Floor lead</b><p class="mut sm">Marlow Home, 30 min</p></div>${arrow()}</div>
+    <a class="btn push">Send the same 3 answers</a>`],
+};
+export const flow = [['matter', 'Set limits', 'Say what makes a job worth it.'], ['jobs', 'See jobs', 'Pay, travel and evenings come first.'], ['fit', 'Check the fit', 'What you have, and what they’ll teach.'], ['apply', 'Apply', 'Three answers, spoken or typed.'], ['track', 'Follow it', 'See who read it, and when to expect news.'], ['quiet', 'If nobody answers', 'Ask once, then help them move on.']];

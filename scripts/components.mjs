@@ -122,6 +122,9 @@ export function personas(people) {
   return `<dl class="people" data-reveal>${people.map(([n, d]) => `<div><dt>${n}</dt><dd>${d}</dd></div>`).join('')}</dl>`;
 }
 
+/** Problem and answer, side by side. rows: [[problem, what the design does]] */
+export const solve = (rows) => `<dl class="solve" data-reveal>${rows.map(([q, a]) => `<div><dt><span>Problem</span>${q}</dt><dd><span>Solution</span>${a}</dd></div>`).join('')}</dl>`;
+
 export function stat(value, label) {
   return `<p class="stat" data-reveal><b>${value}</b> <span>${label}</span></p>`;
 }

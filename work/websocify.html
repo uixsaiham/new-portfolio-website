@@ -15,12 +15,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap" />
-  <link rel="stylesheet" href="../css/home.css?v=fa00ab85" />
-  <link rel="stylesheet" href="../css/work.css?v=fa00ab85" />
+  <link rel="stylesheet" href="../css/home.css?v=26e418e8" />
+  <link rel="stylesheet" href="../css/work.css?v=26e418e8" />
   <!-- Content is only hidden for animation when motion is welcome, and shown again if work.js fails. -->
   <script>document.documentElement.classList.add('js'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
-  <script src="../js/work.js?v=fa00ab85" defer onerror="document.documentElement.classList.remove('motion')"></script>
-  <script src="../js/dock.js?v=fa00ab85" defer onerror="document.documentElement.classList.remove('js')"></script>
+  <script src="../js/work.js?v=26e418e8" defer onerror="document.documentElement.classList.remove('motion')"></script>
+  <script src="../js/dock.js?v=26e418e8" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body class="page" style="--c:#6533d6;--on:#ffffff">
   <a href="#main" class="skip">Skip to content</a>
@@ -69,7 +69,7 @@
 
     <div class="chapters">
       <section id="overview" class="chapter" aria-labelledby="overview-h">
-        <div class="chapter-head"><h2 id="overview-h" data-reveal>Overview</h2><details class="legend"><summary>What the labels mean</summary><ul><li><span class="evidence evidence--fact">Documented</span> From my resume, the shipped product, or my own prototype and concept brief.</li><li><span class="evidence evidence--proposal">Concept proposal</span> A direction, not built or tested.</li></ul></details></div>
+        <div class="chapter-head"><h2 id="overview-h" data-reveal>Overview</h2><details class="legend"><summary>What the labels mean</summary><ul><li><span class="evidence evidence--fact">Documented</span> From my resume, the shipped product, or my own prototype and concept brief.</li><li><span class="evidence evidence--assumption">Assumption</span> A reasoned starting point, not validated with users.</li><li><span class="evidence evidence--proposal">Concept proposal</span> A direction, not built or tested.</li></ul></details></div>
         <div class="chapter-body"><div class="prose" data-reveal>
               <p class="evidence evidence--fact">Documented</p>
               <p>Websocify is social media management software, designed for Emblaze.</p>
@@ -85,11 +85,18 @@
               <figcaption>The short flow, from idea to scheduled.</figcaption>
             </figure></div>
       </section>
+      <section id="strategy" class="chapter" aria-labelledby="strategy-h">
+        <div class="chapter-head"><h2 id="strategy-h" data-reveal>Problems and solutions</h2></div>
+        <div class="chapter-body"><div class="prose" data-reveal>
+              <p class="evidence evidence--assumption">Assumption · not validated</p>
+              <p>The concept is for social media managers rewriting one post for four channels. These problems are my starting point, not research findings:</p>
+            </div><dl class="solve" data-reveal><div><dt><span>Problem</span>Rewriting the same post for each channel takes too long.</dt><dd><span>Solution</span>Write it once, then fan it out into four versions.</dd></div><div><dt><span>Problem</span>It’s easy to lose track of which version changed.</dt><dd><span>Solution</span>An edited version visibly detaches, and the others stay linked.</dd></div><div><dt><span>Problem</span>Approvals get lost in chat.</dt><dd><span>Solution</span>A teammate approves the whole set on their phone.</dd></div></dl></div>
+      </section>
     </div>
 
     <a class="next" href="ukmc.html" style="--c:#123f63;--on:#ffffff">
       <span class="next-say"><span>Next project</span><strong>UK Management College</strong><span>Website & Digital System</span></span>
-      
+      <img src="../assets/images/concepts/uk-home.webp" srcset="../assets/images/concepts/uk-home-1200.webp 1200w, ../assets/images/concepts/uk-home.webp 2400w" sizes="50vw" width="2400" height="1500" loading="lazy" decoding="async" alt="" />
     </a>
   </main>
 

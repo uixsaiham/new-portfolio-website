@@ -15,12 +15,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap" />
-  <link rel="stylesheet" href="../css/home.css?v=fa00ab85" />
-  <link rel="stylesheet" href="../css/work.css?v=fa00ab85" />
+  <link rel="stylesheet" href="../css/home.css?v=26e418e8" />
+  <link rel="stylesheet" href="../css/work.css?v=26e418e8" />
   <!-- Content is only hidden for animation when motion is welcome, and shown again if work.js fails. -->
   <script>document.documentElement.classList.add('js'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
-  <script src="../js/work.js?v=fa00ab85" defer onerror="document.documentElement.classList.remove('motion')"></script>
-  <script src="../js/dock.js?v=fa00ab85" defer onerror="document.documentElement.classList.remove('js')"></script>
+  <script src="../js/work.js?v=26e418e8" defer onerror="document.documentElement.classList.remove('motion')"></script>
+  <script src="../js/dock.js?v=26e418e8" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body class="page" style="--c:#0e0e10;--on:#ffffff">
   <a href="#main" class="skip">Skip to content</a>
@@ -75,6 +75,10 @@
               <p>ORBYT is a concept storefront for a fictional electronics brand selling across six categories. The homepage launches a flagship product, the Halo One headphones, then moves into categories, new arrivals, bestsellers and a trade-in offer.</p>
             </div></div>
       </section>
+      <section id="interface" class="chapter chapter--band" aria-labelledby="interface-h">
+        <div class="chapter-head"><h2 id="interface-h" data-reveal>High-fidelity interfaces</h2></div>
+        <div class="chapter-body"><div class="scene-pair"><figure class="scene" data-reveal><img src="../assets/images/devices/orbyt-compare.webp" srcset="../assets/images/devices/orbyt-compare-1200.webp 1200w, ../assets/images/devices/orbyt-compare.webp 1800w, ../assets/images/devices/orbyt-compare-xl.webp 2880w" sizes="(min-width: 1024px) 70vw, 92vw" width="1800" height="1200" loading="lazy" decoding="async" alt="ORBYT comparison of three headphones on a laptop (fictional products)." /><figcaption><p><strong>Compare first.</strong> Up to four products side by side, with the differences highlighted.</p></figcaption></figure><figure class="scene" data-reveal><img src="../assets/images/devices/orbyt-product.webp" srcset="../assets/images/devices/orbyt-product-1200.webp 1200w, ../assets/images/devices/orbyt-product.webp 1800w, ../assets/images/devices/orbyt-product-xl.webp 2880w" sizes="(min-width: 1024px) 70vw, 92vw" width="1800" height="1200" loading="lazy" decoding="async" alt="ORBYT product page for the Halo One headphones on a laptop (fictional products)." /><figcaption><p><strong>The price is the price.</strong> Duties and tax are included next to the amount, before anything goes in the bag.</p></figcaption></figure></div><figure class="scene" data-reveal><img src="../assets/images/devices/orbyt-checkout.webp" srcset="../assets/images/devices/orbyt-checkout-1200.webp 1200w, ../assets/images/devices/orbyt-checkout.webp 2400w, ../assets/images/devices/orbyt-checkout-xl.webp 3840w" sizes="(min-width: 1024px) 70vw, 92vw" width="2400" height="1000" loading="lazy" decoding="async" alt="ORBYT bag, shipping and payment pages on three monitors, each showing the same total (fictional order)." /><figcaption><p><strong>The same total three times.</strong> Bag, shipping and payment all show €510.30, so nothing changes at the last step.</p></figcaption></figure><figure class="scene" data-reveal><img src="../assets/images/devices/orbyt-track.webp" srcset="../assets/images/devices/orbyt-track-1200.webp 1200w, ../assets/images/devices/orbyt-track.webp 2400w, ../assets/images/devices/orbyt-track-xl.webp 3840w" sizes="(min-width: 1024px) 70vw, 92vw" width="2400" height="1500" loading="lazy" decoding="async" alt="ORBYT order tracking on a laptop with a delivery map (fictional order)." /><figcaption><p><strong>Know where it is.</strong> The first thing on the page is when it arrives. The map and the steps follow.</p></figcaption></figure></div>
+      </section>
       <section id="problem" class="chapter" aria-labelledby="problem-h">
         <div class="chapter-head"><h2 id="problem-h" data-reveal>Business problem</h2></div>
         <div class="chapter-body"><div class="prose" data-reveal>
@@ -89,12 +93,12 @@
               <p>Three decisions shape the storefront:</p><ul><li><strong>Local by default.</strong> A country and currency switch sits in the top bar, prices show in several currencies, and duties, free express shipping and 30-day returns are stated before any product.</li><li><strong>Specs as headlines.</strong> The hero leads with four numbers (60h battery, −32 dB ANC, 250 g, LDAC) and every product card carries a one-line spec summary.</li><li><strong>Decide from the grid.</strong> Product cards offer Compare and Quick add, with ratings, discounts and stock urgency, so shoppers can act without opening each page.</li></ul>
             </div></div>
       </section>
-      <section id="interface" class="chapter chapter--band" aria-labelledby="interface-h">
-        <div class="chapter-head"><h2 id="interface-h" data-reveal>High-fidelity interfaces</h2></div>
-        <div class="chapter-body"><figure class="shot" data-reveal>
-              <img src="../assets/images/concepts/orbyt-home.webp" srcset="../assets/images/concepts/orbyt-home-1200.webp 1200w, ../assets/images/concepts/orbyt-home.webp 2400w" sizes="(min-width: 1024px) 70vw, 92vw" width="2400" height="1500" loading="lazy" decoding="async" alt="ORBYT electronics store homepage with the Halo One headphones hero, local pricing and key specs." />
-              <figcaption>Homepage hero · Halo One launch</figcaption>
-            </figure></div>
+      <section id="architecture" class="chapter" aria-labelledby="architecture-h">
+        <div class="chapter-head"><h2 id="architecture-h" data-reveal>User journeys & architecture</h2></div>
+        <div class="chapter-body"><div class="prose" data-reveal>
+              <p class="evidence evidence--fact">Documented · in the prototype</p>
+              <p>The prototype covers the whole purchase, not only the homepage:</p>
+            </div><ol class="stages stages--climb" style="--n:5" data-reveal><li style="--i:0">Discover</li><li style="--i:1">Compare</li><li style="--i:2">Check the bag</li><li style="--i:3">Pay</li><li style="--i:4">Track the order</li></ol></div>
       </section>
       <section id="outcomes" class="chapter" aria-labelledby="outcomes-h">
         <div class="chapter-head"><h2 id="outcomes-h" data-reveal>Expected benefits & next steps</h2></div>
@@ -103,7 +107,7 @@
               <p>If validated: fewer abandoned carts from surprise costs, and faster comparison between products.</p>
             </div></div>
       </section>
-      <nav class="doors chapters-nav" aria-label="Chapters"><a href="#overview"><span>Overview</span></a><a href="#problem"><span>Problem</span></a><a href="#strategy"><span>Decisions</span></a><a href="#interface"><span>Interface</span></a><a href="#outcomes"><span>Outcomes</span></a></nav>
+      <nav class="doors chapters-nav" aria-label="Chapters"><a href="#overview"><span>Overview</span></a><a href="#interface"><span>Interface</span></a><a href="#problem"><span>Problem</span></a><a href="#strategy"><span>Decisions</span></a><a href="#architecture"><span>Structure</span></a><a href="#outcomes"><span>Outcomes</span></a></nav>
     </div>
 
     <a class="next" href="beyond-transactions.html" style="--c:#d60f64;--on:#ffffff">

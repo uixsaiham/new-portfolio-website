@@ -15,12 +15,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap" />
-  <link rel="stylesheet" href="../css/home.css?v=fa00ab85" />
-  <link rel="stylesheet" href="../css/work.css?v=fa00ab85" />
+  <link rel="stylesheet" href="../css/home.css?v=26e418e8" />
+  <link rel="stylesheet" href="../css/work.css?v=26e418e8" />
   <!-- Content is only hidden for animation when motion is welcome, and shown again if work.js fails. -->
   <script>document.documentElement.classList.add('js'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
-  <script src="../js/work.js?v=fa00ab85" defer onerror="document.documentElement.classList.remove('motion')"></script>
-  <script src="../js/dock.js?v=fa00ab85" defer onerror="document.documentElement.classList.remove('js')"></script>
+  <script src="../js/work.js?v=26e418e8" defer onerror="document.documentElement.classList.remove('motion')"></script>
+  <script src="../js/dock.js?v=26e418e8" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body class="page" style="--c:#f9b3cd;--on:#3a0a20">
   <a href="#main" class="skip">Skip to content</a>
@@ -69,7 +69,7 @@
 
     <div class="chapters">
       <section id="overview" class="chapter" aria-labelledby="overview-h">
-        <div class="chapter-head"><h2 id="overview-h" data-reveal>Overview</h2><details class="legend"><summary>What the labels mean</summary><ul><li><span class="evidence evidence--fact">Documented</span> From my resume, the shipped product, or my own prototype and concept brief.</li><li><span class="evidence evidence--proposal">Concept proposal</span> A direction, not built or tested.</li></ul></details></div>
+        <div class="chapter-head"><h2 id="overview-h" data-reveal>Overview</h2><details class="legend"><summary>What the labels mean</summary><ul><li><span class="evidence evidence--fact">Documented</span> From my resume, the shipped product, or my own prototype and concept brief.</li><li><span class="evidence evidence--assumption">Assumption</span> A reasoned starting point, not validated with users.</li><li><span class="evidence evidence--proposal">Concept proposal</span> A direction, not built or tested.</li></ul></details></div>
         <div class="chapter-body"><div class="prose" data-reveal>
               <p class="evidence evidence--fact">Documented</p>
               <p>Skraggle is fundraising software for nonprofits. I worked on it as a Junior UI/UX Designer at Big Gorilla Apps (London, UK · remote). In that role I delivered wireframes, prototypes and pixel-ready UI using reusable design systems.</p>
@@ -84,6 +84,13 @@
               <img src="../assets/images/concepts/sk-flow.webp" srcset="../assets/images/concepts/sk-flow-1200.webp 1200w, ../assets/images/concepts/sk-flow.webp 2400w" sizes="(min-width: 1024px) 70vw, 92vw" width="2400" height="1770" loading="lazy" decoding="async" alt="Flow in five screens: build, choose, pay, reveal, live wall. Plus the finished picture." />
               <figcaption>The short flow, from goal to filled tile.</figcaption>
             </figure></div>
+      </section>
+      <section id="strategy" class="chapter" aria-labelledby="strategy-h">
+        <div class="chapter-head"><h2 id="strategy-h" data-reveal>Problems and solutions</h2></div>
+        <div class="chapter-body"><div class="prose" data-reveal>
+              <p class="evidence evidence--assumption">Assumption · not validated</p>
+              <p>The concept is for donors who can’t see what their gift does. These problems are my starting point, not research findings:</p>
+            </div><dl class="solve" data-reveal><div><dt><span>Problem</span>A progress bar shows money, not what a gift does.</dt><dd><span>Solution</span>Split the goal into real things, such as books and desks.</dd></div><div><dt><span>Problem</span>Donors rarely see their part of the result.</dt><dd><span>Solution</span>Their tiles turn over in the shared picture.</dd></div><div><dt><span>Problem</span>Thank-yous go out late.</dt><dd><span>Solution</span>A thank-you is ready as soon as the gift lands.</dd></div></dl></div>
       </section>
     </div>
 

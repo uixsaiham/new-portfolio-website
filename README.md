@@ -22,10 +22,11 @@ Static portfolio in plain HTML, CSS and JavaScript. A small Node script generate
 - `content/projects.mjs`: **all project content.** It holds 25 projects in three collections (professional, concept, mobile), plus the image records.
   - `COLORS` sets each project's page colour, `NAMES` the name shown on the site, and `HERO_STAT` a verified number to open on. `.more li` in `css/home.css` repeats five of these colours.
   - `LISTING` at the end of the file sets each project's type, badge label, tags, problem areas (`AREAS`) and its **opening summary** (`open`: role, team, timeline, challenge, outcome). Only verified values go there; a missing field is simply not shown.
+- `briefs/`: a design brief for Scholarship, UKMC, Dependopolis, Jobify, Stylii and ORBYT, each linked to its live doc. Leave this folder out when publishing.
 - `scripts/components.mjs`: HTML helpers:
   - evidence blocks: `fact`, `prototype`, `brief`, `assumption`, `proposal`, `expected`
   - `pending` blocks for `[NEEDS INPUT]`
-  - visual helpers: `figure`, `phone`, `devices`, `flow`, `pipeline`, `ia`, `personas`, `stat`
+  - visual helpers: `figure`, `phone`, `devices`, `flow`, `pipeline`, `ia`, `personas`, `stat`, `solve` (problem beside solution)
   - device mockups: every project shows its screens in realistic 3D devices. The `device` cover opens the page, and `scene` / `scenes` place more of them with a short caption. `screensFirst: true` moves the screens up to follow the overview. RiskOS is the example to copy.
 - `scripts/build-pages.mjs`: writes every `work/` page from one layout: colour hero, summary, chapters, next project, footer. The footer is copied from `index.html`, so edit it there. **The `work/` folder is wiped and regenerated on every build, so never edit `work/` by hand.**
 - `css/home.css`: type, header, buttons, colour strip, footer and motion, shared by every page, plus the homepage itself. `css/work.css`: project pages and library.
@@ -40,6 +41,9 @@ The laptops, monitors, tablets and phones are 3D renders with the real screensho
 2. Save them in `scripts/mockups/screens/` as WebP. For a phone, run `node scripts/mockups/phone.mjs shot.png name`, which adds the status bar. Add `auto` at the end when the top of the page is part light, part dark.
 3. Add a line to `JOBS` in `scripts/mockups/render.py`, then run `python3 scripts/mockups/render.py name`. Use `--draft` first for a quick look.
 4. Add the finished image to `IMG` in `content/projects.mjs`.
+
+### Concept screens
+The screens for Scholarship, UKMC, Dependopolis, Jobify, Stylii and the agent and student portal are designed in code, one file per project in `scripts/mockups/concepts/`. After editing one, run `node scripts/mockups/concepts/shoot.mjs jobify` (any of the six names). It captures every screen, updates the flow sheet in `assets/images/concepts/` and warns when something doesn't fit. Then render the mockups again with `render.py`. It needs Google Chrome, `cwebp` and `playwright-core` (`PLAYWRIGHT=/folder/with/node_modules/`).
 
 Every mockup is saved in three widths (`-1200`, normal and `-xl`), and the browser picks one to suit the display. Screens skip the denoiser so small text stays sharp.
 

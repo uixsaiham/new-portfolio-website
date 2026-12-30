@@ -13,7 +13,7 @@
    ========================================================================== */
 import {
   fact, prototype, brief, assumption, proposal, expected, pending, slot, figure,
-  phone, phoneSlot, devices, scene, scenes, pipeline, flow, ia, personas, stat, list, stack, NI,
+  phone, phoneSlot, devices, scene, scenes, pipeline, flow, ia, personas, stat, solve, list, stack, NI,
 } from '../scripts/components.mjs';
 
 /* ---------- Shared image records ---------------------------------------- */
@@ -85,10 +85,18 @@ const IMG = {
   dvWsTune: { src: 'assets/images/devices/websocify-tune.webp', src1200: 'assets/images/devices/websocify-tune-1200.webp', w: 1800, h: 1200, alt: 'The X version trimmed and detached from the main post, on a laptop (sample data).' },
   dvWsWeek: { src: 'assets/images/devices/websocify-week.webp', src1200: 'assets/images/devices/websocify-week-1200.webp', w: 1800, h: 1200, alt: 'A post dropped on Thursday in a week view with suggested times, on a laptop (sample data).' },
   wsFlow: { src: 'assets/images/concepts/ws-flow.webp', src1200: 'assets/images/concepts/ws-flow-1200.webp', w: 2400, h: 1850, alt: 'Flow in six screens: write, fan out, tune, place, approve, scheduled.' },
-  dvAs: { src: 'assets/images/devices/tracker-hero.webp', src1200: 'assets/images/devices/tracker-hero-1200.webp', w: 2400, h: 1500, alt: 'An agent’s view of one application on a monitor and the student’s task on a phone (sample data).' },
-  dvAsBoard: { src: 'assets/images/devices/tracker-board.webp', src1200: 'assets/images/devices/tracker-board-1200.webp', w: 1800, h: 1300, alt: 'Twelve applications grouped by whose turn it is, on a monitor (sample data).' },
-  dvAsPhones: { src: 'assets/images/devices/tracker-phones.webp', src1200: 'assets/images/devices/tracker-phones-1200.webp', w: 2000, h: 1200, alt: 'Three phones: the student’s task, scanning a certificate, and the turn passed to admissions (sample data).' },
-  asFlow: { src: 'assets/images/concepts/as-flow.webp', src1200: 'assets/images/concepts/as-flow-1200.webp', w: 2400, h: 1770, alt: 'Flow in five screens: turn board, request, your turn, scan, passed on. Plus a blurred photo.' },
+  dvAs: { src: 'assets/images/devices/portal-hero.webp', src1200: 'assets/images/devices/portal-hero-1200.webp', w: 2400, h: 1500, alt: 'The agent’s map of 39 students across eight stages on a monitor, and a student’s own route on a phone (sample data).' },
+  dvAsFill: { src: 'assets/images/devices/portal-fill.webp', src1200: 'assets/images/devices/portal-fill-1200.webp', w: 1800, h: 1200, alt: 'An application filled in from four documents, with one grade to check, on a laptop (sample data).' },
+  dvAsFit: { src: 'assets/images/devices/portal-fit.webp', src1200: 'assets/images/devices/portal-fit-1200.webp', w: 1800, h: 1200, alt: 'Three courses compared with one student’s grades, English and budget, on a laptop (sample data).' },
+  dvAsStudent: { src: 'assets/images/devices/portal-student.webp', src1200: 'assets/images/devices/portal-student-1200.webp', w: 2400, h: 1734, alt: 'One student’s file on a monitor: eight stages, the 28-day money count and what the student sees (sample data).' },
+  dvAsPhones: { src: 'assets/images/devices/portal-phones.webp', src1200: 'assets/images/devices/portal-phones-1200.webp', w: 2400, h: 1060, alt: 'Five phones: the offer, the route, the money count, interview practice and a count that has to restart (sample data).' },
+  dvAsMoney: { src: 'assets/images/devices/portal-money.webp', src1200: 'assets/images/devices/portal-money-1200.webp', w: 1800, h: 1300, alt: 'Commission ready to withdraw and commission on its way, on a monitor (sample data).' },
+  dvAsHome: { src: 'assets/images/devices/portal-home.webp', src1200: 'assets/images/devices/portal-home-1200.webp', w: 2400, h: 1500, alt: 'A student’s home on a laptop: two applications on two lines, one task, the next meeting and the money count (sample data).' },
+  dvAsMeet: { src: 'assets/images/devices/portal-meet.webp', src1200: 'assets/images/devices/portal-meet-1200.webp', w: 1800, h: 1200, alt: 'Booking a meeting with the counsellor on a laptop, with free times for five days (sample data).' },
+  dvAsTeam: { src: 'assets/images/devices/portal-team.webp', src1200: 'assets/images/devices/portal-team-1200.webp', w: 1800, h: 1300, alt: 'Three counsellors and their 39 students by stage on a monitor, with late students marked (sample data).' },
+  dvAsPair: { src: 'assets/images/devices/portal-pair.webp', src1200: 'assets/images/devices/portal-pair-1200.webp', w: 2400, h: 1500, alt: 'Two phones: withdrawing commission, and inviting a friend (sample data).' },
+  asFlow: { src: 'assets/images/concepts/ap-flow.webp', src1200: 'assets/images/concepts/ap-flow-1200.webp', w: 2400, h: 1770, alt: 'Flow in five screens: start, choose, offer, fund, get paid. Plus what happens if the money drops.' },
+  asProcess: { src: 'assets/images/concepts/ap-process.webp', src1200: 'assets/images/concepts/ap-process-1200.webp', w: 2400, h: 1500, alt: 'The eight stages from pre-assessment to enrolled, with what the agent does, what the student does and what happens if it goes wrong.' },
   dvFl: { src: 'assets/images/devices/flagship-hero.webp', src1200: 'assets/images/devices/flagship-hero-1200.webp', w: 2400, h: 1400, alt: 'A train booking page with very large text on a laptop, a seat map on a tablet and a ticket on a phone (sample data).' },
   dvFlStd: { src: 'assets/images/devices/flagship-standard.webp', src1200: 'assets/images/devices/flagship-standard-1200.webp', w: 1800, h: 1200, alt: 'The same train list with the comfort dial at Standard, on a laptop (sample data).' },
   dvFlPhones: { src: 'assets/images/devices/flagship-phones.webp', src1200: 'assets/images/devices/flagship-phones-1200.webp', w: 1800, h: 1200, alt: 'Two phones: choosing what would make the trip easier, and a ticket with step-free directions (sample data).' },
@@ -107,10 +115,14 @@ const IMG = {
   dvSkWall: { src: 'assets/images/devices/skraggle-wall.webp', src1200: 'assets/images/devices/skraggle-wall-1200.webp', w: 2400, h: 1734, alt: 'A live wall with 174 of 240 tiles filled and the latest gifts, on a monitor (sample data).' },
   skFlow: { src: 'assets/images/concepts/sk-flow.webp', src1200: 'assets/images/concepts/sk-flow-1200.webp', w: 2400, h: 1770, alt: 'Flow in five screens: build, choose, pay, reveal, live wall. Plus the finished picture.' },
   scrWs: { src: 'assets/images/concepts/ws-fan.webp', src1200: 'assets/images/concepts/ws-fan-1200.webp', w: 2400, h: 1500, alt: '' },
-  scrAs: { src: 'assets/images/concepts/as-application.webp', src1200: 'assets/images/concepts/as-application-1200.webp', w: 2400, h: 1500, alt: '' },
+  scrAs: { src: 'assets/images/concepts/ap-map.webp', src1200: 'assets/images/concepts/ap-map-1200.webp', w: 2400, h: 1500, alt: '' },
   scrFl: { src: 'assets/images/concepts/fl-largest.webp', src1200: 'assets/images/concepts/fl-largest-1200.webp', w: 2400, h: 1500, alt: '' },
   scrFf: { src: 'assets/images/concepts/ff-try.webp', src1200: 'assets/images/concepts/ff-try-1200.webp', w: 2400, h: 1500, alt: '' },
   scrB2: { src: 'assets/images/concepts/b2-van.webp', src1200: 'assets/images/concepts/b2-van-1200.webp', w: 2400, h: 1500, alt: '' },
+  scrUk: { src: 'assets/images/concepts/uk-home.webp', src1200: 'assets/images/concepts/uk-home-1200.webp', w: 2400, h: 1500, alt: '' },
+  scrDp: { src: 'assets/images/concepts/dp-walk.webp', src1200: 'assets/images/concepts/dp-walk-1200.webp', w: 2400, h: 1500, alt: '' },
+  scrJb: { src: 'assets/images/devices/jobify-hero.webp', src1200: 'assets/images/devices/jobify-hero-1200.webp', w: 2400, h: 1160, alt: '' },
+  scrSt: { src: 'assets/images/devices/stylii-hero.webp', src1200: 'assets/images/devices/stylii-hero-1200.webp', w: 2400, h: 1500, alt: '' },
   scrSk: { src: 'assets/images/concepts/sk-wall.webp', src1200: 'assets/images/concepts/sk-wall-1200.webp', w: 2400, h: 1500, alt: '' },
   dvExzProblem: { src: 'assets/images/devices/exzell-it-problem.webp', src1200: 'assets/images/devices/exzell-it-problem-1200.webp', w: 2400, h: 1400, alt: 'Exzell IT website: four customer problems on a laptop and the services on a tablet.' },
   dvExzJourney: { src: 'assets/images/devices/exzell-it-journey.webp', src1200: 'assets/images/devices/exzell-it-journey-1200.webp', w: 1800, h: 1200, alt: 'Exzell IT growth journey in four steps on a laptop: get set up, go live, stay connected, scale smart.' },
@@ -135,6 +147,34 @@ const IMG = {
   dvGh: { src: 'assets/images/devices/gohome-hero.webp', src1200: 'assets/images/devices/gohome-hero-1200.webp', w: 2400, h: 1500, alt: 'Two phones: choosing a destination, and a ride that earns 320 taka and adds 8 minutes to the way home (sample data).' },
   dvGhSteps: { src: 'assets/images/devices/gohome-steps.webp', src1200: 'assets/images/devices/gohome-steps-1200.webp', w: 2400, h: 1160, alt: 'Three phones lying on a table: set the destination, see a matching ride, and read why it was recommended (sample data).' },
   orbytHome: { src: 'assets/images/concepts/orbyt-home.webp', src1200: 'assets/images/concepts/orbyt-home-1200.webp', w: 2400, h: 1500, alt: 'ORBYT electronics store homepage with the Halo One headphones hero, local pricing and key specs.' },
+  dvSc: { src: 'assets/images/devices/scholarship-hero.webp', src1200: 'assets/images/devices/scholarship-hero-1200.webp', w: 2400, h: 1500, alt: 'A half-written scholarship answer picked up on a laptop, and the three steps left on a phone (sample data).' },
+  dvScMatch: { src: 'assets/images/devices/scholarship-match.webp', src1200: 'assets/images/devices/scholarship-match-1200.webp', w: 1300, h: 1250, alt: 'A phone showing one £3,000 award that fits the student, with the reasons (sample data).' },
+  dvScPhoto: { src: 'assets/images/devices/scholarship-photo.webp', src1200: 'assets/images/devices/scholarship-photo-1200.webp', w: 1300, h: 1250, alt: 'A phone explaining that a passport photo is too dark, with three ways to fix it (sample data).' },
+  dvScPhones: { src: 'assets/images/devices/scholarship-phones.webp', src1200: 'assets/images/devices/scholarship-phones-1200.webp', w: 2400, h: 1160, alt: 'Three phones: steps left, a short question, and the application sent (sample data).' },
+  scFlow: { src: 'assets/images/concepts/sc-flow.webp', src1200: 'assets/images/concepts/sc-flow-1200.webp', w: 2400, h: 1770, alt: 'Flow in five screens: match, steps, write, come back, send. Plus a photo that can’t be read.' },
+  dvUk: { src: 'assets/images/devices/ukmc-hero.webp', src1200: 'assets/images/devices/ukmc-hero-1200.webp', w: 2400, h: 1500, alt: 'A college website asking which evenings you can study, on a monitor, and a room change on a phone (sample data).' },
+  dvUkClash: { src: 'assets/images/devices/ukmc-clash.webp', src1200: 'assets/images/devices/ukmc-clash-1200.webp', w: 1800, h: 1200, alt: 'A room timetable on a laptop with two classes booked in one room (sample data).' },
+  dvUkMove: { src: 'assets/images/devices/ukmc-move.webp', src1200: 'assets/images/devices/ukmc-move-1200.webp', w: 1800, h: 1200, alt: 'The same timetable with the class moved to a free room and the people to tell (sample data).' },
+  dvUkPhones: { src: 'assets/images/devices/ukmc-phones.webp', src1200: 'assets/images/devices/ukmc-phones-1200.webp', w: 2400, h: 1500, alt: 'Two phones: directions to the new room, and a confirmed arrival (sample data).' },
+  ukFlow: { src: 'assets/images/concepts/uk-flow.webp', src1200: 'assets/images/concepts/uk-flow-1200.webp', w: 2400, h: 1770, alt: 'Flow in five screens: choose, clash, move, told, arrive. Plus the case with no free room.' },
+  dvDp: { src: 'assets/images/devices/dependopolis-hero.webp', src1200: 'assets/images/devices/dependopolis-hero-1200.webp', w: 2400, h: 1400, alt: 'A usability test shown as five lines on a laptop, a fix to approve on a tablet and the test task on a phone (sample data).' },
+  dvDpPoint: { src: 'assets/images/devices/dependopolis-point.webp', src1200: 'assets/images/devices/dependopolis-point-1200.webp', w: 2400, h: 1500, alt: 'A laptop showing where testers tapped on a date field, and what it means (sample data).' },
+  dvDpAgain: { src: 'assets/images/devices/dependopolis-again.webp', src1200: 'assets/images/devices/dependopolis-again-1200.webp', w: 1800, h: 1300, alt: 'A second test on a monitor where all five people finish (sample data).' },
+  dvDpSplit: { src: 'assets/images/devices/dependopolis-split.webp', src1200: 'assets/images/devices/dependopolis-split-1200.webp', w: 1800, h: 1300, alt: 'A test on a monitor where two people stopped in different places (sample data).' },
+  dpFlow: { src: 'assets/images/concepts/dp-flow.webp', src1200: 'assets/images/concepts/dp-flow-1200.webp', w: 2400, h: 1770, alt: 'Flow in five screens: test, spot, understand, decide, test again. Plus mixed results.' },
+  dvJb: { src: 'assets/images/devices/jobify-hero.webp', src1200: 'assets/images/devices/jobify-hero-1200.webp', w: 2400, h: 1160, alt: 'Five Jobify phone screens: limits, matching jobs, job fit, a spoken answer and tracking (sample data).' },
+  dvJbSearch: { src: 'assets/images/devices/jobify-search.webp', src1200: 'assets/images/devices/jobify-search-1200.webp', w: 1800, h: 1200, alt: 'Two phones: three limits for pay, travel and evenings, and the jobs that pass them (sample data).' },
+  dvJbApply: { src: 'assets/images/devices/jobify-apply.webp', src1200: 'assets/images/devices/jobify-apply-1200.webp', w: 1800, h: 1200, alt: 'Two phones: how a job fits, and answering one question by voice (sample data).' },
+  dvJbAnswer: { src: 'assets/images/devices/jobify-answer.webp', src1200: 'assets/images/devices/jobify-answer-1200.webp', w: 2400, h: 1500, alt: 'Two phones: an application with a reply date, and one that is overdue (sample data).' },
+  jbFlow: { src: 'assets/images/concepts/jb-flow.webp', src1200: 'assets/images/concepts/jb-flow-1200.webp', w: 2400, h: 1770, alt: 'Flow in five screens: set limits, see jobs, check the fit, apply, follow it. Plus no answer.' },
+  dvSt: { src: 'assets/images/devices/stylii-hero.webp', src1200: 'assets/images/devices/stylii-hero-1200.webp', w: 2400, h: 1500, alt: 'Three phones fanned out: visit length and price, four haircuts to choose from, and free times (sample data).' },
+  dvStBuild: { src: 'assets/images/devices/stylii-build.webp', src1200: 'assets/images/devices/stylii-build-1200.webp', w: 2400, h: 1500, alt: 'Two phones: a visit built from wash, cut and colour, and two gaps that fit it (sample data).' },
+  dvStDay: { src: 'assets/images/devices/stylii-day.webp', src1200: 'assets/images/devices/stylii-day-1200.webp', w: 2400, h: 1160, alt: 'Three phones: the booking, when to leave home, and a late stylist (sample data).' },
+  stFlow: { src: 'assets/images/concepts/st-flow.webp', src1200: 'assets/images/concepts/st-flow-1200.webp', w: 2400, h: 1770, alt: 'Flow in five screens: look, visit, time, book, the day. Plus a stylist running late.' },
+  dvObCompare: { src: 'assets/images/devices/orbyt-compare.webp', src1200: 'assets/images/devices/orbyt-compare-1200.webp', w: 1800, h: 1200, alt: 'ORBYT comparison of three headphones on a laptop (fictional products).' },
+  dvObProduct: { src: 'assets/images/devices/orbyt-product.webp', src1200: 'assets/images/devices/orbyt-product-1200.webp', w: 1800, h: 1200, alt: 'ORBYT product page for the Halo One headphones on a laptop (fictional products).' },
+  dvObCheckout: { src: 'assets/images/devices/orbyt-checkout.webp', src1200: 'assets/images/devices/orbyt-checkout-1200.webp', w: 2400, h: 1000, alt: 'ORBYT bag, shipping and payment pages on three monitors, each showing the same total (fictional order).' },
+  dvObTrack: { src: 'assets/images/devices/orbyt-track.webp', src1200: 'assets/images/devices/orbyt-track-1200.webp', w: 2400, h: 1500, alt: 'ORBYT order tracking on a laptop with a delivery map (fictional order).' },
 };
 export { IMG };
 
@@ -151,10 +191,15 @@ export const PROJECTS = [
   {
     slug: 'bhe-scholarship', collection: 'professional', layout: 'index',
     title: 'BHE UNI', subtitle: 'Scholarship & Application Platform', status: 'Live Project',
-    summary: 'Redesigning the experience of a scholarship application platform used by students applying to study abroad.',
+    summary: 'Redesigning the experience of a scholarship application platform used by students applying to study abroad. The screens here are my new self-initiated concept, not the live platform.',
     facts: [['Role', 'UI/UX Designer · Product Designer'], ['Company', 'BHE UNI (in-house)'], ['Timeline', 'Sep 2023 — Present'], ['Platform', NI], ['Result', '30% less user drop-off']],
+    screensFirst: true,
+    titles: { interface: 'My new concept', strategy: 'Problems and solutions' },
     cover: { type: 'slot', label: 'Scholarship platform', size: 'Cover · 2400×1200' },
     chapters: {
+      interface: stack(proposal(`<p>An application you can finish in small pieces. It always says how much is left, and picks up mid-sentence on any device. A self-initiated concept with a made-up student, not the live platform. The 30% result belongs to the live redesign, not to these screens.</p>`), scene(IMG.dvSc, ['Stop anywhere, carry on anywhere.', 'Nadia starts on a phone and comes back on a laptop, at the exact word where she stopped.']), scenes(scene(IMG.dvScMatch, ['Know you fit before you start.', 'Awards are checked first, with the reasons in plain words.']), scene(IMG.dvScPhoto, ['Fix a problem right away.', 'A bad photo is caught now, not weeks later, and the other steps stay open.'])), scene(IMG.dvScPhones, ['See the end from the start.', 'Three steps and twelve minutes left.'], ['One question at a time.', 'The long essay becomes three short answers.'], ['Leave with a date.', 'The student knows when to expect an answer.']), figure(IMG.scFlow, 'The short flow, from first look to sent.')),
+      strategy: stack(assumption(`<p>The live redesign set out to reduce drop-off. These are likely reasons people stop, not measured ones:</p>`), solve([['The form looks endless, so people put it off.', 'Show the steps left and the minutes they take.'], ['A blank essay box stops people cold.', 'Ask three small questions, with a hint for anyone stuck.'], ['Life interrupts, and coming back means starting again.', 'Save every word and reopen at the same sentence.'], ['People find out late that they never qualified.', 'Check grades, subject and country before the first step.']])),
+
       overview: fact(`<p>I led the UX redesign of BHE UNI’s scholarship application platform. The redesign reduced user drop-off by 30%.</p>`),
       context: fact(`<p>BHE UNI supports students applying to universities abroad, both directly and through a network of agent partners, with an agent portal, application tracking and adviser support.</p>`),
       users: stack(fact(`<p>The platform is used by students applying for scholarships.</p>`), pending('Applicant profile and workflow.', ['Who applies and on what device.', 'The steps in the application.'])),
@@ -197,9 +242,11 @@ export const PROJECTS = [
     facts: [['Role', 'UI/UX Designer · Product Designer'], ['Company', 'BHE UNI (in-house)'], ['Timeline', NI], ['Platform', NI], ['Type', 'Live Project']],
     screensFirst: true,
     cover: { type: 'device', image: IMG.dvAs, screen: IMG.scrAs },
-    titles: { interface: 'My new concept' },
+    titles: { interface: 'My new concept', strategy: 'Problems and solutions' },
     chapters: {
-      interface: stack(proposal(`<p>One application, two views, and always clear whose turn it is. A self-initiated concept with made-up people, not the live BHE UNI product.</p>`), scene(IMG.dvAsBoard, ['See whose turn it is.', 'The agent’s board groups applications by who has to act.']), scene(IMG.dvAsPhones, ['One task for the student.', 'What is missing, why, and by when.'], ['Hand it over.', 'Once the photo is readable, the turn moves to admissions.']), figure(IMG.asFlow, 'The short flow: fixing one missing document.')),
+      strategy: stack(assumption(`<p>The concept keeps the eight stages an application goes through and redesigns the work inside them. These problems are my starting point, not research findings:</p>`), solve([['A dashboard of totals doesn’t say who needs help today.', 'Put every student on one map. Anyone waiting too long rises above the line.'], ['Seven pages of form are typed from papers the agent already has.', 'Fill the answers from the documents and check only the unsure ones.'], ['A status line doesn’t tell the student what to do next.', 'Show each application as a route, with one thing to do today.'], ['One dip in the bank balance can undo weeks of waiting for a visa.', 'Count the 28 days together, and give a new date if it has to restart.']])),
+
+      interface: stack(proposal(`<p>One route from first documents to commission, seen from both sides. A self-initiated concept with made-up people and universities, not the live BHE UNI product.</p>`), scenes(scene(IMG.dvAsFill, ['Drop in the documents.', 'The application fills itself in. The agent checks three answers, not 45.']), scene(IMG.dvAsFit, ['Choose a course that fits.', 'Grades, English and budget are compared with what each course needs.'])), scene(IMG.dvAsHome, ['The student’s home.', 'Two applications on two lines, and one thing to do today.']), scene(IMG.dvAsPhones, ['The same route on a phone.', 'An offer, a route, a money count and interview practice, one task at a time.']), scene(IMG.dvAsMeet, ['Meet someone who knows your file.', 'Pick a free time. The counsellor already has what they need.']), scene(IMG.dvAsStudent, ['See what the student sees.', 'The agent’s file and the student’s phone show the same day of the same count.']), scenes(scene(IMG.dvAsTeam, ['Share the work fairly.', 'Late students stand out by counsellor, with one suggested move.']), scene(IMG.dvAsMoney, ['Know when you’ll be paid.', 'Each block is one student. It turns solid when they enrol.'])), scene(IMG.dvAsPair, ['Withdraw commission.', 'The amount, the account and the arrival date on one screen.'], ['Invite a friend.', 'Friends choose what to share.']), figure(IMG.asProcess, 'The same eight stages, with less to do at each one.'), figure(IMG.asFlow, 'The flow from first documents to commission.')),
 
       overview: stack(fact(`<p>Dashboard UI for agents and students following student applications at BHE UNI, part of my work creating interfaces for student applications and agent workflows.</p>`), pending('What the dashboards let agents and students do.')),
     },
@@ -247,18 +294,25 @@ export const PROJECTS = [
     facts: [['Role', NI], ['Client', 'Emblaze'], ['Timeline', NI], ['Platform', NI], ['Type', 'Live Project']],
     screensFirst: true,
     cover: { type: 'device', image: IMG.dvWs, screen: IMG.scrWs },
-    titles: { interface: 'My new concept' },
+    titles: { interface: 'My new concept', strategy: 'Problems and solutions' },
     chapters: {
+      strategy: stack(assumption(`<p>The concept is for social media managers rewriting one post for four channels. These problems are my starting point, not research findings:</p>`), solve([['Rewriting the same post for each channel takes too long.', 'Write it once, then fan it out into four versions.'], ['It’s easy to lose track of which version changed.', 'An edited version visibly detaches, and the others stay linked.'], ['Approvals get lost in chat.', 'A teammate approves the whole set on their phone.']])),
+
       interface: stack(proposal(`<p>Write one post and watch it become four, each ready for its channel. A self-initiated concept with sample data, not the shipped Websocify product.</p>`), scenes(scene(IMG.dvWsTune, ['Change one, keep the rest.', 'A version you edit detaches, and the others stay linked.']), scene(IMG.dvWsWeek, ['Drop it on the week.', 'The ribbon shows suggested times, and a teammate approves by phone.'])), figure(IMG.wsFlow, 'The short flow, from idea to scheduled.')),
       overview: stack(fact(`<p>Websocify is social media management software, designed for Emblaze.</p>`), pending('Project overview.', ['What Websocify does and who uses it.', 'Your role and contribution.'])) },
   },
   {
     slug: 'ukmc', collection: 'professional', layout: 'centered',
     title: 'UK Management College', subtitle: 'Website & Digital System', status: 'Live Project',
-    summary: 'The public website and full management system for UK Management College (UKMC).',
+    summary: 'The public website and full management system for UK Management College (UKMC). The screens here are my new self-initiated concept, not the live website or system.',
     facts: [['Role', NI], ['Client', 'UK Management College'], ['Timeline', NI], ['Platform', 'Website · Management system'], ['Type', 'Live Project']],
-    cover: { type: 'slot', label: 'UKMC', size: 'Cover · 2400×1050' },
-    chapters: { overview: stack(fact(`<p>The public website and full management system for UK Management College (UKMC).</p>`), pending('Project overview.', ['What the management system covers.', 'Your role and contribution.'])) },
+    screensFirst: true,
+    titles: { interface: 'My new concept', strategy: 'Problems and solutions' },
+    cover: { type: 'device', image: IMG.dvUk, screen: IMG.scrUk },
+    chapters: {
+      interface: stack(proposal(`<p>One small change in the timetable, and everyone it affects knows. The website, the staff system and the student’s phone share the same rooms and hours. A self-initiated concept with made-up classes, not the live UKMC website or system.</p>`), scenes(scene(IMG.dvUkClash, ['Catch the clash.', 'Two classes in one room stand out before anyone arrives.']), scene(IMG.dvUkMove, ['Move it and tell people.', 'The system finds a room with enough seats and writes the message.'])), scene(IMG.dvUkPhones, ['Find the new room.', 'The room number comes first, then the way there.'], ['Walk in.', 'Arriving takes the register, so class can start on time.']), figure(IMG.ukFlow, 'The short flow, from a room clash to a full class.')),
+      strategy: stack(assumption(`<p>What the concept is built around. Not checked with UKMC staff or students:</p>`), solve([['People with jobs can’t tell which course fits their week.', 'Start the website with their free evenings, not a course list.'], ['Double bookings are noticed at the classroom door.', 'Mark the clash in the timetable, with the number of people and seats.'], ['Finding another room means checking seats, times and teachers by hand.', 'Suggest the room that fits, and say why the others don’t.'], ['News of a change reaches some students and misses others.', 'Moving the class and telling people is one step.']])),
+      overview: stack(fact(`<p>The public website and full management system for UK Management College (UKMC).</p>`), pending('Project overview.', ['What the management system covers.', 'Your role and contribution.'])) },
   },
   {
     slug: 'exzell-it', collection: 'professional', layout: 'dark',
@@ -366,8 +420,10 @@ export const PROJECTS = [
     facts: [['Role', 'Junior UI/UX Designer'], ['Company', 'Big Gorilla Apps'], ['Timeline', NI], ['Platform', NI], ['Type', 'Live Project']],
     screensFirst: true,
     cover: { type: 'device', image: IMG.dvSk, screen: IMG.scrSk },
-    titles: { interface: 'My new concept' },
+    titles: { interface: 'My new concept', strategy: 'Problems and solutions' },
     chapters: {
+      strategy: stack(assumption(`<p>The concept is for donors who can’t see what their gift does. These problems are my starting point, not research findings:</p>`), solve([['A progress bar shows money, not what a gift does.', 'Split the goal into real things, such as books and desks.'], ['Donors rarely see their part of the result.', 'Their tiles turn over in the shared picture.'], ['Thank-yous go out late.', 'A thank-you is ready as soon as the gift lands.']])),
+
       interface: stack(proposal(`<p>A fundraising page where every gift fills in part of the picture. A self-initiated concept for a fictional charity, not the shipped Skraggle product.</p>`), scene(IMG.dvSkBuild, ['Build the goal.', '£12,000 becomes books, desks and lamps.']), scene(IMG.dvSkWall, ['See it land.', 'The donor’s tiles turn over on the nonprofit’s wall, with a thank-you ready to send.']), figure(IMG.skFlow, 'The short flow, from goal to filled tile.')),
       overview: stack(fact(`<p>Skraggle is fundraising software for nonprofits. I worked on it as a Junior UI/UX Designer at Big Gorilla Apps (London, UK · remote). In that role I delivered wireframes, prototypes and pixel-ready UI using reusable design systems.</p>`), pending('Which parts of Skraggle you designed.')) },
   },
@@ -443,21 +499,28 @@ export const PROJECTS = [
     facts: [['Role', 'UI/UX Designer'], ['Company', 'Flagship · California, US'], ['Timeline', 'Oct 2023 — Jan 2024'], ['Setup', 'Remote'], ['Type', 'Professional Work']],
     screensFirst: true,
     cover: { type: 'device', image: IMG.dvFl, screen: IMG.scrFl },
-    titles: { interface: 'My new concept' },
+    titles: { interface: 'My new concept', strategy: 'Problems and solutions' },
     chapters: {
+      strategy: stack(assumption(`<p>The concept is for people who need larger text, less movement or a step-free seat. These problems are my starting point, not research findings:</p>`), solve([['Access settings are buried in a menu, away from the task.', 'Put one comfort dial on the booking page.'], ['Changing a setting makes people lose their place.', 'The page reshapes, and they stay on the same step.'], ['People book, then find out the seat doesn’t suit them.', 'Ask what they need and mark the seats that fit.']])),
+
       interface: stack(proposal(`<p>A booking page that reshapes itself around the person using it. A self-initiated concept for a fictional train company, not a Flagship product. It has not been through an accessibility check yet.</p>`), scenes(scene(IMG.dvFlStd, ['Turn the dial.', 'Text, spacing and layout change, and you keep your place.']), scene(IMG.dvFlPhones, ['Say what you need.', 'The map shows the seats that fit, and the ticket gives the step-free way.'])), figure(IMG.flFlow, 'The short flow: booking a seat that suits you.')),
 
       overview: fact(`<p>As a UI/UX Designer at Flagship I improved product experiences through accessibility-focused, responsive design, and conducted usability assessments on advanced prototypes.</p>`),
-      strategy: pending('Accessibility decisions.', ['Standards you worked to (e.g. WCAG level).', 'Before and after examples.']),
+      system: pending('Accessibility decisions.', ['Standards you worked to (e.g. WCAG level).', 'Before and after examples.']),
     },
   },
   {
     slug: 'dependopolis', collection: 'professional', layout: 'centered',
     title: 'Dependopolis', subtitle: 'Websites, mobile apps & digital platforms', status: 'Professional Work',
-    summary: 'Remote UI/UX work for a London consultancy across websites, mobile apps and digital platforms.',
+    summary: 'Remote UI/UX work for a London consultancy across websites, mobile apps and digital platforms. The screens here are my new self-initiated concept, not client work.',
     facts: [['Role', 'UI/UX Designer'], ['Company', 'Dependopolis Consulting Ltd · London'], ['Timeline', 'Nov 2022 — Aug 2023'], ['Setup', 'Remote'], ['Type', 'Professional Work']],
-    cover: { type: 'slot', label: 'Dependopolis', size: 'Cover · 2400×1050' },
+    screensFirst: true,
+    titles: { interface: 'My new concept', strategy: 'Problems and solutions' },
+    cover: { type: 'device', image: IMG.dvDp, screen: IMG.scrDp },
     chapters: {
+      interface: stack(proposal(`<p>A usability test drawn as five lines. Where a line stops, a person got stuck, and that is what to fix first. A self-initiated concept with made-up testers and a fictional library app, not work for a Dependopolis client.</p>`), scene(IMG.dvDpPoint, ['See what they tried to do.', 'The taps show people looking for a calendar. The screen asked them to type a date.']), scenes(scene(IMG.dvDpAgain, ['Test the fix.', 'New people, same task, before anything goes live.']), scene(IMG.dvDpSplit, ['Don’t fix a coincidence.', 'When people stop in different places, the next step is more testing.'])), figure(IMG.dpFlow, 'The short flow, from a stuck tester to a fixed screen.')),
+      strategy: stack(assumption(`<p>Common problems with test results that this concept works on:</p>`), solve([['Test results end up in a long report that few people read.', 'One picture shows who finished and where the others stopped.'], ['Teams argue about which problem comes first.', 'The step that stops the most people is marked first.'], ['Clients are asked to judge a design they have no background on.', 'Show now and the fix side by side, with one decision to make.'], ['A redesign is assumed to work.', 'The same task is tested again with new people.']])),
+
       overview: fact(`<p>At Dependopolis Consulting I designed user-friendly interfaces for websites, mobile apps and digital platforms, and conducted user research and usability testing on high-fidelity prototypes.</p>`),
       users: pending('Research and testing.', ['Methods, participants and what changed as a result.']),
     },
@@ -731,12 +794,18 @@ export const PROJECTS = [
     summary: 'A storefront concept for a global consumer-electronics brand, built around local pricing, clear specs and confident product storytelling.',
     facts: [['Type', 'Self-initiated concept'], ['Platform', 'Web storefront'], ['Categories', 'Audio, phones, laptops, wearables, cameras, gaming'], ['Data', 'Fictional products'], ['Status', 'Not a shipped product']],
     cover: { type: 'device', image: IMG.dvOrbyt, screen: IMG.orbytHome },
+    screensFirst: true,
     live: { url: 'https://uixsaiham.github.io/orbyt-ecommerce-website-design/', label: 'View live prototype' },
     chapters: {
       overview: prototype(`<p>ORBYT is a concept storefront for a fictional electronics brand selling across six categories. The homepage launches a flagship product, the Halo One headphones, then moves into categories, new arrivals, bestsellers and a trade-in offer.</p>`),
       problem: assumption(`<p>International shoppers hesitate when they can’t see the final price, delivery cost or return terms up front, and electronics buyers want key specs before they open a product page.</p>`),
       strategy: prototype(`<p>Three decisions shape the storefront:</p>${list(['<strong>Local by default.</strong> A country and currency switch sits in the top bar, prices show in several currencies, and duties, free express shipping and 30-day returns are stated before any product.', '<strong>Specs as headlines.</strong> The hero leads with four numbers (60h battery, −32 dB ANC, 250 g, LDAC) and every product card carries a one-line spec summary.', '<strong>Decide from the grid.</strong> Product cards offer Compare and Quick add, with ratings, discounts and stock urgency, so shoppers can act without opening each page.'])}`),
-      interface: figure(IMG.orbytHome, 'Homepage hero · Halo One launch'),
+      architecture: stack(prototype(`<p>The prototype covers the whole purchase, not only the homepage:</p>`), flow(['Discover', 'Compare', 'Check the bag', 'Pay', 'Track the order'])),
+      interface: stack(
+        scenes(scene(IMG.dvObCompare, ['Compare first.', 'Up to four products side by side, with the differences highlighted.']), scene(IMG.dvObProduct, ['The price is the price.', 'Duties and tax are included next to the amount, before anything goes in the bag.'])),
+        scene(IMG.dvObCheckout, ['The same total three times.', 'Bag, shipping and payment all show €510.30, so nothing changes at the last step.']),
+        scene(IMG.dvObTrack, ['Know where it is.', 'The first thing on the page is when it arrives. The map and the steps follow.']),
+      ),
       outcomes: expected(`<p>If validated: fewer abandoned carts from surprise costs, and faster comparison between products.</p>`),
     },
   },
@@ -840,25 +909,35 @@ export const PROJECTS = [
   {
     slug: 'jobify', collection: 'mobile', layout: 'split',
     title: 'Jobify', subtitle: 'Job-Finding Mobile Application', status: 'Case Study',
-    summary: 'A job-finding mobile app — a UX case study.',
+    summary: 'A job-finding mobile app — a UX case study. The screens are a new self-initiated concept with sample data.',
     facts: [['Type', 'UX case study'], ['Platform', 'Mobile'], ['Role', NI], ['Timeline', NI], ['Status', NI]],
-    cover: { type: 'phones', labels: ['Search', 'Job detail', 'Apply'] },
+    screensFirst: true,
+    titles: { interface: 'My new concept', strategy: 'Problems and solutions' },
+    cover: { type: 'device', image: IMG.dvJb, screen: IMG.scrJb },
     chapters: {
+      interface: stack(proposal(`<p>Start with what makes a job worth it: pay, travel and evenings. Then apply with three short answers and know when to expect a reply.</p>`), scenes(scene(IMG.dvJbSearch, ['Limits before listings.', 'Three limits cut the list to jobs that are worth opening.']), scene(IMG.dvJbApply, ['Apply by talking.', 'See what you already have, then answer three questions out loud or in writing.'])), scene(IMG.dvJbAnswer, ['Know when you’ll hear.', 'Every application shows who read it and the date an answer is due.'], ['Silence is not the end.', 'If nobody replies, the app asks once and suggests two similar jobs.']), figure(IMG.jbFlow, 'The short flow, from what matters to an answer.')),
+      strategy: stack(assumption(`<p>Problems the concept starts from. Not tested with job seekers:</p>`), solve([['Long lists hide the things that decide it, such as travel and evenings.', 'Ask for three limits first and show them on every job.'], ['One missing skill puts people off applying.', 'Show what they already have, and what the employer will teach.'], ['Writing a CV and letter on a phone is slow.', 'Three questions, answered by voice or by typing.'], ['Applications disappear without an answer.', 'Give a reply date, chase once, then help them move on.']])),
+      outcomes: expected(`<p>Intended benefit: fewer wasted applications and less waiting without news. No measured results.</p>`),
+
       overview: stack(fact(`<p>Jobify is a job-finding mobile app, presented as a UX case study.</p>`), pending('Case study overview.', ['Problem, users and your process.'])),
-      architecture: pending('User journey.', ['From search to application, with key screens.']),
-      interface: pending('Key screens and interaction patterns.', ['Mobile-first decisions you made.']),
+      architecture: flow(['Set three limits', 'See jobs that pass', 'Check the fit', 'Give three answers', 'Get a reply date']),
     },
   },
   {
     slug: 'stylii', collection: 'mobile', layout: 'centered',
     title: 'Stylii', subtitle: 'Digital Salon Experience', status: 'Case Study',
-    summary: 'A digital salon experience — a UX case study.',
+    summary: 'A digital salon experience — a UX case study. The screens are a new self-initiated concept with sample data.',
     facts: [['Type', 'UX case study'], ['Platform', NI], ['Role', NI], ['Timeline', NI], ['Status', NI]],
-    cover: { type: 'phones', labels: ['Discover', 'Book', 'Confirm'] },
+    screensFirst: true,
+    titles: { interface: 'My new concept', strategy: 'Problems and solutions' },
+    cover: { type: 'device', image: IMG.dvSt, screen: IMG.scrSt },
     chapters: {
+      interface: stack(proposal(`<p>Choose the look you want to walk out with. The visit builds itself as blocks of time, and only gaps long enough for it are offered.</p>`), scene(IMG.dvStBuild, ['Blocks of time, one price.', 'Each service adds its real length and cost, so the total holds no surprises.'], ['Only times that work.', 'A visit of 1 hour 45 is never offered a one-hour gap.']), scene(IMG.dvStDay, ['One total.', 'The price from the start is the price at the salon.'], ['Leave on time.', 'The app says when to go.'], ['Late? Know at home.', 'Four ways to handle a delay, before setting off.']), figure(IMG.stFlow, 'The short flow, from a look to the chair.')),
+      strategy: stack(assumption(`<p>Problems the concept starts from. Not tested with salons or their clients:</p>`), solve([['Service lists use salon words that clients don’t know.', 'Start from pictures of the result.'], ['The final price and time are only clear at the till.', 'Add both up while the visit is being built.'], ['Bookings overrun because the slot was too short.', 'Offer only gaps that fit the whole visit.'], ['Clients wait in the salon when a stylist runs late.', 'Tell them at home and offer real choices.']])),
+      outcomes: expected(`<p>Intended benefit: fewer price surprises, fewer overruns and less waiting. No measured results.</p>`),
+
       overview: stack(fact(`<p>Stylii is a digital salon experience, presented as a UX case study.</p>`), pending('Case study overview.', ['Problem, users and your process.'])),
-      architecture: pending('Booking journey.', ['Key steps and screens.']),
-      interface: pending('Key screens and interaction patterns.'),
+      architecture: flow(['Pick a look', 'Build the visit', 'Choose a gap', 'Book it', 'Arrive on time']),
     },
   },
 ];
@@ -933,7 +1012,7 @@ export const LISTING = {
     open: { role: 'UI/UX Designer · Product Designer', team: 'In-house at BHE UNI', timeline: 'Sep 2023 — Present', challenge: 'Manage every student lead from first contact to enrolment, across admissions staff, counsellors and agent partners.', outcome: LIVE },
   },
   'bhe-scholarship': {
-    kind: 'shipped', label: 'Live project', org: 'BHE UNI', tags: ['EdTech', 'Platform', 'UX redesign'], areas: ['education'],
+    kind: 'shipped', label: 'Live project, with my new concept screens', org: 'BHE UNI', tags: ['EdTech', 'Platform', 'UX redesign'], areas: ['education'],
     open: { role: 'UI/UX Designer · Product Designer', team: 'In-house at BHE UNI', timeline: 'Sep 2023 — Present', challenge: 'Applicants were dropping off before completing their scholarship application.', outcome: '30% reduction in user drop-off after the redesign.' },
   },
   'websocify': {
@@ -941,7 +1020,7 @@ export const LISTING = {
     open: { team: 'Designed for Emblaze', outcome: LIVE },
   },
   'ukmc': {
-    kind: 'shipped', label: 'Live project', org: 'UK Management College', tags: ['EdTech', 'Website', 'Management system'], areas: ['education', 'operations'],
+    kind: 'shipped', label: 'Live project, with my new concept screens', org: 'UK Management College', tags: ['EdTech', 'Website', 'Management system'], areas: ['education', 'operations'],
     open: { team: 'Designed for UK Management College', outcome: LIVE },
   },
   'skraggle': {
@@ -977,7 +1056,7 @@ export const LISTING = {
     open: { role: 'UI/UX Designer', team: 'Remote, with a California-based team', timeline: 'Oct 2023 — Jan 2024', challenge: 'Make product experiences more accessible and responsive.' },
   },
   'dependopolis': {
-    kind: 'shipped', label: 'Professional work', org: 'Dependopolis · London, UK', tags: ['Web', 'Mobile apps', 'Platforms'], areas: [], mobile: true,
+    kind: 'shipped', label: 'Professional work, with my new concept screens', org: 'Dependopolis · London, UK', tags: ['Web', 'Mobile apps', 'Platforms'], areas: [], mobile: true,
     open: { role: 'UI/UX Designer', team: 'Remote, for a London consultancy', timeline: 'Nov 2022 — Aug 2023' },
   },
   'commerceos': {
@@ -1009,7 +1088,7 @@ export const LISTING = {
     open: { team: NOT_SHIPPED, challenge: ['Orders and payments run on calls, messages and paper, so they are hard to track.', 'assumption'], outcome: 'One short flow in six designed screens, with sample data. Not shipped or tested yet.' },
   },
   'orbyt': {
-    kind: 'concept', label: 'Self-initiated Concept', org: 'Live prototype', tags: ['E-commerce', 'Electronics', 'Storefront'], areas: [],
+    kind: 'concept', label: 'Self-initiated Concept', org: 'Live prototype · 9 screens', tags: ['E-commerce', 'Electronics', 'Storefront'], areas: [],
     open: { team: NOT_SHIPPED, challenge: ['International shoppers hesitate when price, duties and returns aren’t clear up front.', 'assumption'], outcome: 'Live prototype with fictional products. Not shipped, no measured results.' },
   },
   'beyond-transactions': {
@@ -1021,11 +1100,11 @@ export const LISTING = {
     open: { team: 'Independent concept, not client work', challenge: ['Drivers can’t easily tell if a ride fits their way home, so they risk a long detour or lose the income.', 'assumption'], outcome: 'Interactive screens with example rides. Not tested with drivers yet, no measured results.' },
   },
   'jobify': {
-    kind: 'study', label: 'UX case study', org: 'Case study', tags: ['Mobile', 'Job search'], areas: [], mobile: true,
-    open: {},
+    kind: 'study', label: 'UX case study', org: 'New concept screens', tags: ['Mobile', 'Job search'], areas: [], mobile: true,
+    open: { challenge: ['Job seekers can’t see early if a job fits their life, and often never hear back.', 'assumption'], outcome: 'One short flow in six designed screens, with sample data. Not shipped or tested yet.' },
   },
   'stylii': {
-    kind: 'study', label: 'UX case study', org: 'Case study', tags: ['Salon booking'], areas: [],
-    open: {},
+    kind: 'study', label: 'UX case study', org: 'New concept screens', tags: ['Salon booking'], areas: [],
+    open: { challenge: ['Clients don’t know the real price or length of a salon visit until it’s over.', 'assumption'], outcome: 'One short flow in six designed screens, with sample data. Not shipped or tested yet.' },
   },
 };

@@ -164,10 +164,12 @@
 .chip[aria-pressed="true"] { background-color: var(--ink); background-size: 100% 0; color: #fff; }
 @media (min-width: 1100px) { .filters { grid-template-columns: auto 1fr auto; } }
 .tiles { display: grid; grid-template-columns: minmax(0, 1fr); }
-.tiles a { position: relative; display: grid; grid-template-rows: auto 1fr; gap: 1.5rem; height: 25rem; padding: 1.75rem var(--side) 0; background: var(--c); color: var(--on); text-decoration: none; overflow: hidden; }
-.tile-say { display: grid; gap: 0.4rem; }
-.tiles strong { font-size: clamp(1.625rem, 1.2rem + 1.2vw, 2.25rem); font-weight: 700; font-stretch: 112%; letter-spacing: -0.03em; line-height: 1.05; }
+.tiles a { position: relative; display: grid; grid-template: var(--rows, auto 1fr) / var(--cols, minmax(0, 1fr)); gap: 1.5rem; height: var(--h, 25rem); padding: 1.75rem var(--side) 0; background: var(--c); color: var(--on); text-decoration: none; overflow: hidden; }
+.tile-say { display: grid; gap: 0.4rem; align-content: start; }
+.tiles strong { font-size: var(--name, clamp(1.625rem, 1.2rem + 1.2vw, 2.25rem)); font-weight: 700; font-stretch: 112%; letter-spacing: -0.03em; line-height: 1.05; }
 .tiles img { width: 100%; border-radius: 0.6rem 0.6rem 0 0; }
+/* Device pictures: fade the floor shadow so its edges don't show */
+.tiles img[src*="/devices/"] { border-radius: 0; mask: linear-gradient(90deg, transparent, #000 7%, #000 94%, transparent), linear-gradient(#000 88%, transparent); mask-composite: intersect; }
 .tile-stat { align-self: end; font-size: min(13rem, 48vw); font-weight: 800; line-height: 0.74; letter-spacing: -0.07em; }
 .tile-kind { font-weight: 600; }
 .tile-tags { align-self: end; padding-bottom: 1.75rem; font-size: 1.1875rem; font-weight: 600; line-height: 1.35; }
@@ -176,10 +178,11 @@
 .tiles a:is(:hover, :focus-visible) strong { translate: 0.4rem 0; }
 .tiles a:focus-visible { outline-offset: -8px; }
 @media (min-width: 600px) { .tiles { grid-template-columns: 1fr 1fr; } .tiles a { padding-inline: 1.75rem; } }
-/* A tile left alone on the last row fills it (only while nothing is filtered out) */
-@media (min-width: 600px) and (max-width: 1099px) { .tiles:not(:has([hidden])) > :last-child:nth-child(2n + 1) { grid-column: 1 / -1; } }
-@media (min-width: 1100px) { .tiles:not(:has([hidden])) > :last-child:nth-child(3n + 1) { grid-column: 1 / -1; } }
-@media (min-width: 1100px) { .tiles { grid-template-columns: repeat(3, 1fr); } .tiles a { height: 27rem; } }
+/* A tile left alone on the last row fills it (only while nothing is filtered out).
+   Its text goes on the left and the whole picture on the right, so nothing is cut off. */
+@media (min-width: 600px) and (max-width: 1099px) { .tiles:not(:has([hidden])) > :last-child:nth-child(2n + 1) { grid-column: 1 / -1; --h: auto; --rows: 1fr; --cols: minmax(0, 1fr) minmax(0, min(58%, 56rem)); --name: clamp(1.75rem, 1rem + 3vw, 4rem); } }
+@media (min-width: 1100px) { .tiles:not(:has([hidden])) > :last-child:nth-child(3n + 1) { grid-column: 1 / -1; --h: auto; --rows: 1fr; --cols: minmax(0, 1fr) minmax(0, min(58%, 56rem)); --name: clamp(1.75rem, 1rem + 3vw, 4rem); } }
+@media (min-width: 1100px) { .tiles { grid-template-columns: repeat(3, 1fr); } .tiles a { height: var(--h, 27rem); } }
 .none { padding: 0 var(--side) 5rem; font-size: 1.25rem; }
 
 /* Motion ------------------------------------------------------------------ */

@@ -15,12 +15,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap" />
-  <link rel="stylesheet" href="../css/home.css?v=26e418e8" />
-  <link rel="stylesheet" href="../css/work.css?v=26e418e8" />
+  <link rel="stylesheet" href="../css/home.css?v=c4f45a9e" />
+  <link rel="stylesheet" href="../css/work.css?v=c4f45a9e" />
   <!-- Content is only hidden for animation when motion is welcome, and shown again if work.js fails. -->
   <script>document.documentElement.classList.add('js'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
-  <script src="../js/work.js?v=26e418e8" defer onerror="document.documentElement.classList.remove('motion')"></script>
-  <script src="../js/dock.js?v=26e418e8" defer onerror="document.documentElement.classList.remove('js')"></script>
+  <script src="../js/work.js?v=c4f45a9e" defer onerror="document.documentElement.classList.remove('motion')"></script>
+  <script src="../js/dock.js?v=c4f45a9e" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body class="page" style="--c:#17573a;--on:#ffffff">
   <a href="#main" class="skip">Skip to content</a>
@@ -60,11 +60,11 @@
         <p>A driver app feature that finds rides on the way home, so the last trip of the day can earn too.</p>
         <p class="case-act"><span class="kind">UX case study</span></p>
       </div>
-      <div class="cover cover--device"><img src="../assets/images/devices/gohome-hero.webp" srcset="../assets/images/devices/gohome-hero-1200.webp 1200w, ../assets/images/devices/gohome-hero.webp 2400w, ../assets/images/devices/gohome-hero-xl.webp 3840w" sizes="92vw" width="2400" height="1500" fetchpriority="high" alt="Two phones: choosing a destination, and a ride that earns 320 taka and adds 8 minutes to the way home (sample data)." /></div>
+      <div class="cover cover--device"><img src="../assets/images/devices/ghn-hero.webp" srcset="../assets/images/devices/ghn-hero-1200.webp 1200w, ../assets/images/devices/ghn-hero.webp 2400w, ../assets/images/devices/ghn-hero-xl.webp 3840w" sizes="92vw" width="2400" height="1500" fetchpriority="high" alt="Three phones fanned out: looking for rides toward home, a ride offer, and the review of that ride (sample data)." /></div>
     </section>
 
     <section class="facts" aria-label="Project summary">
-      <dl><div class="big-fact" data-reveal><dt>Challenge</dt><dd>Drivers can’t easily tell if a ride fits their way home, so they risk a long detour or lose the income. <span class="evidence evidence--assumption">Assumption</span></dd></div><div class="big-fact" data-reveal><dt>Outcome</dt><dd>Interactive screens with example rides. Not tested with drivers yet, no measured results.</dd></div><div data-reveal><dt>Team</dt><dd>Independent concept, not client work</dd></div><div data-reveal><dt>Type</dt><dd>Independent UX case study</dd></div><div data-reveal><dt>Platform</dt><dd>Driver mobile app</dd></div><div data-reveal><dt>Place</dt><dd>Dhaka, Bangladesh</dd></div><div data-reveal><dt>Status</dt><dd>Not tested with drivers yet</dd></div></dl>
+      <dl><div class="big-fact" data-reveal><dt>Challenge</dt><dd>Drivers can’t easily tell if a ride fits their way home, so they risk a long detour or lose the income. <span class="evidence evidence--assumption">Assumption</span></dd></div><div class="big-fact" data-reveal><dt>Outcome</dt><dd>Interactive screens with example rides. Not tested with drivers yet, no measured results.</dd></div><div data-reveal><dt>Team</dt><dd>Independent concept, not made for or with Uber</dd></div><div data-reveal><dt>Type</dt><dd>Independent UX case study</dd></div><div data-reveal><dt>Product</dt><dd>Uber Driver app</dd></div><div data-reveal><dt>Place</dt><dd>Dhaka, Bangladesh</dd></div><div data-reveal><dt>Status</dt><dd>Not tested with drivers yet</dd></div></dl>
     </section>
 
     <div class="chapters">
@@ -72,50 +72,57 @@
         <div class="chapter-head"><h2 id="overview-h" data-reveal>Overview</h2><details class="legend"><summary>What the labels mean</summary><ul><li><span class="evidence evidence--fact">Documented</span> From my resume, the shipped product, or my own prototype and concept brief.</li><li><span class="evidence evidence--assumption">Assumption</span> A reasoned starting point, not validated with users.</li><li><span class="evidence evidence--proposal">Concept proposal</span> A direction, not built or tested.</li><li><span class="evidence evidence--assumption">Expected benefit</span> What the concept aims for, not measured.</li></ul></details></div>
         <div class="chapter-body"><div class="prose" data-reveal>
               <p class="evidence evidence--fact">Documented · in the prototype</p>
-              <p>A driver finishes work in Gulshan and lives in Mohammadpur. A ride request arrives, but it goes to Mirpur, away from home. Accept it and get home late, or reject it and earn nothing? Go Home &amp; Earn looks for rides that fit the way home.</p><h3>What I did</h3><ul><li><strong>Found the real decision.</strong> Not “which ride pays more?” but “does this ride fit my way home?”</li><li><strong>Compared three layouts.</strong> Fare first, map first and decision first. I chose decision first.</li><li><strong>Designed the key screens.</strong> Set the destination, see a match and read why it was suggested.</li><li><strong>Planned the testing.</strong> What to measure, with whom and in which order.</li></ul>
+              <p>A driver finishes work in Gulshan and lives in Mohammadpur. A ride request arrives, but it goes to Mirpur, away from home. Accept it and get home late, or reject it and earn nothing? Go Home &amp; Earn looks for rides that fit the way home.</p><h3>What I did</h3><ul><li><strong>Found the real decision.</strong> Not “which ride pays more?” but “does this ride fit my way home?”</li><li><strong>Compared three layouts.</strong> Fare first, map first and decision first. I chose decision first.</li><li><strong>Designed the key screens.</strong> Switch on Go Home, see a ride that fits and check it before accepting.</li><li><strong>Planned the testing.</strong> What to measure, with whom and in which order.</li></ul>
             </div></div>
       </section>
       <section id="interface" class="chapter chapter--band" aria-labelledby="interface-h">
-        <div class="chapter-head"><h2 id="interface-h" data-reveal>Final interface</h2></div>
-        <div class="chapter-body"><figure class="scene" data-reveal><img src="../assets/images/devices/gohome-steps.webp" srcset="../assets/images/devices/gohome-steps-1200.webp 1200w, ../assets/images/devices/gohome-steps.webp 2400w, ../assets/images/devices/gohome-steps-xl.webp 3840w" sizes="(min-width: 1024px) 70vw, 92vw" width="2400" height="1160" loading="lazy" decoding="async" alt="Three phones lying on a table: set the destination, see a matching ride, and read why it was recommended (sample data)." /><figcaption><p><strong>Say where home is.</strong> Pick a destination, an arrival time and how flexible you are.</p><p><strong>See the trade-off.</strong> ৳320 more for about 8 extra minutes, on one screen.</p><p><strong>Know why.</strong> Four short reasons explain the match. The driver still decides.</p></figcaption></figure></div>
+        <div class="chapter-head"><h2 id="interface-h" data-reveal>The screens</h2></div>
+        <div class="chapter-body"><figure class="scene" data-reveal><img src="../assets/images/devices/ghn-steps.webp" srcset="../assets/images/devices/ghn-steps-1200.webp 1200w, ../assets/images/devices/ghn-steps.webp 2400w, ../assets/images/devices/ghn-steps-xl.webp 3840w" sizes="(min-width: 1024px) 70vw, 92vw" width="2400" height="1060" loading="lazy" decoding="async" alt="Four phones: the driver home with a Heading home card, matching switched on, a ride offer toward home, and the review sheet (sample data)." /><figcaption><p><strong>Heading home?</strong> The home screen offers it, with the time and what you could earn.</p><p><strong>Set your limits.</strong> Home by 10:00 PM, and no more than 10 extra minutes.</p><p><strong>See if it fits.</strong> ৳180 for 8 more minutes, and 5.1 km closer to home.</p></figcaption></figure><div class="scene-pair"><figure class="scene" data-reveal><img src="../assets/images/devices/ghn-review.webp" srcset="../assets/images/devices/ghn-review-1200.webp 1200w, ../assets/images/devices/ghn-review.webp 1300w, ../assets/images/devices/ghn-review-xl.webp 2080w" sizes="(min-width: 1024px) 70vw, 92vw" width="1300" height="1250" loading="lazy" decoding="async" alt="Review sheet on a phone: 8 more minutes, 180 taka, home by 9:42 PM (sample data)." /><figcaption><p><strong>Check before you accept.</strong> Extra time, earnings and arrival in one list. Nothing is accepted for you.</p></figcaption></figure><figure class="scene" data-reveal><img src="../assets/images/devices/ghn-light.webp" srcset="../assets/images/devices/ghn-light-1200.webp 1200w, ../assets/images/devices/ghn-light.webp 1300w, ../assets/images/devices/ghn-light-xl.webp 2080w" sizes="(min-width: 1024px) 70vw, 92vw" width="1300" height="1250" loading="lazy" decoding="async" alt="The same ride offer in a light theme (sample data)." /><figcaption><p><strong>Day or night.</strong> The same offer in a light theme.</p></figcaption></figure></div></div>
+      </section>
+      <section id="context" class="chapter" aria-labelledby="context-h">
+        <div class="chapter-head"><h2 id="context-h" data-reveal>Today and the concept</h2></div>
+        <div class="chapter-body"><div class="prose" data-reveal>
+              <p class="evidence evidence--fact">Documented</p>
+              <p>I looked at the Uber Driver app in Dhaka, using my own screenshots:</p><ul><li><strong>It is hard to find.</strong> Setting a destination sits behind a small search icon.</li><li><strong>Home goes out of view.</strong> During a trip, the map shows only the rider’s drop-off.</li><li><strong>No preview.</strong> Home can be saved, but with no earnings or time next to it.</li></ul>
+            </div><figure class="scene" data-reveal><img src="../assets/images/devices/ghn-before.webp" srcset="../assets/images/devices/ghn-before-1200.webp 1200w, ../assets/images/devices/ghn-before.webp 2400w, ../assets/images/devices/ghn-before-xl.webp 3840w" sizes="(min-width: 1024px) 70vw, 92vw" width="2400" height="1500" loading="lazy" decoding="async" alt="Two phones with the same ride: a simple model of today’s request, and the concept with extra time, arrival time and distance to home (sample data)." /><figcaption><p><strong>Today: a ride.</strong> Fare, pickup and drop-off. A simple model I drew, not a real Uber screen.</p><p><strong>Concept: a ride home.</strong> The same ride, with the extra time, the arrival time and the distance to home.</p></figcaption></figure></div>
       </section>
       <section id="users" class="chapter" aria-labelledby="users-h">
-        <div class="chapter-head"><h2 id="users-h" data-reveal>Users & workflow</h2></div>
+        <div class="chapter-head"><h2 id="users-h" data-reveal>Who it is for</h2></div>
         <div class="chapter-body"><div class="prose" data-reveal>
               <p class="evidence evidence--assumption">Assumption · not validated</p>
               <p>I designed for one example driver. He is a starting point based on a scenario, not on interviews:</p>
             </div><dl class="people" data-reveal><div><dt>Rahim, 29</dt><dd>Rides a motorcycle after office hours. He wants extra income and to be home on time.</dd></div></dl></div>
       </section>
       <section id="problem" class="chapter" aria-labelledby="problem-h">
-        <div class="chapter-head"><h2 id="problem-h" data-reveal>Problem definition</h2></div>
+        <div class="chapter-head"><h2 id="problem-h" data-reveal>The problem</h2></div>
         <div class="chapter-body"><div class="prose" data-reveal>
               <p class="evidence evidence--assumption">Assumption · not validated</p>
               <p>A request shows the fare, the pickup and the drop-off. The driver must work out alone how much time it adds and whether it goes the right way. A wrong guess costs time, and saying no costs money.</p>
             </div></div>
       </section>
       <section id="strategy" class="chapter" aria-labelledby="strategy-h">
-        <div class="chapter-head"><h2 id="strategy-h" data-reveal>Product strategy & UX decisions</h2></div>
+        <div class="chapter-head"><h2 id="strategy-h" data-reveal>Five rules</h2></div>
         <div class="chapter-body"><div class="prose" data-reveal>
               <p class="evidence evidence--proposal">Concept proposal</p>
               <p>Five principles for every decision:</p><ul><li><strong>Keep home in view.</strong> The destination stays visible all the time.</li><li><strong>Show the cost.</strong> Added minutes sit next to the fare.</li><li><strong>The driver decides.</strong> The app suggests, and the driver sets the limits.</li><li><strong>Explain the match.</strong> Say why this ride fits.</li><li><strong>Think about the whole journey.</strong> Getting home matters, not only the next trip.</li></ul>
             </div></div>
       </section>
       <section id="architecture" class="chapter" aria-labelledby="architecture-h">
-        <div class="chapter-head"><h2 id="architecture-h" data-reveal>User journeys & architecture</h2></div>
+        <div class="chapter-head"><h2 id="architecture-h" data-reveal>The flow</h2></div>
         <div class="chapter-body"><div class="prose" data-reveal>
               <p class="evidence evidence--fact">Documented · in the prototype</p>
               <p>The driver describes the journey first, then judges the ride:</p>
             </div><ol class="stages stages--climb" style="--n:6" data-reveal><li style="--i:0">Set destination</li><li style="--i:1">Set flexibility</li><li style="--i:2">Get a fitting ride</li><li style="--i:3">Check the added time</li><li style="--i:4">Accept or skip</li><li style="--i:5">Head home</li></ol></div>
       </section>
       <section id="exploration" class="chapter" aria-labelledby="exploration-h">
-        <div class="chapter-head"><h2 id="exploration-h" data-reveal>Wireframes & exploration</h2></div>
+        <div class="chapter-head"><h2 id="exploration-h" data-reveal>Three directions</h2></div>
         <div class="chapter-body"><div class="prose" data-reveal>
               <p class="evidence evidence--fact">Documented · in the prototype</p>
               <p>I sketched three versions of the same request:</p><ul><li><strong>Fare first.</strong> The money is clear, but not whether the ride fits.</li><li><strong>Map first.</strong> The route is clear, but time and money come second.</li><li><strong>Decision first, my choice.</strong> It opens with “Good match for your journey”, then shows the fare and the added minutes.</li></ul>
             </div></div>
       </section>
       <section id="outcomes" class="chapter" aria-labelledby="outcomes-h">
-        <div class="chapter-head"><h2 id="outcomes-h" data-reveal>Outcomes & lessons</h2></div>
+        <div class="chapter-head"><h2 id="outcomes-h" data-reveal>Next steps</h2></div>
         <div class="chapter-body"><div class="prose" data-reveal>
               <p class="evidence evidence--assumption">Expected benefit · not measured</p>
               <p>If testing confirms it: drivers decide faster, understand each suggestion and earn on trips they would make anyway. All fares, times and routes here are examples.</p>
@@ -124,12 +131,12 @@
               <p>How I would test it:</p><ul><li><strong>Usability test</strong> with 5 to 8 drivers.</li><li><strong>Prototype test</strong> against today’s request screen, measuring time and understanding.</li><li><strong>Small pilot</strong> comparing journeys home with and without the feature.</li><li><strong>Improve</strong> the matching and what happens when no ride fits.</li></ul>
             </div></div>
       </section>
-      <nav class="doors chapters-nav" aria-label="Chapters"><a href="#overview"><span>Overview</span></a><a href="#interface"><span>Interface</span></a><a href="#users"><span>Users</span></a><a href="#problem"><span>Problem</span></a><a href="#strategy"><span>Decisions</span></a><a href="#architecture"><span>Structure</span></a><a href="#exploration"><span>Wireframes</span></a><a href="#outcomes"><span>Outcomes</span></a></nav>
+      <nav class="doors chapters-nav" aria-label="Chapters"><a href="#overview"><span>Overview</span></a><a href="#interface"><span>Screens</span></a><a href="#context"><span>Today</span></a><a href="#users"><span>Driver</span></a><a href="#problem"><span>Problem</span></a><a href="#strategy"><span>Rules</span></a><a href="#architecture"><span>Flow</span></a><a href="#exploration"><span>Ideas</span></a><a href="#outcomes"><span>Next</span></a></nav>
     </div>
 
     <a class="next" href="jobify.html" style="--c:#9ad2ff;--on:#04274a">
       <span class="next-say"><span>Next project</span><strong>Jobify</strong><span>Job-Finding Mobile Application</span></span>
-      <img src="../assets/images/devices/jobify-hero.webp" srcset="../assets/images/devices/jobify-hero-1200.webp 1200w, ../assets/images/devices/jobify-hero.webp 2400w, ../assets/images/devices/jobify-hero-xl.webp 3840w" sizes="50vw" width="2400" height="1160" loading="lazy" decoding="async" alt="" />
+      <img src="../assets/images/devices/jbr-hero.webp" srcset="../assets/images/devices/jbr-hero-1200.webp 1200w, ../assets/images/devices/jbr-hero.webp 2400w, ../assets/images/devices/jbr-hero-xl.webp 3840w" sizes="50vw" width="2400" height="1160" loading="lazy" decoding="async" alt="" />
     </a>
   </main>
 

@@ -187,7 +187,7 @@ function casePage(p) {
       </section>`).join('');
   const strip = list.length > 3
     ? `
-      <nav class="doors chapters-nav" aria-label="Chapters">${list.map(([k]) => `<a href="#${k}"><span>${SHORT[k]}</span></a>`).join('')}</nav>`
+      <nav class="doors chapters-nav" aria-label="Chapters">${list.map(([k]) => `<a href="#${k}"><span>${p.short?.[k] || SHORT[k]}</span></a>`).join('')}</nav>`
     : '';
   const next = ORDERED[(ORDERED.indexOf(p) + 1) % ORDERED.length];
   const nextImage = coverImage(next);
@@ -230,7 +230,7 @@ function libraryPage() {
   const chip = (group, value, label, on = false) =>
     `<li><button type="button" class="chip" data-filter-group="${group}" data-filter-value="${value}" aria-pressed="${on}">${label}</button></li>`;
   const chips = (group, all, entries) => [chip(group, 'all', all, true), ...Object.entries(entries).map(([k, l]) => chip(group, k, l))].join('');
-  const tiles = ORDERED.map((p) => {
+  const tiles = ORDERED.map((p, i) => {
     const m = LISTING[p.slug];
     const image = coverImage(p);
     const stat = HERO_STAT[p.slug];
@@ -238,7 +238,7 @@ function libraryPage() {
         <li class="pj-row" data-type="${typeTokens(m).join(' ')}" data-areas="${m.areas.join(' ')}" style="${colors(p)}">
           <a href="${p.slug}.html">
             <span class="tile-say"><strong>${nameOf(p)}</strong>${subOf(p)}<span class="tile-kind">${m.label.toLowerCase().includes(m.org.toLowerCase()) ? m.label : `${m.label}, ${m.org}`}</span></span>
-            ${image ? img({ ...image, alt: '' }, { sizes: '(min-width: 1100px) 32vw, (min-width: 600px) 46vw, 92vw' }) : ''}${stat ? `<b class="tile-stat" aria-hidden="true">${stat[0]}</b>` : ''}${image || stat ? '' : `<span class="tile-tags">${m.tags.join('<br />')}</span>`}
+            ${image ? img({ ...image, alt: '' }, { sizes: i === ORDERED.length - 1 ? '(min-width: 600px) min(58vw, 56rem), 92vw' : '(min-width: 1100px) 32vw, (min-width: 600px) 46vw, 92vw' }) : ''}${stat ? `<b class="tile-stat" aria-hidden="true">${stat[0]}</b>` : ''}${image || stat ? '' : `<span class="tile-tags">${m.tags.join('<br />')}</span>`}
           </a>
         </li>`;
   }).join('');

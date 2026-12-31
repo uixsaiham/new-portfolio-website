@@ -22,7 +22,7 @@ Static portfolio in plain HTML, CSS and JavaScript. A small Node script generate
 - `content/projects.mjs`: **all project content.** It holds 25 projects in three collections (professional, concept, mobile), plus the image records.
   - `COLORS` sets each project's page colour, `NAMES` the name shown on the site, and `HERO_STAT` a verified number to open on. `.more li` in `css/home.css` repeats five of these colours.
   - `LISTING` at the end of the file sets each project's type, badge label, tags, problem areas (`AREAS`) and its **opening summary** (`open`: role, team, timeline, challenge, outcome). Only verified values go there; a missing field is simply not shown.
-- `briefs/`: a design brief for Scholarship, UKMC, Dependopolis, Jobify, Stylii and ORBYT, each linked to its live doc. Leave this folder out when publishing.
+- `briefs/`: a design brief for Scholarship, UKMC, Dependopolis, Jobify and ORBYT, each linked to its live doc, plus VITALORA. The Stylii brief is kept, but that project is no longer on the site. Leave this folder out when publishing.
 - `scripts/components.mjs`: HTML helpers:
   - evidence blocks: `fact`, `prototype`, `brief`, `assumption`, `proposal`, `expected`
   - `pending` blocks for `[NEEDS INPUT]`
@@ -42,10 +42,29 @@ The laptops, monitors, tablets and phones are 3D renders with the real screensho
 3. Add a line to `JOBS` in `scripts/mockups/render.py`, then run `python3 scripts/mockups/render.py name`. Use `--draft` first for a quick look.
 4. Add the finished image to `IMG` in `content/projects.mjs`.
 
+### Agent and student portals
+The `pt-*` screens are exports of the real designs in Figma (Student Portal Redesign and Agent Portal New Design), cropped to the top 1920×1200 of each frame. They feed the `portals-*` mockups. The `portal-*` mockups are the separate concept.
+
+### UKMC
+The `uks-*` screens and mockups are the real website redesign from Figma (UKMC Website Redesign, Final Visual UI). `ukmc-pages` shows all 38 pages. The `ukmc-*` mockups are the separate timetable concept.
+
+### Websocify
+The `wsp-*` mockups are the full product concept, one post from draft to result (`scripts/mockups/concepts/websocify.mjs`). The `websocify-*` mockups are an earlier idea and are no longer shown on the site.
+
+The extra café photos in `scripts/mockups/concepts/photos/` are from Unsplash (free licence).
+
+### Dependopolis
+The `dpo-*` screens and mockups are the real website designs from Figma (Dependopolis Brand Home page). The `dependopolis-*` mockups are the separate usability-testing concept.
+
+### VITALORA
+The `vtl-*` screens and `vitalora-*` mockups are the real website design from Figma (VITALORA, Healthcare website). `vitalora-pages` shows all 24 pages. VITALORA replaced Stylii; the `stylii-*` files are no longer shown on the site.
+
 ### Concept screens
-The screens for Scholarship, UKMC, Dependopolis, Jobify, Stylii and the agent and student portal are designed in code, one file per project in `scripts/mockups/concepts/`. After editing one, run `node scripts/mockups/concepts/shoot.mjs jobify` (any of the six names). It captures every screen, updates the flow sheet in `assets/images/concepts/` and warns when something doesn't fit. Then render the mockups again with `render.py`. It needs Google Chrome, `cwebp` and `playwright-core` (`PLAYWRIGHT=/folder/with/node_modules/`).
+The screens for Scholarship, UKMC, Dependopolis, Jobify, Stylii, Websocify and the agent and student portal are designed in code, one file per project in `scripts/mockups/concepts/`. After editing one, run `node scripts/mockups/concepts/shoot.mjs jobify` (any of the seven names). It captures every screen, updates the flow sheet in `assets/images/concepts/` and warns when something doesn't fit. Then render the mockups again with `render.py`. It needs Google Chrome, `cwebp` and `playwright-core` (`PLAYWRIGHT=/folder/with/node_modules/`).
 
 Every mockup is saved in three widths (`-1200`, normal and `-xl`), and the browser picks one to suit the display. Screens skip the denoiser so small text stays sharp.
+
+The CRM laptop shows a very dense dashboard, so it gets one more step: `node scripts/mockups/sharpen.mjs bhe-crm-hero`, run after `render.py`. It sharpens the smaller widths and adds a `-1600` one.
 
 This needs [Blender 4.5](https://www.blender.org/download/lts/4-5/) and `cwebp`. Visitors only ever load the finished images.
 
@@ -64,3 +83,7 @@ Concepts are always marked self-initiated, and none of them claims users or resu
 3. If the project should appear on the homepage, add it to the relevant section of `index.html`.
 
 To find everything still missing, search for `[NEEDS INPUT]` in `content/` and `index.html`.
+
+Jobify: the `jbr-*` screens and `assets/images/jobify-screens*` come from the team's Figma file (exported at 3x, one screen per frame). The `cx-jb-*` screens are the later self-initiated concept. Survey figures use the charts in that file, which show 76 answers.
+
+Beyond Transactions: `bt-*` and `btn-*` screens come from the bKash Figma file. `btn-real` is the live app with private details blurred in Figma; the other live-app captures there still show some names, so they are not used. Go Home & Earn: `ghn-*` screens come from the "Night Route" components page. The older `gh-*` screens are no longer used.

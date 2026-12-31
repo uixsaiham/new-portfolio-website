@@ -356,7 +356,7 @@ h1 { font-size: clamp(2.75rem, 1rem + 6.1vw, 7rem); line-height: 0.94; letter-sp
 
 .more li a { margin-inline: -1.25rem; padding-inline: 1.25rem; background: linear-gradient(var(--fill), var(--fill)) 0 0 / 0 100% no-repeat; transition: background-size var(--soft), color var(--soft); }
 .more li a:is(:hover, :focus-visible) { background-size: 100% 100%; color: var(--on, var(--ink)); }
-.more li:nth-child(1) { --fill: #17573a; --on: #fff; } .more li:nth-child(2) { --fill: #123f63; --on: #fff; }
+.more li:nth-child(1) { --fill: #17573a; --on: #fff; } .more li:nth-child(2) { --fill: #152071; --on: #fff; }
 .more li:nth-child(3) { --fill: #f9b3cd; } .more li:nth-child(4) { --fill: #a5dfe6; } .more li:nth-child(5) { --fill: #efe0bd; }
 .more li:nth-child(6) { --fill: #b5e6d3; } .more li:nth-child(7) { --fill: #ffd158; }
 

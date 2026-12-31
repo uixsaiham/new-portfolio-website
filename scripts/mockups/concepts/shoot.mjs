@@ -16,7 +16,7 @@ const OUT = process.env.OUT || join(tmpdir(), 'concept-screens');
 const SCREENS = join(HERE, '../screens'); const CONCEPTS = join(HERE, '../../../assets/images/concepts');
 mkdirSync(OUT, { recursive: true });
 const SIZE = { phone: [390, 790], desk: [1200, 750], tab: [615, 885] };
-const names = process.argv.slice(2).length ? process.argv.slice(2) : ['scholarship', 'jobify', 'stylii', 'ukmc', 'dependopolis', 'portal'];
+const names = process.argv.slice(2).length ? process.argv.slice(2) : ['scholarship', 'jobify', 'stylii', 'ukmc', 'dependopolis', 'portal', 'websocify'];
 const browser = await chromium.launch({ executablePath: process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' });
 const page = (font, css, body) => `<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=${font.replace(/ /g, '+')}:wght@400;500;600;700&display=block"><style>${BASE}${css}</style><style>:root{--font:"${font}"}</style>${body}`;
 const webp = (src, out, w) => run('cwebp', ['-quiet', '-q', '90', '-m', '6', '-sharp_yuv', ...(w ? ['-resize', String(w), '0'] : []), src, '-o', out]);

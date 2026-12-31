@@ -24,11 +24,12 @@
   const animate = () => {
     if (!moving) return;
     const h = innerHeight;
+    const space = h - strip.offsetHeight; // the strip covers the rest, so a room at rest has no shadow on it
     const tops = starts.map((s) => s.getBoundingClientRect().top);
     hero.style.setProperty('--hero', clamp(scrollY / h).toFixed(3));
     rooms.forEach((r, i) => {
       r.style.setProperty('--in', clamp((h - tops[i]) / (h * 0.88)).toFixed(3));
-      r.style.setProperty('--cover', (i + 1 < tops.length ? clamp(1 - tops[i + 1] / h) : 0).toFixed(3));
+      r.style.setProperty('--cover', (i + 1 < tops.length ? clamp(1 - tops[i + 1] / space) : 0).toFixed(3));
     });
     read.style.setProperty('--read', clamp((h * 0.92 - read.getBoundingClientRect().top) / (h * 0.55)).toFixed(3));
   };

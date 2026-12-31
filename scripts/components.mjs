@@ -123,7 +123,7 @@ export function personas(people) {
 }
 
 /** Problem and answer, side by side. rows: [[problem, what the design does]] */
-export const solve = (rows) => `<dl class="solve" data-reveal>${rows.map(([q, a]) => `<div><dt><span>Problem</span>${q}</dt><dd><span>Solution</span>${a}</dd></div>`).join('')}</dl>`;
+export const solve = (rows, [from, to] = ['Problem', 'Solution']) => `<dl class="solve" data-reveal>${rows.map(([q, a]) => `<div><dt><span>${from}</span>${q}</dt><dd><span>${to}</span>${a}</dd></div>`).join('')}</dl>`;
 
 export function stat(value, label) {
   return `<p class="stat" data-reveal><b>${value}</b> <span>${label}</span></p>`;

@@ -174,6 +174,8 @@ JOBS = {
     'vitalora-doctor': ('laptop', ['vtl-doctor'], 16, 1800, 1200),
     'vitalora-clinics': ('laptop', ['vtl-clinics'], -16, 1800, 1200),
     'vitalora-book': ('monitor', ['vtl-book'], 0, 2400, 1734),
+    'vitalora-time': ('laptop', ['vtl-time'], 0, 2400, 1500),
+    'vitalora-choose': ('laptop', ['vtl-choose'], -16, 2400, 1500),
     'vitalora-errors': ('laptop', ['vtl-errors'], 16, 1800, 1200),
     'vitalora-booked': ('laptop', ['vtl-booked'], -16, 1800, 1200),
     'vitalora-video': ('monitor', ['vtl-video'], 14, 1800, 1300),

@@ -22,6 +22,7 @@ Static portfolio in plain HTML, CSS and JavaScript. A small Node script generate
 - `content/projects.mjs`: **all project content.** It holds 25 projects in three collections (professional, concept, mobile), plus the image records.
   - `COLORS` sets each project's page colour, `NAMES` the name shown on the site, and `HERO_STAT` a verified number to open on. `.more li` in `css/home.css` repeats five of these colours.
   - `LISTING` at the end of the file sets each project's type, badge label, tags, problem areas (`AREAS`) and its **opening summary** (`open`: role, team, timeline, challenge, outcome). Only verified values go there; a missing field is simply not shown.
+- `outreach/`: LinkedIn headline and message templates. Leave this folder out when publishing.
 - `resume/`: the editable resume (`resume.html`) and its PDF. Print it to PDF from Chrome, then copy the PDF to `assets/docs/Saiham_Hossain_Resume.pdf`. Leave this folder out when publishing.
 - `briefs/`: a design brief for Scholarship, UKMC, Dependopolis, Jobify and ORBYT, each linked to its live doc, plus VITALORA. The Stylii brief is kept, but that project is no longer on the site. Leave this folder out when publishing.
 - `scripts/components.mjs`: HTML helpers:

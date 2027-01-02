@@ -90,7 +90,7 @@ function pageHead({ title, desc, path, type = 'website', style, theme }) {
   <title>${title}</title>
   <meta name="description" content="${desc}" />
   <meta name="author" content="Saiham Hossain" />
-  <link rel="canonical" href="https://saiham.info/${path}" />
+  <link rel="canonical" href="https://saiham-hossain.vercel.app/${path}" />
   <meta name="theme-color" content="${theme}" />
   <meta property="og:type" content="${type}" />
   <meta property="og:title" content="${title}" />

@@ -1157,7 +1157,7 @@ export const HERO_STAT = { 'bhe-scholarship': ['30%', 'fewer students dropping o
 export const LISTING = {
   'bhe-crm': {
     kind: 'shipped', label: 'Live project', org: 'BHE UNI', tags: ['SaaS', 'CRM', 'EdTech', 'Web'], areas: ['crm', 'education', 'operations'],
-    open: { role: 'UI/UX Designer · Product Designer', team: 'In-house at BHE UNI', timeline: 'Sep 2023 — Present', challenge: 'Manage every student lead from first contact to enrolment, across admissions staff, counsellors and agent partners.', outcome: LIVE },
+    open: { role: 'UI/UX Designer · Product Designer', team: 'In-house at BHE UNI', timeline: 'Sep 2023 — Present', challenge: 'Manage every student lead from first contact to enrolment, across admissions staff, counsellors and agent partners.', outcome: 'Live product, used by more than 50 counsellors, agents and students.' },
   },
   'bhe-scholarship': {
     kind: 'shipped', label: 'Live project, with my new concept screens', org: 'BHE UNI', tags: ['EdTech', 'Platform', 'UX redesign'], areas: ['education'],

@@ -280,6 +280,8 @@ h1 { font-size: clamp(2.75rem, 1rem + 6.1vw, 7rem); line-height: 0.94; letter-sp
 .use-work { display: flex; flex-wrap: wrap; gap: 0 1.5rem; align-items: baseline; }
 .use-work a { padding-block: 0.6rem; font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
 .use-work span { max-width: 44rem; }
+.use-get { flex-basis: 100%; max-width: 46rem; font-size: 1.125rem; }
+.use-get b { display: block; margin-bottom: 0.3rem; font-size: 1.0625rem; }
 @media (min-width: 600px) { .use-body { display: flex; flex-wrap: wrap; } .use-body > div { flex: 1 1 11rem; } .use-work { flex-basis: 100%; } }
 @media (min-width: 900px) { .useful summary { grid-template-columns: 1fr 1fr; align-items: baseline; } .use-body { padding-top: 1.5rem; } }
 @media (prefers-reduced-motion: no-preference) {
